@@ -84,7 +84,7 @@ const D1 = {
       <p class="midden">$A = \\begin{pmatrix} 2 & -1 & 0 \\\\ 4 & 3 & 5 \\end{pmatrix}$ is een $2 \\times 3$-matrix.</p>
       <p>Het element op rij $i$ en kolom $j$ noteer je $a_{ij}$. Hier is $a_{12} = -1$ en $a_{23} = 5$.</p></div>${INVUL}`,
   voorbeelden: [
-    { tex: 'B = \\begin{pmatrix} 1 & 4 \\\\ 0 & -2 \\\\ 7 & 3 \\end{pmatrix}', stappen: ['\\text{3 rijen, 2 kolommen: } 3 \\times 2\\text{-matrix}', 'b_{31} = 7, \\quad b_{22} = -2'] },
+    { vraag: 'Wat is de orde van B? Geef de elementen b₃₁ en b₂₂.', tex: 'B = \\begin{pmatrix} 1 & 4 \\\\ 0 & -2 \\\\ 7 & 3 \\end{pmatrix}', stappen: ['\\text{3 rijen, 2 kolommen: } 3 \\times 2\\text{-matrix}', 'b_{31} = 7, \\quad b_{22} = -2'] },
   ],
   soorten: {
     dim: { naam: 'Dimensie', gen() {
@@ -116,7 +116,7 @@ const D2 = {
       <p>Vermenigvuldig <b>elk element</b> met de scalair (het getal).</p>
       <p class="midden">$2 \\cdot \\begin{pmatrix} 1 & -3 \\\\ 0 & 4 \\end{pmatrix} = \\begin{pmatrix} 2 & -6 \\\\ 0 & 8 \\end{pmatrix}$</p></div>${INVUL}`,
   voorbeelden: [
-    { tex: '2A - 3B \\text{ met } A = \\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\end{pmatrix}, B = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}', stappen: ['2A = \\begin{pmatrix} 2 & 0 \\\\ 4 & -2 \\end{pmatrix}, \\quad 3B = \\begin{pmatrix} 9 & 3 \\\\ 0 & 6 \\end{pmatrix}', '2A - 3B = \\begin{pmatrix} -7 & -3 \\\\ 4 & -8 \\end{pmatrix}'] },
+    { vraag: 'Bereken.', tex: '2A - 3B \\text{ met } A = \\begin{pmatrix} 1 & 0 \\\\ 2 & -1 \\end{pmatrix}, B = \\begin{pmatrix} 3 & 1 \\\\ 0 & 2 \\end{pmatrix}', stappen: ['2A = \\begin{pmatrix} 2 & 0 \\\\ 4 & -2 \\end{pmatrix}, \\quad 3B = \\begin{pmatrix} 9 & 3 \\\\ 0 & 6 \\end{pmatrix}', '2A - 3B = \\begin{pmatrix} -7 & -3 \\\\ 4 & -8 \\end{pmatrix}'] },
   ],
   soorten: {
     som: { naam: 'A + B of A − B', gen() {
@@ -152,7 +152,7 @@ const D3 = {
       <p class="midden">$\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\cdot \\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix} = \\begin{pmatrix} 1\\cdot5 + 2\\cdot7 & 1\\cdot6 + 2\\cdot8 \\\\ 3\\cdot5 + 4\\cdot7 & 3\\cdot6 + 4\\cdot8 \\end{pmatrix} = \\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$</p></div>
     <div class="kader eig"><div class="kader-titel">Let op</div><p>Matrixvermenigvuldiging is <b>niet commutatief</b>: in het algemeen is $A \\cdot B \\neq B \\cdot A$.</p></div>${INVUL}`,
   voorbeelden: [
-    { tex: '\\begin{pmatrix} 2 & 0 & 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 3 \\\\ -1 \\\\ 4 \\end{pmatrix}', stappen: ['1 \\times 3 \\text{ maal } 3 \\times 1 \\Rightarrow 1 \\times 1', '2 \\cdot 3 + 0 \\cdot (-1) + 1 \\cdot 4 = 10'] },
+    { vraag: 'Bereken het product.', tex: '\\begin{pmatrix} 2 & 0 & 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 3 \\\\ -1 \\\\ 4 \\end{pmatrix}', stappen: ['1 \\times 3 \\text{ maal } 3 \\times 1 \\Rightarrow 1 \\times 1', '2 \\cdot 3 + 0 \\cdot (-1) + 1 \\cdot 4 = 10'] },
   ],
   soorten: {
     p22: { naam: '2×2 maal 2×2', gen() {
@@ -239,7 +239,7 @@ const D5 = {
       <p class="midden">$v_1 = T \\cdot v_0 = \\begin{pmatrix} 0{,}8 \\cdot 100 + 0{,}3 \\cdot 50 \\\\ 0{,}2 \\cdot 100 + 0{,}7 \\cdot 50 \\end{pmatrix} = \\begin{pmatrix} 95 \\\\ 55 \\end{pmatrix}$</p>
       <p>Na 2 stappen: $v_2 = T \\cdot v_1$ (of rechtstreeks $T^2 \\cdot v_0$).</p></div>${INVUL}`,
   voorbeelden: [
-    { tex: 'v_2 = T \\cdot v_1 = \\begin{pmatrix} 0{,}8 & 0{,}3 \\\\ 0{,}2 & 0{,}7 \\end{pmatrix} \\cdot \\begin{pmatrix} 95 \\\\ 55 \\end{pmatrix}', stappen: ['0{,}8 \\cdot 95 + 0{,}3 \\cdot 55 = 92{,}5', '0{,}2 \\cdot 95 + 0{,}7 \\cdot 55 = 57{,}5'] },
+    { vraag: 'Bereken de verdeling v₂ na één overgang.', tex: 'v_2 = T \\cdot v_1 = \\begin{pmatrix} 0{,}8 & 0{,}3 \\\\ 0{,}2 & 0{,}7 \\end{pmatrix} \\cdot \\begin{pmatrix} 95 \\\\ 55 \\end{pmatrix}', stappen: ['0{,}8 \\cdot 95 + 0{,}3 \\cdot 55 = 92{,}5', '0{,}2 \\cdot 95 + 0{,}7 \\cdot 55 = 57{,}5'] },
   ],
   soorten: {
     opstellen: { naam: 'Overgangsmatrix opstellen', gen() {
@@ -276,7 +276,7 @@ const D6 = {
       <p class="midden">$M = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 0 \\\\ 1 & 0 & 0 \\end{pmatrix}$ &nbsp; (rij/kolom in volgorde A, B, C)</p>
       <p>De 0'en op de diagonaal: een knoop is niet met zichzelf verbonden. De matrix is <b>symmetrisch</b>: is A met B verbonden, dan ook B met A.</p></div>${INVUL}`,
   voorbeelden: [
-    { html: opgave('Vier knopen A, B, C, D met de verbindingen A-B, B-C, C-D en D-A.'), stappen: ['M = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\end{pmatrix}'] },
+    { vraag: 'Stel de adjacentiematrix op.', html: opgave('Vier knopen A, B, C, D met de verbindingen A-B, B-C, C-D en D-A.'), stappen: ['M = \\begin{pmatrix} 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 0 \\end{pmatrix}'] },
   ],
   soorten: {
     opstellen: { naam: 'Adjacentiematrix opstellen', gen() {
@@ -333,7 +333,7 @@ const D7 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div>
       <p class="midden">$\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases} \\;\\Rightarrow\\; \\left(\\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\\\ 2 & -1 & 1 & 3 \\\\ 1 & 2 & -1 & 2 \\end{array}\\right)$</p></div>${INVUL}`,
   voorbeelden: [
-    { tex: '\\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 3 & -1 & 1 \\end{array}\\right), \\; R_2 \\to R_2 - 3R_1', stappen: ['R_2: \\; 3 - 3 \\cdot 1 = 0, \\; -1 - 3 \\cdot 2 = -7, \\; 1 - 3 \\cdot 5 = -14', '\\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 0 & -7 & -14 \\end{array}\\right)'] },
+    { vraag: 'Voer de rijbewerking uit.', tex: '\\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 3 & -1 & 1 \\end{array}\\right), \\; R_2 \\to R_2 - 3R_1', stappen: ['R_2: \\; 3 - 3 \\cdot 1 = 0, \\; -1 - 3 \\cdot 2 = -7, \\; 1 - 3 \\cdot 5 = -14', '\\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 0 & -7 & -14 \\end{array}\\right)'] },
   ],
   soorten: {
     opstellen: { naam: 'Uitgebreide matrix opstellen', gen() {
@@ -365,7 +365,7 @@ const D8 = {
       <p class="midden">$\\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 3 & -1 & 1 \\end{array}\\right) \\xrightarrow{R_2 - 3R_1} \\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 0 & -7 & -14 \\end{array}\\right) \\xrightarrow{R_2 : (-7)} \\left(\\begin{array}{rr|r} 1 & 2 & 5 \\\\ 0 & 1 & 2 \\end{array}\\right) \\xrightarrow{R_1 - 2R_2} \\left(\\begin{array}{rr|r} 1 & 0 & 1 \\\\ 0 & 1 & 2 \\end{array}\\right)$</p>
       <p>Oplossing: $x = 1$, $y = 2$. <b>Controle:</b> vul in: $1 + 4 = 5$ ✓ en $3 - 2 = 1$ ✓.</p></div>`,
   voorbeelden: [
-    { tex: '\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}', stappen: ['R_2 \\to R_2 - 2R_1, \\; R_3 \\to R_3 - R_1', '\\left(\\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\\\ 0 & -3 & -1 & -9 \\\\ 0 & 1 & -2 & -4 \\end{array}\\right)', '\\ldots \\text{ verder kolom per kolom}', '\\left(\\begin{array}{rrr|r} 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 3 \\end{array}\\right) \\Rightarrow x = 1, y = 2, z = 3'] },
+    { vraag: 'Los het stelsel op met de methode van Gauss-Jordan.', tex: '\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}', stappen: ['R_2 \\to R_2 - 2R_1, \\; R_3 \\to R_3 - R_1', '\\left(\\begin{array}{rrr|r} 1 & 1 & 1 & 6 \\\\ 0 & -3 & -1 & -9 \\\\ 0 & 1 & -2 & -4 \\end{array}\\right)', '\\ldots \\text{ verder kolom per kolom}', '\\left(\\begin{array}{rrr|r} 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 2 \\\\ 0 & 0 & 1 & 3 \\end{array}\\right) \\Rightarrow x = 1, y = 2, z = 3'] },
   ],
   soorten: {},
   oefenMix: [['twee', 2], ['drie', 2]],

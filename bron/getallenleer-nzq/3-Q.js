@@ -96,8 +96,8 @@ const Q3 = {
       <p>Zoek het <b>kleinste gemeenschappelijk veelvoud</b> (kgv) van de noemers: $\\frac{3}{4}$ en $\\frac{5}{6}$ &nbsp; → &nbsp; kgv$(4, 6) = 12$ &nbsp; → &nbsp; $\\frac{9}{12}$ en $\\frac{10}{12}$. Dus $\\frac{3}{4} < \\frac{5}{6}$.</p>
       <p class="klein">Bij negatieve breuken: $-\\frac{3}{4} > -\\frac{5}{6}$ (hoe verder naar links, hoe kleiner).</p></div>${BREUK_TYPEN}`,
   voorbeelden: [
-    { tex: '\\frac{-45}{60}', stappen: ['\\text{ggd}(45, 60) = 15', '= -\\frac{3}{4}'] },
-    { tex: '\\text{Grootste van } \\frac{2}{3}, \\; \\frac{5}{8}, \\; \\frac{7}{12}', stappen: ['\\text{kgv}(3, 8, 12) = 24', '\\frac{16}{24}, \\; \\frac{15}{24}, \\; \\frac{14}{24}', '\\text{grootste: } \\frac{2}{3}'] },
+    { vraag: 'Vereenvoudig de breuk.', tex: '\\frac{-45}{60}', stappen: ['\\text{ggd}(45, 60) = 15', '= -\\frac{3}{4}'] },
+    { vraag: 'Welke breuk is de grootste?', tex: '\\text{Grootste van } \\frac{2}{3}, \\; \\frac{5}{8}, \\; \\frac{7}{12}', stappen: ['\\text{kgv}(3, 8, 12) = 24', '\\frac{16}{24}, \\; \\frac{15}{24}, \\; \\frac{14}{24}', '\\text{grootste: } \\frac{2}{3}'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', gen() {

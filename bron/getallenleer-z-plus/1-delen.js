@@ -252,9 +252,9 @@ const Z4 = {
       <p class="midden">$\\sqrt{(-6)^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$ &nbsp; · &nbsp; $\\sqrt{5 - 2 \\cdot 7} = \\sqrt{-9}$ bestaat niet</p>
       <p class="midden">$\\sqrt{(-4)^2} = \\sqrt{16} = 4$, maar $\\sqrt{-4^2} = \\sqrt{-16}$ bestaat niet &nbsp; · &nbsp; $\\log_2 (-8 + 24) = \\log_2 16 = 4$</p>`)}`,
   voorbeelden: [
-    { tex: '\\sqrt[3]{-4 \\cdot 16}', stappen: ['= \\sqrt[3]{-64}', '= -4'] },
-    { tex: '\\log_3 [-3 \\cdot (-27)]', stappen: ['= \\log_3 81', '= 4 \\quad (3^4 = 81)'] },
-    { tex: '-\\sqrt{49} + \\sqrt[3]{-27} - \\log_2 8', stappen: ['= -7 + (-3) - 3', '= -13'] },
+    { vraag: 'Bereken.', tex: '\\sqrt[3]{-4 \\cdot 16}', stappen: ['= \\sqrt[3]{-64}', '= -4'] },
+    { vraag: 'Bereken.', tex: '\\log_3 [-3 \\cdot (-27)]', stappen: ['= \\log_3 81', '= 4 \\quad (3^4 = 81)'] },
+    { vraag: 'Bereken.', tex: '-\\sqrt{49} + \\sqrt[3]{-27} - \\log_2 8', stappen: ['= -7 + (-3) - 3', '= -13'] },
   ],
   soorten: {
     wortel: { naam: 'Wortels van uitdrukkingen', gen() { const r = tot(() => kies(WORTEL_UITDR)());
@@ -386,8 +386,8 @@ const Z6 = {
         Voldoet geen enkel geheel getal, dan is $V = \\varnothing$.</p>`)}
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Scheid de getallen met een puntkomma: <code>-3 ; -2 ; -1</code>. Is er geen oplossing, klik dan op $V = \\varnothing$.</p></div>`,
   voorbeelden: [
-    { tex: '-2^4 \\;\\ldots\\; (-2)^3', stappen: ['-2^4 = -16 \\text{ en } (-2)^3 = -8', '-16 < -8'] },
-    { tex: '\\sqrt[3]{-8} \\leq x < \\log_2 4 \\quad (x \\in \\mathbb{Z})', stappen: ['-2 \\leq x < 2', 'V = \\{-2 ; -1 ; 0 ; 1\\}'] },
+    { vraag: 'Vul in met <, > of =.', tex: '-2^4 \\;\\ldots\\; (-2)^3', stappen: ['-2^4 = -16 \\text{ en } (-2)^3 = -8', '-16 < -8'] },
+    { vraag: 'Bepaal de oplossingsverzameling V.', tex: '\\sqrt[3]{-8} \\leq x < \\log_2 4 \\quad (x \\in \\mathbb{Z})', stappen: ['-2 \\leq x < 2', 'V = \\{-2 ; -1 ; 0 ; 1\\}'] },
   ],
   soorten: {
     vergelijk: { naam: 'Vergelijken met machten, wortels en logaritmen', gen() {
@@ -494,8 +494,8 @@ const Z7 = {
       <p>Is de uitdrukking lang, vereenvoudig dan eerst en substitueer daarna pas.</p>`)}
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Typ bv. <code>-4a + 12</code> of <code>-2a^2 + 5a</code>.</p></div>`,
   voorbeelden: [
-    { tex: '-2(3a - b) - 4(-a + 2b)', stappen: ['= -6a + 2b + 4a - 8b', '= -2a - 6b'] },
-    { tex: '-a^2 + 2ab \\quad \\text{voor } a = -3, \\; b = 2', stappen: ['= -(-3)^2 + 2 \\cdot (-3) \\cdot 2', '= -9 + (-12)', '= -21'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '-2(3a - b) - 4(-a + 2b)', stappen: ['= -6a + 2b + 4a - 8b', '= -2a - 6b'] },
+    { vraag: 'Bereken de getalwaarde.', tex: '-a^2 + 2ab \\quad \\text{voor } a = -3, \\; b = 2', stappen: ['= -(-3)^2 + 2 \\cdot (-3) \\cdot 2', '= -9 + (-12)', '= -21'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Haakjes in haakjes', opdracht: 'Werk de haakjes uit en vereenvoudig.', gen() {
@@ -581,8 +581,8 @@ const Z8 = {
       <p><b>Een min vóór een product</b>: $-x(2x - 5)$ geeft $-2x^2 + 5x$. Werk alle producten uit en tel pas op het einde samen.</p>`)}
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Een macht met <code>^</code>: <code>-8a^11</code>, <code>x^6y^3</code>, <code>2x^3 - 5x^2 + x - 6</code>.</p></div>`,
   voorbeelden: [
-    { tex: '24a^9 : (-2a^2)^3', stappen: ['= 24a^9 : (-8a^6)', '= -3a^3'] },
-    { tex: '(2x - 1)(x + 3) - x(x - 4)', stappen: ['= 2x^2 + 6x - x - 3 - x^2 + 4x', '= x^2 + 9x - 3'] },
+    { vraag: 'Werk uit.', tex: '24a^9 : (-2a^2)^3', stappen: ['= 24a^9 : (-8a^6)', '= -3a^3'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '(2x - 1)(x + 3) - x(x - 4)', stappen: ['= 2x^2 + 6x - x - 3 - x^2 + 4x', '= x^2 + 9x - 3'] },
   ],
   soorten: {
     regels: { naam: 'Meerdere rekenregels na elkaar', gen() { const r = kies(MRP)(); return { soort: 'regels', opdracht: 'Vereenvoudig met de rekenregels van machten.', tex: r.tex, antw: vt(r.e, r.j), uitleg: [...r.L, `= ${r.j}`],
@@ -622,8 +622,8 @@ const Z9 = {
       <p><b>Het voorschrift</b> zegt hoe je $y$ uit $x$ berekent: &nbsp; $y = -4x$ &nbsp; · &nbsp; $x \\cdot y = -36$ &nbsp; · &nbsp; $y = -3x + 5$.
         Daarmee vind je ook een waarde die <b>niet</b> in de tabel staat: voor $x = 10$ is $y = -4 \\cdot 10 = -40$.</p>`)}`,
   voorbeelden: [
-    { tex: '\\begin{array}{c|cccccc} x & -6 & -4 & -3 & 2 & 4 & 12 \\\\ \\hline y & 6 & 9 & 12 & -18 & -9 & -3 \\end{array}', stappen: ['x \\cdot y = -36 \\text{ is constant: omgekeerd evenredig}', '\\text{voor } x = -9: \\; y = -36 : (-9) = 4'] },
-    { tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 11 & 8 & 5 & 2 & -1 & -4 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3, \\; \\text{bij } x = 0 \\text{ is } y = 5', 'y = -3x + 5', '\\text{voor } x = 10: \\; y = -30 + 5 = -25'] },
+    { vraag: 'Welk verband is er tussen x en y? Bereken y voor x = −9.', tex: '\\begin{array}{c|cccccc} x & -6 & -4 & -3 & 2 & 4 & 12 \\\\ \\hline y & 6 & 9 & 12 & -18 & -9 & -3 \\end{array}', stappen: ['x \\cdot y = -36 \\text{ is constant: omgekeerd evenredig}', '\\text{voor } x = -9: \\; y = -36 : (-9) = 4'] },
+    { vraag: 'Welk verband is er tussen x en y? Geef het voorschrift en bereken y voor x = 10.', tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 11 & 8 & 5 & 2 & -1 & -4 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3, \\; \\text{bij } x = 0 \\text{ is } y = 5', 'y = -3x + 5', '\\text{voor } x = 10: \\; y = -30 + 5 = -25'] },
   ],
   soorten: {
     verband: { naam: 'Verband, ontbrekende waarde en waarde buiten de tabel', gen() {

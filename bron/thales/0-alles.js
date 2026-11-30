@@ -50,7 +50,7 @@ const D1 = {
     ${driehoeksvorm({ ZC: '|ZC|', ZA: '|ZA|', ZD: '|ZD|', ZB: '|ZB|' })}${STELLING}
     <p>Deze vorm (met $Z$ als "top" en de evenwijdige lijnstukken $CD$ en $AB$) heet de <b>driehoeksvorm</b>.</p>
     <div class="kader eig"><div class="kader-titel">Verband met de homothetie</div><p>$C$ is het beeld van $A$ en $D$ het beeld van $B$ onder de homothetie met centrum $Z$ en factor $k = \\dfrac{|ZC|}{|ZA|}$. De stelling van Thales is dus een eigenschap van een homothetie.</p></div>`,
-  voorbeelden: [{ tex: '|ZC| = 2, \\; |ZA| = 8', stappen: ['k = \\dfrac{2}{8} = 0{,}25', '\\text{alle verhoudingen zijn } 0{,}25: \\; |ZD| = 0{,}25 \\cdot |ZB| \\text{ en } |CD| = 0{,}25 \\cdot |AB|'] }],
+  voorbeelden: [{ vraag: 'Bereken de verhouding k en geef aan welke lijnstukken in dezelfde verhouding staan.', tex: '|ZC| = 2, \\; |ZA| = 8', stappen: ['k = \\dfrac{2}{8} = 0{,}25', '\\text{alle verhoudingen zijn } 0{,}25: \\; |ZD| = 0{,}25 \\cdot |ZB| \\text{ en } |CD| = 0{,}25 \\cdot |AB|'] }],
   soorten: {
     verhouding: { naam: 'Welke verhouding is gelijk?', gen() {
       const g = kies([['\\dfrac{|ZC|}{|ZA|}', '\\dfrac{|ZD|}{|ZB|}'], ['\\dfrac{|ZD|}{|ZB|}', '\\dfrac{|CD|}{|AB|}'], ['\\dfrac{|CD|}{|AB|}', '\\dfrac{|ZC|}{|ZA|}']]);
@@ -91,7 +91,7 @@ const D3 = {
     <p class="midden">$AB \\parallel A'B' \\Rightarrow \\dfrac{|ZA|}{|ZA'|} = \\dfrac{|ZB|}{|ZB'|} = \\dfrac{|AB|}{|A'B'|}$</p></div>
     ${vlindervorm({ ZA: '|ZA|', ZB: '|ZB|', ZAp: "|ZA'|", ZBp: "|ZB'|" })}
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$|ZA| = 4$, $|ZB| = 5$, $|ZA'| = 6$, $AB \\parallel A'B'$. Dan $\\dfrac{4}{6} = \\dfrac{5}{|ZB'|}$, dus $|ZB'| = \\dfrac{5 \\cdot 6}{4} = 7{,}5$.</p></div>${AFSPRAAK}`,
-  voorbeelden: [{ tex: "|ZA| = 3, \\; |ZA'| = 6, \\; |AB| = 2{,}5", stappen: ["\\dfrac{|ZA|}{|ZA'|} = \\dfrac{|AB|}{|A'B'|} \\iff \\dfrac{3}{6} = \\dfrac{2{,}5}{|A'B'|}", "|A'B'| = \\dfrac{2{,}5 \\cdot 6}{3} = 5"] }],
+  voorbeelden: [{ vraag: 'Bereken |A′B′|.', tex: "|ZA| = 3, \\; |ZA'| = 6, \\; |AB| = 2{,}5", stappen: ["\\dfrac{|ZA|}{|ZA'|} = \\dfrac{|AB|}{|A'B'|} \\iff \\dfrac{3}{6} = \\dfrac{2{,}5}{|A'B'|}", "|A'B'| = \\dfrac{2{,}5 \\cdot 6}{3} = 5"] }],
   soorten: {
     ZBp: { naam: "Een stuk aan de andere kant", gen() { const { a, b, c, d } = kiesThales(); return { soort: 'ZBp', opdracht: "AB // A'B'.", html: vlindervorm({ ZA: kg(a), ZAp: kg(b), ZB: kg(d), ZBp: '?' }) + vraag("Bereken |ZB'|."), sleutel: `vb${a}${b}${c}`,
       antw: getal(c, { voor: "|ZB'| =" }), uitleg: [`\\dfrac{|ZA|}{|ZA'|} = \\dfrac{|ZB|}{|ZB'|} \\iff \\dfrac{${a}}{${b}} = \\dfrac{${tg(d)}}{|ZB'|}`, `|ZB'| = \\dfrac{${b} \\cdot ${tg(d)}}{${a}} = ${tg(c)}`] }; } },
@@ -111,7 +111,7 @@ const D4 = {
   theorie: `<div class="kader def"><div class="kader-titel">Omgekeerde stelling van Thales</div><p>Als $C$ op $ZA$ ligt, $D$ op $ZB$ ligt en $\\dfrac{|ZC|}{|ZA|} = \\dfrac{|ZD|}{|ZB|}$, dan is $CD \\parallel AB$.</p>
     <p>Zo bewijs je evenwijdigheid <b>zonder hoeken te meten</b>. "Het ziet er evenwijdig uit" is geen bewijs: je moet de verhoudingen berekenen en vergelijken.</p></div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$|ZC| = 2$, $|ZA| = 5$, $|ZD| = 3$, $|ZB| = 7{,}5$:</p><p class="midden">$\\dfrac{2}{5} = 0{,}4 \\qquad \\dfrac{3}{7{,}5} = 0{,}4$</p><p>De verhoudingen zijn gelijk, dus $CD \\parallel AB$.</p></div>`,
-  voorbeelden: [{ tex: '|ZC| = 3, \\; |ZA| = 9, \\; |ZD| = 4, \\; |ZB| = 10', stappen: ['\\dfrac{3}{9} \\approx 0{,}33 \\qquad \\dfrac{4}{10} = 0{,}4', '\\text{niet gelijk: } CD \\text{ is niet evenwijdig met } AB'] }],
+  voorbeelden: [{ vraag: 'Is CD evenwijdig met AB?', tex: '|ZC| = 3, \\; |ZA| = 9, \\; |ZD| = 4, \\; |ZB| = 10', stappen: ['\\dfrac{3}{9} \\approx 0{,}33 \\qquad \\dfrac{4}{10} = 0{,}4', '\\text{niet gelijk: } CD \\text{ is niet evenwijdig met } AB'] }],
   soorten: {
     evenwijdig: { naam: 'Evenwijdig of niet?', gen() { const { a, b, c, d } = kiesThales(), ok = kies([true, false]), dd = ok ? d : W.rond(d + kies([0.5, 1, -0.5]), 1);
       return { soort: 'evenwijdig', html: driehoeksvorm({ ZC: kg(a), ZA: kg(b), ZD: kg(dd), ZB: kg(c) }, a / b) + vraag('Is CD evenwijdig met AB?'), sleutel: `ev${a}${b}${c}${dd}`,
@@ -130,7 +130,7 @@ const D5 = {
   theorie: `<div class="kader def"><div class="kader-titel">Middenparallel</div><p>Zijn $M$ en $N$ de middens van de zijden $AC$ en $BC$ van driehoek $ABC$, dan is</p><p class="midden">$MN \\parallel AB \\qquad \\text{en} \\qquad |MN| = \\tfrac{1}{2} \\cdot |AB|$</p>
     <p>Dit volgt uit Thales: $\\dfrac{|CM|}{|CA|} = \\dfrac{|CN|}{|CB|} = \\dfrac{1}{2}$, dus $MN \\parallel AB$ en $\\dfrac{|MN|}{|AB|} = \\dfrac{1}{2}$.</p></div>
     ${driehoeksvorm({ CD: '|MN|', AB: '|AB|' }, 0.5, { A: 'A', B: 'B', C: 'M', D: 'N' }).replace('>Z<', '>C<')}`,
-  voorbeelden: [{ tex: '|AB| = 9 \\text{ cm}', stappen: ['|MN| = \\tfrac{1}{2} \\cdot 9 = 4{,}5 \\text{ cm}'] }],
+  voorbeelden: [{ vraag: 'M en N zijn de middens van twee zijden van een driehoek; de derde zijde is [AB]. Hoe lang is de middenparallel [MN]?', tex: '|AB| = 9 \\text{ cm}', stappen: ['|MN| = \\tfrac{1}{2} \\cdot 9 = 4{,}5 \\text{ cm}'] }],
   soorten: {
     MN: { naam: 'De middenparallel berekenen', gen() { const ab = rnd(5, 24); return { soort: 'MN', opdracht: 'M en N zijn de middens van AC en BC.', html: vraag(`|AB| = ${ab} cm. Bereken |MN|.`), sleutel: `mn${ab}`, antw: getal(ab / 2, { voor: '|MN| =', na: '\\text{ cm}' }), uitleg: [`|MN| = \\tfrac{1}{2} \\cdot ${ab} = ${tg(ab / 2)} \\text{ cm}`] }; } },
     AB: { naam: 'De derde zijde', gen() { const mn = rnd(3, 15) / (Math.random() < 0.3 ? 2 : 1); return { soort: 'AB', opdracht: 'M en N zijn de middens van AC en BC.', html: vraag(`|MN| = ${kg(mn)} cm. Bereken |AB|.`), sleutel: `ab${mn}`, antw: getal(2 * mn, { voor: '|AB| =', na: '\\text{ cm}' }), uitleg: [`|AB| = 2 \\cdot |MN| = 2 \\cdot ${tg(mn)} = ${tg(2 * mn)} \\text{ cm}`] }; } },
@@ -146,7 +146,7 @@ const D6 = {
   theorie: `<div class="kader werk"><div class="kader-titel">Hoogte meten met schaduwen</div><p>Op een zonnige dag staan jij (of een paal) en een boom loodrecht op de grond: ze zijn evenwijdig. De zonnestralen spelen de rol van de snijlijnen. Zo geldt:</p>
       <p class="midden">$\\dfrac{\\text{hoogte paal}}{\\text{schaduw paal}} = \\dfrac{\\text{hoogte boom}}{\\text{schaduw boom}}$</p></div>
     <div class="kader werk"><div class="kader-titel">Straten en blokken</div><p>Evenwijdige straten die door twee niet-evenwijdige straten gesneden worden (die elkaar snijden in $Z$), geven Thales-verhoudingen tussen de blokken, gemeten vanaf $Z$.</p></div>${AFSPRAAK}`,
-  voorbeelden: [{ tex: '\\text{paal } 1{,}5 \\text{ m, schaduw } 2 \\text{ m; schaduw boom } 14 \\text{ m}', stappen: ['\\dfrac{1{,}5}{2} = \\dfrac{h}{14}', 'h = \\dfrac{1{,}5 \\cdot 14}{2} = 10{,}5 \\text{ m}'] }],
+  voorbeelden: [{ vraag: 'Hoe hoog is de boom?', tex: '\\text{paal } 1{,}5 \\text{ m, schaduw } 2 \\text{ m; schaduw boom } 14 \\text{ m}', stappen: ['\\dfrac{1{,}5}{2} = \\dfrac{h}{14}', 'h = \\dfrac{1{,}5 \\cdot 14}{2} = 10{,}5 \\text{ m}'] }],
   soorten: {
     schaduw: { naam: 'Hoogte via de schaduw', gen() { const p = kies([1, 1.5, 2, 1.8]), s = kies([1.2, 2, 2.5, 3, 4]), sb = kies([9, 12, 15, 16, 20, 24]), hb = p * sb / s;
       return { soort: 'schaduw', html: opgave(`Een paal van ${kg(p)} m werpt een schaduw van ${kg(s)} m. Op hetzelfde moment werpt een gebouw een schaduw van ${sb} m.`) + vraag('Hoe hoog is het gebouw (afgerond op 0,01 m)?'), sleutel: `sc${p}${s}${sb}`,

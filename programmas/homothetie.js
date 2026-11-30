@@ -49,8 +49,8 @@ const D1 = {
       <li>$|k| > 1$: het beeld is <b>groter</b> (vergroting); $|k| < 1$: het beeld is <b>kleiner</b> (verkleining).</li></ul>
       <p><b>Speciale gevallen:</b> $k = 1$ geeft de identieke afbeelding (elk punt blijft onveranderd). $k = -1$ geeft de <b>puntspiegeling</b> ten opzichte van $Z$.</p></div>`,
   voorbeelden: [
-    { tex: 'k = 3', stappen: ["P' \\text{ ligt aan dezelfde kant van } Z, \\text{ drie keer zo ver: } |ZP'| = 3 \\cdot |ZP|"] },
-    { tex: 'k = -0{,}5', stappen: ["P' \\text{ ligt aan de andere kant van } Z, \\text{ half zo ver: } |ZP'| = 0{,}5 \\cdot |ZP|"] },
+    { vraag: 'Waar ligt het beeld P′ van een punt P bij een homothetie met centrum Z en deze factor k?', tex: 'k = 3', stappen: ["P' \\text{ ligt aan dezelfde kant van } Z, \\text{ drie keer zo ver: } |ZP'| = 3 \\cdot |ZP|"] },
+    { vraag: 'Waar ligt het beeld P′ van een punt P bij een homothetie met centrum Z en deze factor k?', tex: 'k = -0{,}5', stappen: ["P' \\text{ ligt aan de andere kant van } Z, \\text{ half zo ver: } |ZP'| = 0{,}5 \\cdot |ZP|"] },
   ],
   soorten: {
     kant: { naam: 'Dezelfde kant of de andere kant?', gen() { const k = kies(KF.filter(x => x !== -1)); return { soort: 'kant', tex: `k = ${tg(k)}`, html: vraag("Waar ligt P' ten opzichte van Z?"), sleutel: `ka${k}`,
@@ -78,7 +78,7 @@ const D2 = {
       <p>Op een rooster gaat dat snel: van $Z$ naar $P$ ga je bv. 2 hokjes naar rechts en 1 omhoog. Bij $k = 3$ ga je van $Z$ uit <b>3 keer</b> zo ver: 6 naar rechts en 3 omhoog.</p></div>
     ${rooster({ x: [-2, 8], y: [-2, 5], punten: [[0, 0, 'Z', '#2e7d4f'], [2, 1, 'P'], [6, 3, "P'", '#e8772e']], lijnen: [[[0, 0], [7, 3.5]]] })}
     <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k = -2$ ga je van $Z$ uit twee keer zo ver, maar in de <b>tegengestelde</b> richting: 4 naar links en 2 omlaag.</p></div>`,
-  voorbeelden: [{ tex: "Z(1, 1), \\; P(3, 2), \\; k = -2", stappen: ['\\text{van } Z \\text{ naar } P: \\; 2 \\text{ naar rechts}, \\; 1 \\text{ omhoog}', '\\text{maal } -2: \\; 4 \\text{ naar links}, \\; 2 \\text{ omlaag}', "P' = (1 - 4, 1 - 2) = (-3, -1)"] }],
+  voorbeelden: [{ vraag: 'Bepaal de coördinaat van het beeld P′ van P bij de homothetie met centrum Z en factor k.', tex: "Z(1, 1), \\; P(3, 2), \\; k = -2", stappen: ['\\text{van } Z \\text{ naar } P: \\; 2 \\text{ naar rechts}, \\; 1 \\text{ omhoog}', '\\text{maal } -2: \\; 4 \\text{ naar links}, \\; 2 \\text{ omlaag}', "P' = (1 - 4, 1 - 2) = (-3, -1)"] }],
   soorten: {
     rooster: { naam: 'Beeld aflezen op een rooster', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, 0.5, 1.5].filter(Boolean));
       return { soort: 'rooster', opdracht: "Construeer het beeld P' en geef de coördinaat.", html: rooster({ x: [-8, 8], y: [-8, 8], e: 16, punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }) + vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Wat is P'?`), sleutel: `ro${k}${Z}${Pp}`,
@@ -101,7 +101,7 @@ const D3 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>Een rechthoek van 3 cm bij 2 cm (oppervlakte 6 cm²) wordt afgebeeld met $k = -3$.</p>
       <p class="midden">$\\text{zijden: } 3 \\cdot 3 = 9 \\text{ cm en } 3 \\cdot 2 = 6 \\text{ cm} \\qquad \\text{oppervlakte: } (-3)^2 \\cdot 6 = 54 \\text{ cm}^2$</p>
       <p class="klein">Een <b>negatieve</b> factor: $|k| = 3$ bij afstanden, maar $k^2 = 9$ bij oppervlaktes is altijd positief.</p></div>`,
-  voorbeelden: [{ tex: '|AB| = 5 \\text{ cm}, \\; k = -2', stappen: ["|A'B'| = |-2| \\cdot 5 = 10 \\text{ cm}"] }],
+  voorbeelden: [{ vraag: 'Hoe lang is het beeld [A′B′] van [AB] bij een homothetie met factor k?', tex: '|AB| = 5 \\text{ cm}, \\; k = -2', stappen: ["|A'B'| = |-2| \\cdot 5 = 10 \\text{ cm}"] }],
   soorten: {
     lengte: { naam: 'Afstanden', gen() { const k = kies(KF.concat([4, -1.5])), d = kies([2, 3, 4, 5, 6, 8, 10]); return { soort: 'lengte', tex: `|AB| = ${d} \\text{ cm}, \\; k = ${tg(k)}`, html: vraag("Bereken |A'B'|."), sleutel: `le${k}${d}`,
       antw: getal(Math.abs(k) * d, { voor: "|A'B'| =", na: '\\text{ cm}' }), uitleg: [`|A'B'| = |k| \\cdot |AB| = ${tg(Math.abs(k))} \\cdot ${d} = ${tg(Math.abs(k) * d)} \\text{ cm}`] }; } },
@@ -122,7 +122,7 @@ const D4 = {
     ${rooster({ x: [-1, 9], y: [-1, 7], punten: [[0, 0, 'Z', '#2e7d4f'], [2, 1, 'A'], [4, 1, 'B'], [2, 3, 'C'], [4, 2, "A'", '#e8772e'], [8, 2, "B'", '#e8772e'], [4, 6, "C'", '#e8772e']], veelhoeken: [[[[2, 1], [4, 1], [2, 3]], '#1c4e8a'], [[[4, 2], [8, 2], [4, 6]], '#e8772e', true]] })}
     <p class="klein midden">Driehoek $ABC$ met centrum $Z$ en $k = 2$: het beeld is twee keer zo groot en gelijkvormig, met evenwijdige zijden.</p>
     <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k < 0$ ligt het beeld "omgekeerd" ten opzichte van $Z$: elke zijde is evenwijdig met de overeenkomstige zijde, maar in tegengestelde richting.</p></div>`,
-  voorbeelden: [{ tex: 'Z(0, 0), \\; A(1, 2), B(3, 2), C(1, 4), \\; k = -1', stappen: ["A'(-1, -2), \\; B'(-3, -2), \\; C'(-1, -4)", '\\text{puntspiegeling t.o.v. } Z'] }],
+  voorbeelden: [{ vraag: 'Bepaal het beeld van driehoek ABC bij de homothetie met centrum Z en factor k. Welke transformatie is dit?', tex: 'Z(0, 0), \\; A(1, 2), B(3, 2), C(1, 4), \\; k = -1', stappen: ["A'(-1, -2), \\; B'(-3, -2), \\; C'(-1, -4)", '\\text{puntspiegeling t.o.v. } Z'] }],
   soorten: {
     hoekpunt: { naam: 'Beeld van een hoekpunt', gen() {
       for (;;) { const k = kies([2, -1, -2, 0.5]), Z = [0, 0], A = [nz(-3, 3), nz(-3, 3)], B = [A[0] + nz(1, 3), A[1]], C = [A[0], A[1] + nz(1, 3)], n = kies(['A', 'B', 'C']), Q = { A, B, C }[n], R = [k * Q[0], k * Q[1]];
@@ -145,7 +145,7 @@ const D5 = {
   theorie: `<div class="kader def"><div class="kader-titel">Centrum in de oorsprong</div><p class="midden">$P(x, y) \\;\\to\\; P'(k \\cdot x, \\; k \\cdot y)$</p></div>
     <div class="kader def"><div class="kader-titel">Centrum in Z(a, b)</div><p class="midden">$P'\\big(a + k(x - a), \\; b + k(y - b)\\big)$</p></div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$Z(2, -1)$, $k = 3$, $P(4, 1)$:</p><p class="midden">$P' = (2 + 3(4 - 2), \\; -1 + 3(1 - (-1))) = (2 + 6, \\; -1 + 6) = (8, 5)$</p></div>${INTYPEN}`,
-  voorbeelden: [{ tex: 'Z(0, 0), \\; k = -4, \\; P(2, -3)', stappen: ["P'(-4 \\cdot 2, \\; -4 \\cdot (-3)) = (-8, 12)"] }],
+  voorbeelden: [{ vraag: 'Bereken de coördinaat van het beeld P′.', tex: 'Z(0, 0), \\; k = -4, \\; P(2, -3)', stappen: ["P'(-4 \\cdot 2, \\; -4 \\cdot (-3)) = (-8, 12)"] }],
   soorten: {
     oorsprong: { naam: 'Centrum in de oorsprong', gen() { const k = kies([2, 3, 4, -2, -3, 0.5, -0.5, 1.5]), x = nz(-9, 9), y = nz(-9, 9);
       return { soort: 'oorsprong', tex: `Z(0, 0), \\; k = ${tg(k)}, \\; P${P(x, y)}`, html: vraag("Bereken P'."), sleutel: `oo${k}${x}${y}`, antw: punt(k * x, k * y), uitleg: [`P'(${tg(k)} \\cdot ${h(x)}, \\; ${tg(k)} \\cdot ${h(y)}) = ${P(k * x, k * y)}`] }; } },
@@ -164,7 +164,7 @@ const D6 = {
   theorie: `<div class="kader def"><div class="kader-titel">De factor bepalen</div><p class="midden">$|k| = \\dfrac{|ZP'|}{|ZP|}$</p>
       <p>Let op het <b>teken</b>: $k > 0$ als $P$ en $P'$ aan dezelfde kant van $Z$ liggen, $k < 0$ als $Z$ tussen $P$ en $P'$ ligt.</p></div>
     <div class="kader werk"><div class="kader-titel">Met coördinaten (Z in de oorsprong)</div><p>$P(4, -2)$ en $P'(-6, 3)$: $k = \\dfrac{-6}{4} = \\dfrac{3}{-2} = -1{,}5$.</p></div>`,
-  voorbeelden: [{ tex: "|ZP| = 4 \\text{ cm}, \\; |ZP'| = 10 \\text{ cm}, \\text{ zelfde kant}", stappen: ['k = \\dfrac{10}{4} = 2{,}5'] }],
+  voorbeelden: [{ vraag: 'Bepaal de homothetiefactor k.', tex: "|ZP| = 4 \\text{ cm}, \\; |ZP'| = 10 \\text{ cm}, \\text{ zelfde kant}", stappen: ['k = \\dfrac{10}{4} = 2{,}5'] }],
   soorten: {
     afst: { naam: 'Uit de afstanden', gen() { const d = kies([2, 3, 4, 5, 6, 8]), k = kies([1.5, 2, 2.5, 3, 0.5, 0.25]) * kies([1, -1]), zelfde = k > 0;
       return { soort: 'afst', html: vraag(`|ZP| = ${d} cm en |ZP'| = ${kg(Math.abs(k) * d)} cm. P en P' liggen ${zelfde ? 'aan dezelfde kant van Z' : 'aan weerszijden van Z'}. Bepaal k.`), sleutel: `as${d}${k}`,
@@ -186,7 +186,7 @@ const D7 = {
       <p><b>Fotografie en beamers:</b> inzoomen of een beeld projecteren: verhoudingen en hoeken blijven behouden.</p>
       <p><b>Technisch tekenen:</b> bouwplannen worden verkleind getekend volgens een vaste schaalfactor.</p></div>
     <div class="kader eig"><div class="kader-titel">Eenheden</div><p class="midden">$1 \\text{ km} = 1000 \\text{ m} = 100\\,000 \\text{ cm}$</p></div>`,
-  voorbeelden: [{ tex: '\\text{schaal } 1 : 20\\,000, \\; 6 \\text{ cm op de kaart}', stappen: ['6 \\cdot 20\\,000 = 120\\,000 \\text{ cm} = 1{,}2 \\text{ km}'] }],
+  voorbeelden: [{ vraag: 'Hoeveel km is dat in werkelijkheid?', tex: '\\text{schaal } 1 : 20\\,000, \\; 6 \\text{ cm op de kaart}', stappen: ['6 \\cdot 20\\,000 = 120\\,000 \\text{ cm} = 1{,}2 \\text{ km}'] }],
   soorten: {
     kaart: { naam: 'Kaart en schaal', gen() { const s = kies([10000, 20000, 25000, 50000, 100000]), d = kies([2, 3, 4, 5, 6, 7, 8, 12]), km = d * s / 100000;
       return { soort: 'kaart', html: opgave(`Een kaart heeft schaal 1 : ${s.toLocaleString('nl-BE')}.`) + vraag(`Twee plaatsen liggen op de kaart ${d} cm uit elkaar. Hoe ver is dat in werkelijkheid (in km)?`), sleutel: `ka${s}${d}`,

@@ -205,9 +205,9 @@ const P2 = {
       <p><b>Getalwaarde</b>: is de uitdrukking lang, vereenvoudig dan eerst en substitueer daarna pas.</p>`)}
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Typ bv. <code>9a^3b^4</code>, <code>2 + 3a</code> of <code>5a^2 + ab - 2b^2</code>.</p></div>`,
   voorbeelden: [
-    { tex: '3a^2b \\cdot 2ab^3 + 4a^3b^4 - a^3b^4', stappen: ['= 6a^3b^4 + 4a^3b^4 - a^3b^4', '= 9a^3b^4'] },
-    { tex: '19 + 17a - 2(2 + 6a)', stappen: ['= 19 + 17a - 4 - 12a', '= 15 + 5a'] },
-    { tex: 'a \\cdot 6 + a + b \\cdot a + 2b + a - 2b^2 - 3a \\quad \\text{voor } a = 2, \\; b = 3', stappen: ['= 5a + ab + 2b - 2b^2', '= 5 \\cdot 2 + 2 \\cdot 3 + 2 \\cdot 3 - 2 \\cdot 3^2', '= 10 + 6 + 6 - 18', '= 4'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '3a^2b \\cdot 2ab^3 + 4a^3b^4 - a^3b^4', stappen: ['= 6a^3b^4 + 4a^3b^4 - a^3b^4', '= 9a^3b^4'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '19 + 17a - 2(2 + 6a)', stappen: ['= 19 + 17a - 4 - 12a', '= 15 + 5a'] },
+    { vraag: 'Vereenvoudig en bereken daarna de getalwaarde.', tex: 'a \\cdot 6 + a + b \\cdot a + 2b + a - 2b^2 - 3a \\quad \\text{voor } a = 2, \\; b = 3', stappen: ['= 5a + ab + 2b - 2b^2', '= 5 \\cdot 2 + 2 \\cdot 3 + 2 \\cdot 3 - 2 \\cdot 3^2', '= 10 + 6 + 6 - 18', '= 4'] },
   ],
   soorten: {
     machten: { naam: 'Eentermen met exponenten', opdracht: 'Vereenvoudig.', gen() { const r = kies(MACHTPROD)(); return { soort: 'machten', opdracht: 'Vereenvoudig.', tex: r.tex, antw: vt(r.e, r.j), uitleg: r.L }; } },
@@ -252,8 +252,8 @@ const P3 = {
     ${PLUS_KADER(`<p><b>Hoeveel getallen?</b> Van $17$ tot en met $100$ zijn er $100 - 17 + 1 = 84$ natuurlijke getallen. Vergeet de $+ 1$ niet, en vergeet ook $0$ niet bij $x < 5$: dat zijn er $5$.</p>`)}
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Scheid de getallen met een puntkomma: <code>7 ; 8 ; 9</code>. Is er geen oplossing, klik dan op $V = \\varnothing$.</p></div>`,
   voorbeelden: [
-    { tex: '2^5 \\;\\ldots\\; 5^2', stappen: ['2^5 = 32 \\text{ en } 5^2 = 25', '2^5 > 5^2'] },
-    { tex: '\\log_2 8 \\leq x < \\sqrt{16} \\quad (x \\in \\mathbb{N})', stappen: ['3 \\leq x < 4', 'V = \\{3\\}'] },
+    { vraag: 'Vul in met <, > of =.', tex: '2^5 \\;\\ldots\\; 5^2', stappen: ['2^5 = 32 \\text{ en } 5^2 = 25', '2^5 > 5^2'] },
+    { vraag: 'Bepaal de oplossingsverzameling V.', tex: '\\log_2 8 \\leq x < \\sqrt{16} \\quad (x \\in \\mathbb{N})', stappen: ['3 \\leq x < 4', 'V = \\{3\\}'] },
     { tex: '\\text{Hoeveel natuurlijke getallen: } 2^4 < x \\leq 10^2 \\,?', stappen: ['16 < x \\leq 100', 'x = 17, 18, \\ldots, 100', '100 - 17 + 1 = 84'] },
   ],
   soorten: {
@@ -351,9 +351,9 @@ const P4 = {
   nr: 4, titel: 'Procenten +', kort: 'Slim rekenen, procent bepalen, terugrekenen, procenten na elkaar en btw.', rekenmachine: false,
   theorie: PROCENT_THEORIE,
   voorbeelden: [
-    { tex: '8\\% \\text{ van } 25', stappen: [vtTex(['%', 'aantal'], [['100', '25'], ['4', '1'], ['8', '2']]), '\\text{bewerking: } : 25 \\text{ en } \\cdot 2', '8\\% \\text{ van } 25 = 2'] },
+    { vraag: 'Bereken met een verhoudingstabel.', tex: '8\\% \\text{ van } 25', stappen: [vtTex(['%', 'aantal'], [['100', '25'], ['4', '1'], ['8', '2']]), '\\text{bewerking: } : 25 \\text{ en } \\cdot 2', '8\\% \\text{ van } 25 = 2'] },
     { tex: '\\text{45 mensen antwoordden ja. Dat is 15\\%. Hoeveel mensen werden ondervraagd?}', stappen: [vtTex(['%', 'mensen'], [['15', '45'], ['5', '15'], ['100', '300']]), '\\text{bewerking: } : 3 \\text{ en } \\cdot 20', '300 \\text{ mensen}'] },
-    { tex: '\\text{Een tv kost 400 euro: eerst } +10\\%, \\text{ dan } -10\\%.', stappen: ['400 + 40 = 440 \\text{ euro}', '440 - 44 = 396 \\text{ euro}', '\\text{niet gelijk aan de oorspronkelijke prijs!}'] },
+    { vraag: 'Wat kost de tv na de twee prijswijzigingen? Is dat opnieuw 400 euro?', tex: '\\text{Een tv kost 400 euro: eerst } +10\\%, \\text{ dan } -10\\%.', stappen: ['400 + 40 = 440 \\text{ euro}', '440 - 44 = 396 \\text{ euro}', '\\text{niet gelijk aan de oorspronkelijke prijs!}'] },
   ],
   soorten: {
     slim: { naam: 'Slim rekenen met procenten', gen() {

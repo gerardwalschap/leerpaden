@@ -59,7 +59,7 @@ const D1 = {
       <p>$\\alpha = 40°$, $\\beta = 65°$, $a = 12$ cm. Bereken $b$ en $c$.</p>
       <p class="midden">$\\gamma = 180° - 40° - 65° = 75° \\qquad b = a \\cdot \\dfrac{\\sin \\beta}{\\sin \\alpha} = 12 \\cdot \\dfrac{\\sin 65°}{\\sin 40°} \\approx 16{,}92 \\text{ cm} \\qquad c = 12 \\cdot \\dfrac{\\sin 75°}{\\sin 40°} \\approx 18{,}03 \\text{ cm}$</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: '\\alpha = 45°, \\; \\beta = 70°, \\; a = 9 \\text{ cm}', stappen: ['\\gamma = 180° - 45° - 70° = 65°', 'b = 9 \\cdot \\frac{\\sin 70°}{\\sin 45°} \\approx 11{,}96 \\text{ cm}', 'c = 9 \\cdot \\frac{\\sin 65°}{\\sin 45°} \\approx 11{,}54 \\text{ cm}'] },
+    { vraag: 'Bereken de ontbrekende hoek en zijden van de driehoek.', tex: '\\alpha = 45°, \\; \\beta = 70°, \\; a = 9 \\text{ cm}', stappen: ['\\gamma = 180° - 45° - 70° = 65°', 'b = 9 \\cdot \\frac{\\sin 70°}{\\sin 45°} \\approx 11{,}96 \\text{ cm}', 'c = 9 \\cdot \\frac{\\sin 65°}{\\sin 45°} \\approx 11{,}54 \\text{ cm}'] },
   ],
   soorten: {
     zijde: { naam: 'Twee hoeken en een zijde', gen() {
@@ -95,7 +95,7 @@ const D2 = {
       <p>$a = 8$, $b = 10$, $\\gamma = 55°$. Bereken $c$.</p>
       <p class="midden">$c^2 = 8^2 + 10^2 - 2 \\cdot 8 \\cdot 10 \\cdot \\cos 55° \\approx 72{,}23 \\;\\Rightarrow\\; c \\approx 8{,}50$</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'a = 6, \\; b = 9, \\; \\gamma = 50°', stappen: ['c^2 = 36 + 81 - 2 \\cdot 6 \\cdot 9 \\cdot \\cos 50° \\approx 47{,}58', 'c \\approx 6{,}90'] },
+    { vraag: 'Bereken de derde zijde c.', tex: 'a = 6, \\; b = 9, \\; \\gamma = 50°', stappen: ['c^2 = 36 + 81 - 2 \\cdot 6 \\cdot 9 \\cdot \\cos 50° \\approx 47{,}58', 'c \\approx 6{,}90'] },
   ],
   soorten: {
     derde: { naam: 'Derde zijde', gen() {
@@ -121,7 +121,7 @@ const D3 = {
       <p>Daarna de inverse cosinus ($\\cos^{-1}$). Is $\\cos \\gamma$ negatief, dan is $\\gamma$ stomp.</p></div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$a = 6$, $b = 9$, $c = 11$: $\\cos \\gamma = \\dfrac{36 + 81 - 121}{108} \\approx -0{,}0370$, dus $\\gamma \\approx 92{,}12°$.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'a = b = 5, \\; c = 8', stappen: ['\\cos \\gamma = \\frac{25 + 25 - 64}{2 \\cdot 5 \\cdot 5} = -0{,}28', '\\gamma \\approx 106{,}26°, \\quad \\alpha = \\beta \\approx 36{,}87° \\text{ (gelijkbenig)}'] },
+    { vraag: 'Bereken de hoeken van de driehoek.', tex: 'a = b = 5, \\; c = 8', stappen: ['\\cos \\gamma = \\frac{25 + 25 - 64}{2 \\cdot 5 \\cdot 5} = -0{,}28', '\\gamma \\approx 106{,}26°, \\quad \\alpha = \\beta \\approx 36{,}87° \\text{ (gelijkbenig)}'] },
   ],
   soorten: {
     hoek: { naam: 'Hoek uit drie zijden', gen() {
@@ -153,7 +153,7 @@ const D4 = {
   theorie: `${VUIST}
     <div class="kader"><div class="kader-titel">Waarom niet de cosinusregel bij een niet-ingesloten hoek?</div><p>Bij twee zijden en een hoek die <b>niet</b> tussen die zijden ligt, ken je een hoek-zijde-paar: dan geeft de sinusregel meteen een vergelijking met één onbekende.</p></div>`,
   voorbeelden: [
-    { tex: 'a = 8, \\; b = 10, \\; \\gamma = 55°', stappen: ['\\gamma \\text{ ligt tussen } a \\text{ en } b: \\text{ ingesloten hoek}', '\\text{cosinusregel}'] },
+    { vraag: 'Welke regel gebruik je om c te berekenen?', tex: 'a = 8, \\; b = 10, \\; \\gamma = 55°', stappen: ['\\gamma \\text{ ligt tussen } a \\text{ en } b: \\text{ ingesloten hoek}', '\\text{cosinusregel}'] },
   ],
   soorten: {
     welke: { naam: 'Sinus- of cosinusregel?', gen() {
@@ -176,7 +176,7 @@ const D5 = {
   theorie: `${VUIST}<div class="kader werk"><div class="kader-titel">Werkwijze bij een vraagstuk</div>
       <ol><li>Teken de driehoek en zet alle gegevens erbij.</li><li>Benoem de gevraagde zijde of hoek.</li><li>Kies de juiste regel (vuistregel).</li><li>Reken uit en antwoord met een eenheid.</li></ol></div>${AFSPRAAK}`,
   voorbeelden: [
-    { html: opgave('Een landmeter wil de afstand PQ meten, maar er staat een gebouw tussen. Vanaf R meet ze: hoek P = 48°, hoek Q = 62° en QR = 120 m.'), stappen: ['\\hat{R} = 180° - 48° - 62° = 70°', '\\frac{PQ}{\\sin 70°} = \\frac{120}{\\sin 48°}', 'PQ = 120 \\cdot \\frac{\\sin 70°}{\\sin 48°} \\approx 151{,}74 \\text{ m}'] },
+    { vraag: 'Bereken de afstand PQ.', html: opgave('Een landmeter wil de afstand PQ meten, maar er staat een gebouw tussen. Vanaf R meet ze: hoek P = 48°, hoek Q = 62° en QR = 120 m.'), stappen: ['\\hat{R} = 180° - 48° - 62° = 70°', '\\frac{PQ}{\\sin 70°} = \\frac{120}{\\sin 48°}', 'PQ = 120 \\cdot \\frac{\\sin 70°}{\\sin 48°} \\approx 151{,}74 \\text{ m}'] },
   ],
   soorten: {
     meer: { naam: 'Afstand over een meer', gen() {

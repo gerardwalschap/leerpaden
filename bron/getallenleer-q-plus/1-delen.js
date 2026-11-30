@@ -27,8 +27,8 @@ const Q1 = {
       En $\\frac{9}{12} = \\frac{3}{4}$ is begrensd, hoewel $12$ een factor $3$ heeft.</p>
       <p>Omgekeerd: $\\frac{10}{66} = \\frac{5}{33}$ en $33 = 3 \\cdot 11$: <b>zuiver repeterend</b>, hoewel $66$ een factor $2$ heeft.</p>`)}`,
   voorbeelden: [
-    { tex: '\\frac{14}{42}', stappen: ['= \\frac{1}{3}', '3: \\text{ geen 2 of 5: zuiver repeterend}', '= 0{,}\\overline{3}'] },
-    { tex: '\\frac{33}{60}', stappen: ['= \\frac{11}{20}', '20 = 2 \\cdot 2 \\cdot 5: \\text{ begrensd}', '= 0{,}55'] },
+    { vraag: 'Vereenvoudig en schrijf als decimaal getal. Is de decimale vorm begrensd of repeterend?', tex: '\\frac{14}{42}', stappen: ['= \\frac{1}{3}', '3: \\text{ geen 2 of 5: zuiver repeterend}', '= 0{,}\\overline{3}'] },
+    { vraag: 'Vereenvoudig en schrijf als decimaal getal. Is de decimale vorm begrensd of repeterend?', tex: '\\frac{33}{60}', stappen: ['= \\frac{11}{20}', '20 = 2 \\cdot 2 \\cdot 5: \\text{ begrensd}', '= 0{,}55'] },
   ],
   soorten: {
     valstrik: { naam: 'Decimale vorm: eerst vereenvoudigen', gen() {
@@ -102,8 +102,8 @@ const Q3 = {
       <p><b>Positief en negatief door elkaar</b>: elke negatieve breuk is kleiner dan elke positieve. Vergelijk daarna binnen de negatieve en binnen de positieve breuken.</p>
       <p><b>Een breuk tussen twee breuken</b>: maak gelijknamig. Ligt er geen teller tussen, maak de noemer dan nog eens dubbel zo groot: $\\frac{2}{5} = \\frac{8}{20}$ en $\\frac{1}{2} = \\frac{10}{20}$, dus $\\frac{9}{20}$ ligt ertussen.</p>`)}${BREUK_TYPEN}`,
   voorbeelden: [
-    { tex: '\\frac{-126}{210}', stappen: ['\\text{ggd}(126, 210) = 42', '= -\\frac{3}{5}'] },
-    { tex: '\\text{Kleinste van } -\\frac{2}{3}, \\; \\frac{1}{4}, \\; -\\frac{5}{8}, \\; -\\frac{3}{4}', stappen: ['\\text{kgv} = 24: \\; -\\frac{16}{24}, \\; \\frac{6}{24}, \\; -\\frac{15}{24}, \\; -\\frac{18}{24}', '\\text{kleinste: } -\\frac{3}{4}'] },
+    { vraag: 'Vereenvoudig de breuk.', tex: '\\frac{-126}{210}', stappen: ['\\text{ggd}(126, 210) = 42', '= -\\frac{3}{5}'] },
+    { vraag: 'Welke breuk is de kleinste?', tex: '\\text{Kleinste van } -\\frac{2}{3}, \\; \\frac{1}{4}, \\; -\\frac{5}{8}, \\; -\\frac{3}{4}', stappen: ['\\text{kgv} = 24: \\; -\\frac{16}{24}, \\; \\frac{6}{24}, \\; -\\frac{15}{24}, \\; -\\frac{18}{24}', '\\text{kleinste: } -\\frac{3}{4}'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen met grote getallen', gen() {
@@ -184,7 +184,7 @@ const Q5 = {
     ${PLUS_KADER(`<p><b>Tel goed en vereenvoudig</b>: bij $8$ stukjes per eenheid is $6$ stukjes $\\frac{6}{8} = \\frac{3}{4}$.</p>
       <p><b>Het midden</b> $M$ van $A$ en $B$: tel $A$ en $B$ op en deel door $2$. &nbsp; $A = -\\frac{1}{2}$, $B = \\frac{5}{4}$: &nbsp; $M = \\left(-\\frac{2}{4} + \\frac{5}{4}\\right) : 2 = \\frac{3}{4} : 2 = \\frac{3}{8}$</p>`)}${BREUK_TYPEN}`,
   voorbeelden: [
-    { html: getallenas([{ x: -10 / 6, label: 'A' }], -2, 2, { deel: 6 }), stappen: ['\\text{eenheid in 6 stukjes, 10 stukjes links van 0}', 'A = -\\frac{10}{6} = -\\frac{5}{3}'] },
+    { vraag: 'Welke breuk hoort bij het punt A?', html: getallenas([{ x: -10 / 6, label: 'A' }], -2, 2, { deel: 6 }), stappen: ['\\text{eenheid in 6 stukjes, 10 stukjes links van 0}', 'A = -\\frac{10}{6} = -\\frac{5}{3}'] },
   ],
   soorten: {
     aflezen: { naam: 'Breuk aflezen (vereenvoudigen)', gen() {

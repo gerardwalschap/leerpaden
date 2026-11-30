@@ -282,8 +282,8 @@ const D3 = {
       <p>$\\frac{54 - 3x}{4} = \\frac{40 - x}{5} \\iff 5(54 - 3x) = 4(40 - x) \\iff 270 - 15x = 160 - 4x \\iff -11x = -110 \\iff x = 10$</p>
       <p>$y = \\frac{54 - 30}{4} = 6$ &nbsp; en controle $y = \\frac{40 - 10}{5} = 6$ &nbsp; $\\Rightarrow V = \\{(10, 6)\\}$</p></div>${STAPPEN_TYPEN}`,
   voorbeelden: [
-    { tex: stelselTex({ a: 2, b: 1, c: 11 }, { a: 1, b: -1, c: 1 }), stappen: ['y = 11 - 2x \\quad \\text{en} \\quad y = x - 1', '11 - 2x = x - 1', '-3x = -12 \\iff x = 4', 'y = 4 - 1 = 3', 'V = \\{(4, 3)\\}'] },
-    { tex: stelselTex(`\\frac{1}{2}x + y = 5`, 'x - y = 1'), stappen: ['y = 5 - \\frac{1}{2}x \\quad \\text{en} \\quad y = x - 1', '5 - \\frac{1}{2}x = x - 1 \\quad (\\text{beide leden} \\cdot 2)', '10 - x = 2x - 2 \\iff 12 = 3x \\iff x = 4', 'y = 4 - 1 = 3', 'V = \\{(4, 3)\\}'] },
+    { vraag: 'Los het stelsel op door gelijkstelling.', tex: stelselTex({ a: 2, b: 1, c: 11 }, { a: 1, b: -1, c: 1 }), stappen: ['y = 11 - 2x \\quad \\text{en} \\quad y = x - 1', '11 - 2x = x - 1', '-3x = -12 \\iff x = 4', 'y = 4 - 1 = 3', 'V = \\{(4, 3)\\}'] },
+    { vraag: 'Los het stelsel op door gelijkstelling.', tex: stelselTex(`\\frac{1}{2}x + y = 5`, 'x - y = 1'), stappen: ['y = 5 - \\frac{1}{2}x \\quad \\text{en} \\quad y = x - 1', '5 - \\frac{1}{2}x = x - 1 \\quad (\\text{beide leden} \\cdot 2)', '10 - x = 2x - 2 \\iff 12 = 3x \\iff x = 4', 'y = 4 - 1 = 3', 'V = \\{(4, 3)\\}'] },
   ],
   soorten: {
     volledig: { naam: 'Gelijkstelling: alle stappen', gen() {
@@ -325,7 +325,7 @@ const D4 = {
       <p>$2(5 + 3y) + 5y = -1 \\iff 10 + 6y + 5y = -1 \\iff 11y = -11 \\iff y = -1$</p>
       <p>$x = 5 + 3 \\cdot (-1) = 2$ &nbsp; $\\Rightarrow V = \\{(2, -1)\\}$</p></div>${STAPPEN_TYPEN}`,
   voorbeelden: [
-    { tex: stelselTex('y = 2x - 1', '3x + 2y = 19'), stappen: ['\\text{vgl. 1 staat al naar } y', '3x + 2(2x - 1) = 19 \\iff 7x - 2 = 19 \\iff x = 3', 'y = 2 \\cdot 3 - 1 = 5', 'V = \\{(3, 5)\\}'] },
+    { vraag: 'Los het stelsel op door substitutie.', tex: stelselTex('y = 2x - 1', '3x + 2y = 19'), stappen: ['\\text{vgl. 1 staat al naar } y', '3x + 2(2x - 1) = 19 \\iff 7x - 2 = 19 \\iff x = 3', 'y = 2 \\cdot 3 - 1 = 5', 'V = \\{(3, 5)\\}'] },
   ],
   soorten: {
     volledig: { naam: 'Substitutie: alle stappen', gen() {
@@ -385,7 +385,7 @@ const D5 = {
     <div class="kader eig"><div class="kader-titel">Welke getallen kies je?</div>
       <p>Er zijn meerdere goede keuzes. Bij $3x$ en $x$: vgl. 1 $\\cdot 1$ en vgl. 2 $\\cdot (-3)$, maar ook vgl. 1 $\\cdot (-1)$ en vgl. 2 $\\cdot 3$. Bij $4x$ en $6x$: $\\cdot 3$ en $\\cdot (-2)$. Zijn de termen al tegengesteld? Dan vermenigvuldig je beide met $1$.</p></div>${STAPPEN_TYPEN}`,
   voorbeelden: [
-    { tex: stelselTex({ a: 5, b: -3, c: 11 }, { a: 2, b: 3, c: 17 }), stappen: ['\\text{de } y\\text{-termen zijn al tegengesteld: tel op}', '7x = 28 \\iff x = 4', '2 \\cdot 4 + 3y = 17 \\iff y = 3', 'V = \\{(4, 3)\\}'] },
+    { vraag: 'Los het stelsel op door combinatie.', tex: stelselTex({ a: 5, b: -3, c: 11 }, { a: 2, b: 3, c: 17 }), stappen: ['\\text{de } y\\text{-termen zijn al tegengesteld: tel op}', '7x = 28 \\iff x = 4', '2 \\cdot 4 + 3y = 17 \\iff y = 3', 'V = \\{(4, 3)\\}'] },
   ],
   soorten: {
     volledig: { naam: 'Combinatie: alle stappen', gen() {
@@ -432,7 +432,7 @@ const D6 = {
       <p>$${stelselTex({ a: 1, b: 1, c: 7 }, { a: 10, b: 10, c: 70 })}$ &nbsp; zo krijg je $0x = 0$: klopt altijd → <b>onbepaald</b>, $V = \\{(x, 7 - x) \\mid x \\in \\mathbb{R}\\}$.</p>
       <p class="klein">Tip: is het linkerlid van de tweede vergelijking een veelvoud van het eerste? Dan is het stelsel vals (rechterlid geen veelvoud) of onbepaald (rechterlid ook een veelvoud).</p></div>`,
   voorbeelden: [
-    { tex: stelselTex({ a: 2, b: 4, c: 10 }, { a: 1, b: 2, c: 5 }), stappen: ['\\text{vgl. 1 = vgl. 2} \\cdot 2 \\text{ (ook het rechterlid)}', '\\text{onbepaald: } V = \\{(x,\\, \\frac{5 - x}{2}) \\mid x \\in \\mathbb{R}\\}'] },
+    { vraag: 'Los het stelsel op. Is het vals, onbepaald of heeft het één oplossing?', tex: stelselTex({ a: 2, b: 4, c: 10 }, { a: 1, b: 2, c: 5 }), stappen: ['\\text{vgl. 1 = vgl. 2} \\cdot 2 \\text{ (ook het rechterlid)}', '\\text{onbepaald: } V = \\{(x,\\, \\frac{5 - x}{2}) \\mid x \\in \\mathbb{R}\\}'] },
   ],
   soorten: {
     soort: { naam: 'Bepaald, vals of onbepaald?', gen() {

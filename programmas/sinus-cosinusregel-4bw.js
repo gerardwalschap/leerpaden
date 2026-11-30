@@ -204,7 +204,7 @@ const D5 = {
       <p>Onthoud: <b>sinusregel</b> bij een zijde-hoek-paar dat tegenover elkaar ligt; <b>cosinusregel</b> bij de ingesloten hoek of bij drie zijden.</p>
       <p>Met enkel drie zijden ken je geen enkele hoek, dus ook geen paar: de sinusregel helpt dan niet.</p></div>`,
   voorbeelden: [
-    { tex: 'a = 8, \\quad b = 10, \\quad C = 55°', stappen: ['C \\text{ ligt tussen } a \\text{ en } b: \\text{ ingesloten hoek}', '\\text{cosinusregel: } c^2 = a^2 + b^2 - 2ab \\cos C'] },
+    { vraag: 'Welke regel gebruik je om c te berekenen? Schrijf de formule.', tex: 'a = 8, \\quad b = 10, \\quad C = 55°', stappen: ['C \\text{ ligt tussen } a \\text{ en } b: \\text{ ingesloten hoek}', '\\text{cosinusregel: } c^2 = a^2 + b^2 - 2ab \\cos C'] },
   ],
   soorten: {
     welke: { naam: 'Sinus- of cosinusregel?', gen() {

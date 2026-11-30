@@ -52,8 +52,8 @@ const D1 = {
   theorie: `${def('Telprobleem', '<p>Een vraagstuk waarbij je het <b>aantal mogelijkheden</b> bepaalt: op hoeveel manieren kan iets gebeuren, gekozen of samengesteld worden?</p>')}
     ${def('Boomdiagram', '<p>Je bouwt het stap voor stap op: bij elke stap een nieuwe laag vertakkingen, één tak per mogelijkheid. Het aantal combinaties is het aantal <b>eindtakken</b> (helemaal rechts).</p>')}
     ${def('Vermenigvuldigingsregel', '<p>Bestaat een keuzeproces uit opeenvolgende stappen met $n_1, n_2, n_3, \\ldots$ mogelijkheden, dan is het totaal aantal combinaties $n_1 \\times n_2 \\times n_3 \\times \\ldots$</p>')}`,
-  voorbeelden: [{ html: boom([['vervoer', 'fiets', 'bus'], ['route', 'kort', 'mooi', 'veilig']]), stappen: ['2 \\text{ takken, telkens } 3 \\text{ verder}: \\quad 2 \\times 3 = 6 \\text{ eindtakken}'] },
-    { tex: '\\text{4 keer een muntstuk opgooien}', stappen: ['2 \\times 2 \\times 2 \\times 2 = 16 \\text{ uitkomsten}'] }],
+  voorbeelden: [{ vraag: 'Hoeveel mogelijkheden zijn er in totaal?', html: boom([['vervoer', 'fiets', 'bus'], ['route', 'kort', 'mooi', 'veilig']]), stappen: ['2 \\text{ takken, telkens } 3 \\text{ verder}: \\quad 2 \\times 3 = 6 \\text{ eindtakken}'] },
+    { vraag: 'Hoeveel mogelijke uitkomsten zijn er?', tex: '\\text{4 keer een muntstuk opgooien}', stappen: ['2 \\times 2 \\times 2 \\times 2 = 16 \\text{ uitkomsten}'] }],
   soorten: {
     boom: { naam: 'Eindtakken tellen', gen() { const k = kies([2, 3]), st = schud(KEUZES.map((x, i) => i)).slice(0, k).map(i => { const [n, o] = KEUZES[i]; return [n, ...schud(o).slice(0, rnd(2, 3))]; }), n = st.reduce((a, s) => a * (s.length - 1), 1);
       return { soort: 'boom', html: boom(st) + vraag('Hoeveel mogelijke combinaties zijn er?'), sleutel: `b${st.map(s => s.length).join('')}${st.map(s => s[0]).join()}`, antw: getal(n), uitleg: [`${st.map(s => s.length - 1).join(' \\times ')} = ${n}`] }; } },
@@ -73,7 +73,7 @@ const D2 = {
   nr: 2, titel: 'Venndiagram met 2 verzamelingen', kort: 'Overlappende eigenschappen binnen één groep.', rekenmachine: false,
   theorie: `${def('Venndiagram', '<p>Gebruik je bij <b>overlappende eigenschappen</b> binnen één groep. Elke verzameling is een cirkel; de overlapping (de <b>doorsnede</b>) bevat wie tot beide behoort.</p>')}
     ${kader('Werkwijze: van binnen naar buiten', '<ol><li>Vul eerst de <b>doorsnede</b> in (beide).</li><li>Enkel A = aantal in A − doorsnede; enkel B = aantal in B − doorsnede.</li><li>Geen van beide = totaal − (enkel A + doorsnede + enkel B).</li></ol><p class="midden">totaal = enkel A + enkel B + (A én B) + geen van beide</p>', 'werk')}`,
-  voorbeelden: [{ html: opgave('In een groep van 32 jongeren hebben 18 een hond en 14 een kat; 6 hebben beide.') + venn2({ A: 12, AB: 6, B: 8, geen: 6 }, ['Hond', 'Kat']), stappen: ['\\text{enkel hond: } 18 - 6 = 12, \\quad \\text{enkel kat: } 14 - 6 = 8', '\\text{minstens één: } 12 + 6 + 8 = 26, \\quad \\text{geen: } 32 - 26 = 6'] }],
+  voorbeelden: [{ vraag: 'Hoeveel jongeren hebben enkel een hond, enkel een kat, minstens één van beide en geen van beide?', html: opgave('In een groep van 32 jongeren hebben 18 een hond en 14 een kat; 6 hebben beide.') + venn2({ A: 12, AB: 6, B: 8, geen: 6 }, ['Hond', 'Kat']), stappen: ['\\text{enkel hond: } 18 - 6 = 12, \\quad \\text{enkel kat: } 14 - 6 = 8', '\\text{minstens één: } 12 + 6 + 8 = 26, \\quad \\text{geen: } 32 - 26 = 6'] }],
   soorten: {
     geen: { naam: 'Geen van beide', gen() { const d = data2(), [gr, p, q, P, Q] = kies(GROEP2);
       return { soort: 'geen', html: opgave(`Van ${d.tot} ${gr} hebben/doen ${d.nA} ${p} en ${d.nB} ${q}; ${d.AB} ${p} én ${q}.`) + venn2({ A: null, AB: d.AB, B: null, geen: '?' }, [P, Q]) + vraag(`Hoeveel ${gr} hebben/doen geen van beide?`), sleutel: `g${d.tot}${d.nA}${d.nB}${d.AB}${P}`,
@@ -97,7 +97,7 @@ const D3 = {
   nr: 3, titel: 'Venndiagram met 3 verzamelingen', kort: '7 gebieden binnen de cirkels, 1 erbuiten.', rekenmachine: false,
   theorie: `${def('Drie verzamelingen', '<p>Drie cirkels die elkaar overlappen geven <b>7 gebieden</b> binnen de cirkels: 3 “enkel”-gebieden, 3 gebieden met telkens 2 verzamelingen en 1 gebied met alle 3. Daarnaast is er het gebied <b>buiten</b> alle cirkels.</p>')}
     ${kader('Werkwijze: van binnen naar buiten', '<ol><li>Begin met het middelste gebied (alle drie).</li><li>Dan de gebieden met twee: “A én B” min “alle drie”.</li><li>Dan de “enkel”-gebieden: totaal in A min de drie andere gebieden in A.</li><li>Minstens één = som van de 7 gebieden; geen = totaal − minstens één.</li></ol>', 'werk')}`,
-  voorbeelden: [{ html: opgave('Van 40 leerlingen volgen er 20 Frans, 18 Engels en 15 Duits. 7 volgen Frans én Engels, 5 Frans én Duits, 6 Engels én Duits, en 3 volgen alle drie.') + venn3({ ABC: 3, AB: 4, AC: 2, BC: 3, A: 11, B: 8, C: 7, geen: 2 }, ['Frans', 'Engels', 'Duits']),
+  voorbeelden: [{ vraag: 'Vul het venndiagram in. Hoeveel leerlingen volgen enkel Frans?', html: opgave('Van 40 leerlingen volgen er 20 Frans, 18 Engels en 15 Duits. 7 volgen Frans én Engels, 5 Frans én Duits, 6 Engels én Duits, en 3 volgen alle drie.') + venn3({ ABC: 3, AB: 4, AC: 2, BC: 3, A: 11, B: 8, C: 7, geen: 2 }, ['Frans', 'Engels', 'Duits']),
     stappen: ['\\text{midden: } 3; \\quad F \\cap E: 7 - 3 = 4, \\quad F \\cap D: 5 - 3 = 2, \\quad E \\cap D: 6 - 3 = 3', '\\text{enkel F: } 20 - 4 - 2 - 3 = 11, \\quad \\text{enkel E: } 18 - 4 - 3 - 3 = 8, \\quad \\text{enkel D: } 15 - 2 - 3 - 3 = 7', '\\text{minstens één: } 38, \\quad \\text{geen: } 40 - 38 = 2'] }],
   soorten: {
     som: { naam: 'Minstens één / totaal', gen() { const w = data3(), n = kies(SPORT), tot = kies([true, false]);
@@ -121,7 +121,7 @@ const D4 = {
   nr: 4, titel: 'Boomdiagram of venndiagram?', kort: 'Opeenvolgende stappen of overlappende eigenschappen.', rekenmachine: false,
   theorie: `${kader('Welke methode kies je?', '<table class="tabel"><tr><th>situatie</th><th>methode</th></tr><tr><td><b>opeenvolgende</b>, onafhankelijke keuzestappen (menu, kledingcombinaties, codes)</td><td>boomdiagram / vermenigvuldigingsregel</td></tr><tr><td><b>overlappende</b> eigenschappen binnen één groep (talen, sporten, hobby’s)</td><td>venndiagram</td></tr></table>', 'eig')}
     <p>Vraag jezelf eerst af: gaat het over <b>opeenvolgende stappen</b> of over <b>overlappende eigenschappen</b>?</p>`,
-  voorbeelden: [{ tex: '\\text{5 broeken, 4 truien, 3 paar schoenen}', stappen: ['\\text{opeenvolgende keuzes: boomdiagram of vermenigvuldigingsregel}', '5 \\times 4 \\times 3 = 60'] }],
+  voorbeelden: [{ vraag: 'Hoeveel verschillende outfits kun je samenstellen?', tex: '\\text{5 broeken, 4 truien, 3 paar schoenen}', stappen: ['\\text{opeenvolgende keuzes: boomdiagram of vermenigvuldigingsregel}', '5 \\times 4 \\times 3 = 60'] }],
   soorten: {
     welke: { naam: 'Welke methode?', gen() { const [s, j] = kies(SIT); return { soort: 'welke', html: opgave(s) + vraag('Welke methode is het meest geschikt?'), sleutel: `w${s}`, antw: tekstKeuze(['boomdiagram', 'venndiagram'], j), uitleg: [tx(j === 'boomdiagram' ? 'Opeenvolgende keuzestappen.' : 'Overlappende eigenschappen binnen één groep.')] }; } },
     inzicht: { naam: 'Inzicht', gen() { const [v, j, f, u] = kies([

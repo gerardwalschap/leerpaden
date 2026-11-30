@@ -590,8 +590,8 @@ const D2 = {
       <ul><li><b>Domein:</b> $\\mathbb{R}$ &nbsp;·&nbsp; <b>Bereik:</b> $[-1, 1]$</li><li><b>Periode:</b> $2\\pi$ (na elke $2\\pi$ herhaalt de grafiek zich exact)</li><li><b>Evenwichtslijn:</b> $y = 0$</li>
       <li>Nulwaarden in $[0, 2\\pi]$: $0$, $\\pi$ en $2\\pi$. Top: $\\sin\\frac{\\pi}{2} = 1$. Dal: $\\sin\\frac{3\\pi}{2} = -1$.</li></ul></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: '\\sin\\left(\\frac{5\\pi}{2}\\right)', stappen: ['\\frac{5\\pi}{2} = \\frac{\\pi}{2} + 2\\pi: \\text{ één periode verder}', '\\sin\\left(\\frac{5\\pi}{2}\\right) = \\sin\\left(\\frac{\\pi}{2}\\right) = 1'] },
-    { tex: '\\sin x = 1{,}5', stappen: ['\\text{Het bereik van } \\sin x \\text{ is } [-1, 1]', '\\text{Dat kan dus niet.}'] },
+    { vraag: 'Bereken zonder rekenmachine.', tex: '\\sin\\left(\\frac{5\\pi}{2}\\right)', stappen: ['\\frac{5\\pi}{2} = \\frac{\\pi}{2} + 2\\pi: \\text{ één periode verder}', '\\sin\\left(\\frac{5\\pi}{2}\\right) = \\sin\\left(\\frac{\\pi}{2}\\right) = 1'] },
+    { vraag: 'Heeft deze vergelijking een oplossing?', tex: '\\sin x = 1{,}5', stappen: ['\\text{Het bereik van } \\sin x \\text{ is } [-1, 1]', '\\text{Dat kan dus niet.}'] },
   ],
   soorten: {
     waarde: { naam: 'Sinuswaarde', gen() {
@@ -647,8 +647,8 @@ const D3 = {
       <tr><td>${kaalS((x) => Math.sin(2 * x), { y: [-1.5, 1.5] })}<br>$\\sin(2x)$: periode $\\pi$</td><td>${kaalS((x) => Math.sin(x - PI / 2), { y: [-1.5, 1.5] })}<br>$\\sin\\left(x - \\frac{\\pi}{2}\\right)$: $\\frac{\\pi}{2}$ naar rechts</td></tr></table>
       <p>$\\sin\\left(x + \\frac{\\pi}{3}\\right)$: $\\frac{\\pi}{3}$ naar <b>links</b> ($p = -\\frac{\\pi}{3}$). &nbsp; $\\sin\\left(\\frac{x}{2}\\right)$: periode $2\\pi : \\frac{1}{2} = 4\\pi$ (uitgerekt).</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'h(x) = \\sin(3x)', stappen: ['b = 3', '\\text{periode } 2\\pi : 3 = \\frac{2\\pi}{3}: \\text{ de grafiek wordt samengedrukt}'] },
-    { tex: 'g(x) = \\sin x - 3', stappen: ['k = -3', '\\text{de grafiek schuift 3 omlaag: evenwichtslijn } y = -3'] },
+    { vraag: 'Hoe verandert de grafiek van sin x? Bepaal de periode.', tex: 'h(x) = \\sin(3x)', stappen: ['b = 3', '\\text{periode } 2\\pi : 3 = \\frac{2\\pi}{3}: \\text{ de grafiek wordt samengedrukt}'] },
+    { vraag: 'Hoe verandert de grafiek van sin x? Geef de evenwichtslijn.', tex: 'g(x) = \\sin x - 3', stappen: ['k = -3', '\\text{de grafiek schuift 3 omlaag: evenwichtslijn } y = -3'] },
   ],
   soorten: {
     param: { naam: 'Welke parameter?', gen() {
@@ -696,7 +696,7 @@ const D4 = {
       ${sgraf([{ f: (x) => 1.5 * Math.sin(2 * x) + 2 }], { y: [-0.5, 4], ha: [2], punten: [{ x: PI / 4, y: 3.5 }, { x: 5 * PI / 4, y: 3.5 }, { x: 3 * PI / 4, y: 0.5 }] })}
       <p>Hoogste punt 3,5, laagste punt 0,5: evenwichtslijn $y = 2$, amplitude 1,5, bereik $[0{,}5 \\,;\\, 3{,}5]$. Toppen bij $\\frac{\\pi}{4}$ en $\\frac{5\\pi}{4}$: periode $\\pi$.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'f(x) = 3 \\cdot \\sin\\left(x + \\frac{\\pi}{4}\\right) - 2', stappen: ['\\text{amplitude } 3, \\; \\text{evenwichtslijn } y = -2', '\\text{bereik } [-2 - 3, -2 + 3] = [-5, 1]', 'x + \\frac{\\pi}{4} = x - \\left(-\\frac{\\pi}{4}\\right): \\; \\frac{\\pi}{4} \\text{ naar links}'] },
+    { vraag: 'Bepaal de amplitude, de evenwichtslijn, het bereik en de horizontale verschuiving.', tex: 'f(x) = 3 \\cdot \\sin\\left(x + \\frac{\\pi}{4}\\right) - 2', stappen: ['\\text{amplitude } 3, \\; \\text{evenwichtslijn } y = -2', '\\text{bereik } [-2 - 3, -2 + 3] = [-5, 1]', 'x + \\frac{\\pi}{4} = x - \\left(-\\frac{\\pi}{4}\\right): \\; \\frac{\\pi}{4} \\text{ naar links}'] },
   ],
   soorten: {
     ampEv: { naam: 'Amplitude en evenwichtslijn', gen() {
@@ -755,7 +755,7 @@ const D5 = {
       ${sgraf([{ f: Math.sin }], { punten: [{ x: Math.asin(0.8), y: 0.8 }, { x: PI - Math.asin(0.8), y: 0.8 }], ha: [0.8] })}
       <p>Twee snijpunten: $x \\approx 0{,}93$ en $x \\approx 2{,}21$. &nbsp; $2 \\cdot \\sin x - 1 = -2$: $x \\approx 3{,}67$ en $x \\approx 5{,}76$. &nbsp; $\\sin x = 1{,}5$: geen oplossingen (bereik $[-1, 1]$).</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: '\\sin x = -0{,}5 \\text{ op } [0, 2\\pi]', stappen: ['\\text{Snijpunt met } y = -0{,}5', 'x \\approx 3{,}67 \\text{ en } x \\approx 5{,}76 \\quad (\\text{twee oplossingen})'] },
+    { vraag: 'Los de vergelijking grafisch op.', tex: '\\sin x = -0{,}5 \\text{ op } [0, 2\\pi]', stappen: ['\\text{Snijpunt met } y = -0{,}5', 'x \\approx 3{,}67 \\text{ en } x \\approx 5{,}76 \\quad (\\text{twee oplossingen})'] },
   ],
   soorten: {
     los: { naam: 'Los op in [0, 2π]', gen() {
@@ -800,7 +800,7 @@ const D6 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld: $k(x) = 2 \\cdot \\sin x + 1$ op $\\left[0, \\frac{\\pi}{2}\\right]$</div>
       <p>Volledig bereik $[-1, 3]$, maar op $\\left[0, \\frac{\\pi}{2}\\right]$ stijgt $k$ van $k(0) = 1$ tot $k\\left(\\frac{\\pi}{2}\\right) = 3$: bereik $[1, 3]$.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'g(x) = \\sin x \\text{ op } [0, \\pi]', stappen: ['\\text{nulwaarden } 0 \\text{ en } \\pi', '\\text{maximum } 1 \\text{ in } x = \\frac{\\pi}{2}', '\\text{bereik } [0, 1]'] },
+    { vraag: 'Bepaal de nulwaarden, het maximum en het bereik van g.', tex: 'g(x) = \\sin x \\text{ op } [0, \\pi]', stappen: ['\\text{nulwaarden } 0 \\text{ en } \\pi', '\\text{maximum } 1 \\text{ in } x = \\frac{\\pi}{2}', '\\text{bereik } [0, 1]'] },
   ],
   soorten: {
     bereik: { naam: 'Bereik op het interval', gen() {
@@ -862,7 +862,7 @@ const D7 = {
       <p><b>Bloeddruk</b> tussen 80 en 120 mmHg, elke hartslag 0,8 s: evenwichtslijn 100 mmHg, amplitude 20 mmHg, periode 0,8 s, dus $60 : 0{,}8 = 75$ slagen per minuut.</p>
       <p><b>Slaapcycli:</b> 5 volledige cycli in 7,5 uur: periode $7{,}5 : 5 = 1{,}5$ uur $= 90$ minuten.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { html: opgave2('De hartslag van een pasgeborene schommelt tijdens de slaap tussen 110 en 130 slagen per minuut.'), stappen: ['\\text{evenwichtslijn: } (130 + 110) : 2 = 120', '\\text{amplitude: } (130 - 110) : 2 = 10 \\text{ slagen per minuut}'] },
+    { vraag: 'Bepaal de evenwichtslijn en de amplitude.', html: opgave2('De hartslag van een pasgeborene schommelt tijdens de slaap tussen 110 en 130 slagen per minuut.'), stappen: ['\\text{evenwichtslijn: } (130 + 110) : 2 = 120', '\\text{amplitude: } (130 - 110) : 2 = 10 \\text{ slagen per minuut}'] },
   ],
   soorten: {
     ampEv: { naam: 'Evenwichtslijn en amplitude', gen() {

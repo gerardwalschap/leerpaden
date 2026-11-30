@@ -137,9 +137,9 @@ const D1 = {
       <p>$\\sqrt{49} = 7$, want $7^2 = 49$ &nbsp;·&nbsp; $\\sqrt[3]{64} = 4$, want $4^3 = 64$ &nbsp;·&nbsp; $\\sqrt[3]{-8} = -2$, want $(-2)^3 = -8$</p>
       <p>$\\sqrt[4]{81} = 3$, want $3^4 = 81$ &nbsp;·&nbsp; $\\sqrt[5]{-32} = -2$, want $(-2)^5 = -32$ &nbsp;·&nbsp; $\\sqrt[4]{-16}$ bestaat niet in $\\mathbb{R}$</p></div>`,
   voorbeelden: [
-    { tex: 'g(x) = \\sqrt[9]{x}', stappen: ['n = 9 \\text{ is oneven}', '\\Rightarrow g \\text{ is een oneven machtswortelfunctie}'] },
-    { tex: '\\sqrt[3]{-27}', stappen: ['(-3)^3 = -27', '\\Rightarrow \\sqrt[3]{-27} = -3'] },
-    { tex: '\\sqrt[6]{-64}', stappen: ['n = 6 \\text{ is even en } -64 \\text{ is negatief}', '\\Rightarrow \\sqrt[6]{-64} \\text{ bestaat niet in } \\mathbb{R}'] },
+    { vraag: 'Is g een even of een oneven machtswortelfunctie?', tex: 'g(x) = \\sqrt[9]{x}', stappen: ['n = 9 \\text{ is oneven}', '\\Rightarrow g \\text{ is een oneven machtswortelfunctie}'] },
+    { vraag: 'Bereken, als het bestaat.', tex: '\\sqrt[3]{-27}', stappen: ['(-3)^3 = -27', '\\Rightarrow \\sqrt[3]{-27} = -3'] },
+    { vraag: 'Bereken, als het bestaat.', tex: '\\sqrt[6]{-64}', stappen: ['n = 6 \\text{ is even en } -64 \\text{ is negatief}', '\\Rightarrow \\sqrt[6]{-64} \\text{ bestaat niet in } \\mathbb{R}'] },
   ],
   soorten: {
     evenOneven: { naam: 'Even of oneven (voorschrift)', gen() {
@@ -239,8 +239,8 @@ const D2 = {
       ${graf([{ n: 2, label: '√x' }, { n: 4, label: '⁴√x', kleur: ORANJE }], { x: [-2, 10], y: [-2, 4] })}
       <p>$\\sqrt{x}$, $\\sqrt[4]{x}$, $\\sqrt[6]{x}$, …: zelfde domein, bereik en gedrag op oneindig. Enkel de <b>kromming</b> verschilt lichtjes.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = \\sqrt[6]{x}', html: grafEven(6, 'f'), stappen: ['n = 6 \\text{ is even}', `\\text{dom } f = ${POS_TEX} \\quad \\text{ber } f = ${POS_TEX}`, `${LIM('+\\infty', 6)} = +\\infty \\text{ (geen horizontale asymptoot)}`, '\\text{nulwaarde: } x = 0 \\text{; steeds stijgend}'] },
-    { tex: '\\lim\\limits_{x \\to -\\infty} \\sqrt[4]{x}', stappen: ['n = 4 \\text{ is even: dom} = [0, +\\infty{[}', '\\text{kan niet: } x \\text{ kan niet naar } -\\infty'] },
+    { vraag: 'Bepaal het domein, het bereik en de limiet voor x → +∞.', tex: 'f(x) = \\sqrt[6]{x}', html: grafEven(6, 'f'), stappen: ['n = 6 \\text{ is even}', `\\text{dom } f = ${POS_TEX} \\quad \\text{ber } f = ${POS_TEX}`, `${LIM('+\\infty', 6)} = +\\infty \\text{ (geen horizontale asymptoot)}`, '\\text{nulwaarde: } x = 0 \\text{; steeds stijgend}'] },
+    { vraag: 'Bereken de limiet, als die bestaat.', tex: '\\lim\\limits_{x \\to -\\infty} \\sqrt[4]{x}', stappen: ['n = 4 \\text{ is even: dom} = [0, +\\infty{[}', '\\text{kan niet: } x \\text{ kan niet naar } -\\infty'] },
   ],
   soorten: {
     domein: { naam: 'Domein (voorschrift)', gen() { return domeinVraag('domein', kies(EVEN_N)); } },
@@ -279,8 +279,8 @@ const D3 = {
     <div class="kader"><div class="kader-titel">Even of oneven aan de grafiek?</div>
       <p>Ligt de grafiek ook <b>links van de $y$-as</b>? Dan is het domein $\\mathbb{R}$: <b>oneven</b>. Begint de grafiek in de oorsprong en ligt ze enkel rechts van de $y$-as? Dan is het domein $${POS_TEX}$: <b>even</b>.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'g(x) = \\sqrt[7]{x}', html: grafOneven(7, 'g'), stappen: ['n = 7 \\text{ is oneven}', '\\text{dom } g = \\mathbb{R} \\quad \\text{ber } g = \\mathbb{R}', `${LIM('+\\infty', 7)} = +\\infty \\quad ${LIM('-\\infty', 7)} = -\\infty`, '\\text{geen horizontale asymptoot; nulwaarde } x = 0'] },
-    { html: graf([{ n: 4 }], { x: [-8, 8], y: [-3, 3] }), stappen: ['\\text{De grafiek begint in de oorsprong, enkel rechts van de } y\\text{-as}', `\\text{dom} = ${POS_TEX} \\Rightarrow \\text{even machtswortelfunctie}`] },
+    { vraag: 'Bepaal het domein, het bereik en de limieten van g.', tex: 'g(x) = \\sqrt[7]{x}', html: grafOneven(7, 'g'), stappen: ['n = 7 \\text{ is oneven}', '\\text{dom } g = \\mathbb{R} \\quad \\text{ber } g = \\mathbb{R}', `${LIM('+\\infty', 7)} = +\\infty \\quad ${LIM('-\\infty', 7)} = -\\infty`, '\\text{geen horizontale asymptoot; nulwaarde } x = 0'] },
+    { vraag: 'Is dit de grafiek van een even of van een oneven machtswortelfunctie? Waaraan zie je dat?', html: graf([{ n: 4 }], { x: [-8, 8], y: [-3, 3] }), stappen: ['\\text{De grafiek begint in de oorsprong, enkel rechts van de } y\\text{-as}', `\\text{dom} = ${POS_TEX} \\Rightarrow \\text{even machtswortelfunctie}`] },
   ],
   soorten: {
     domein: { naam: 'Domein', gen() { return domeinVraag('domein', kies(ONEVEN_N), kies([true, false])); } },
@@ -308,7 +308,7 @@ const D4 = {
       <li>Een <b>machtswortelfunctie</b> heeft <b>nooit</b> een horizontale asymptoot: als $x$ heel groot wordt, wordt $f(x)$ ook heel groot ($+\\infty$), alleen stijgt ze steeds trager.</li></ul></div>${INTYPEN}`,
   voorbeelden: [
     { tex: 'f(x) = \\sqrt[12]{x}: \\; \\text{kan je } x = -5 \\text{ invullen?}', stappen: ['n = 12 \\text{ is even}', '\\text{Nee: geen even machtswortel uit een negatief getal; dom } f = [0, +\\infty{[}'] },
-    { tex: 'g(x) = \\sqrt[5]{x}', stappen: ['n = 5 \\text{ is oneven}', '\\text{dom } g = \\mathbb{R}, \\; \\text{ber } g = \\mathbb{R}', `${LIM('-\\infty', 5)} = -\\infty`] },
+    { vraag: 'Bepaal het domein, het bereik en de limiet voor x → −∞.', tex: 'g(x) = \\sqrt[5]{x}', stappen: ['n = 5 \\text{ is oneven}', '\\text{dom } g = \\mathbb{R}, \\; \\text{ber } g = \\mathbb{R}', `${LIM('-\\infty', 5)} = -\\infty`] },
   ],
   soorten: {
     domein: { naam: 'Domein', gen() { return domeinVraag('domein', alleN()); } },

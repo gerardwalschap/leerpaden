@@ -50,7 +50,7 @@ const D1 = {
   nr: 1, titel: 'Een spreidingsdiagram aflezen', kort: 'Elk element is een punt (x, y).', rekenmachine: false,
   theorie: `${kader('Van één naar twee veranderlijken', '<p>Tot nu toe werkte je met <b>één</b> veranderlijke (frequentietabel, histogram, gemiddelde, standaardafwijking). Wil je weten of twee veranderlijken <b>samenhangen</b>, dan gebruik je een spreidingsdiagram.</p>')}
     ${def('Spreidingsdiagram', '<p>Een grafiek waarin elk element van een dataset wordt voorgesteld door een <b>punt $(x, y)$</b>: $x$ is de waarde van de eerste veranderlijke, $y$ de waarde van de tweede.</p>')}`,
-  voorbeelden: [{ html: diagram({ ...DATA[0][3], punten: DATA[0][2].map(([x, y]) => [x, y]), xn: DATA[0][0], yn: DATA[0][1] }), stappen: ['\\text{elk punt is één leerling: bv. } (6, 15): 6 \\text{ uur gestudeerd, 15 op 20}'] }],
+  voorbeelden: [{ vraag: 'Wat stelt één punt in het spreidingsdiagram voor?', html: diagram({ ...DATA[0][3], punten: DATA[0][2].map(([x, y]) => [x, y]), xn: DATA[0][0], yn: DATA[0][1] }), stappen: ['\\text{elk punt is één leerling: bv. } (6, 15): 6 \\text{ uur gestudeerd, 15 op 20}'] }],
   soorten: {
     lees: { naam: 'Een punt aflezen', gen() { const [xn, yn, P, as] = kies(DATA), i = rnd(0, P.length - 1), [x, y] = P[i], wat = kies(['x', 'y']);
       const pts = P.map(([a, b], j) => [a, b, j === i ? 'P' : '', j === i ? '#e8772e' : undefined]);
@@ -79,7 +79,7 @@ const D2 = {
   theorie: `${def('Positief verband', '<p>$y$ <b>stijgt</b> als $x$ stijgt: de wolk loopt van <b>linksonder naar rechtsboven</b>. Bv. meer studietijd, meestal een hoger cijfer.</p>')}
     ${def('Negatief verband', '<p>$y$ <b>daalt</b> als $x$ stijgt: de wolk loopt van <b>linksboven naar rechtsonder</b>. Bv. hoe ouder een auto, hoe lager meestal de prijs.</p>')}
     ${def('Geen verband', '<p>De punten liggen <b>willekeurig verspreid</b>, zonder stijgende of dalende tendens. Bv. schoenmaat en toetsresultaat.</p>')}`,
-  voorbeelden: [{ html: diagram({ ...ASSEN, punten: wolk('neg', 0.8) }), stappen: ['\\text{van linksboven naar rechtsonder: negatief verband}'] }],
+  voorbeelden: [{ vraag: 'Welk soort verband toont dit spreidingsdiagram?', html: diagram({ ...ASSEN, punten: wolk('neg', 0.8) }), stappen: ['\\text{van linksboven naar rechtsonder: negatief verband}'] }],
   soorten: {
     figuur: { naam: 'Welk verband zie je?', gen() { const s = kies(['pos', 'neg', 'geen']);
       return { soort: 'figuur', html: diagram({ ...ASSEN, punten: wolk(s, 0.9) }) + vraag('Welk soort verband toont dit spreidingsdiagram?'), sleutel: `f${s}${Math.random()}`, antw: tekstKeuze(Object.values(SOORT), SOORT[s]),
@@ -96,7 +96,7 @@ const D3 = {
   theorie: `${def('Lineair versus niet-lineair', '<p>Volgen de punten ongeveer een <b>rechte</b>: <b>lineair</b> verband. Volgen ze een <b>curve</b> (bv. een parabool): <b>niet-lineair</b> of <b>kromlijnig</b> verband. Bv. de remafstand groeit kwadratisch met de snelheid (denk aan $f(x) = c \\cdot x^2$).</p>')}
     ${def('Sterkte van een verband', '<p>Hoe <b>dichter</b> de punten bij een denkbeeldige rechte (of curve) liggen, hoe <b>sterker</b> het verband. Liggen ze sterk verspreid, dan is het verband <b>zwak</b>, ook al is er een stijgende of dalende tendens.</p>')}
     ${kader('Werkwijze', '<p>Kijk eerst naar de <b>richting</b> (stijgend, dalend, geen), dan naar de <b>vorm</b> (recht of gebogen), dan naar de <b>spreiding</b> (sterk of zwak).</p>', 'eig')}`,
-  voorbeelden: [{ html: diagram({ ...ASSEN, punten: wolk('krom', 0.3) }), stappen: ['\\text{stijgend, maar gebogen: kromlijnig verband}'] }],
+  voorbeelden: [{ vraag: 'Beschrijf de vorm van het verband: lineair of kromlijnig?', html: diagram({ ...ASSEN, punten: wolk('krom', 0.3) }), stappen: ['\\text{stijgend, maar gebogen: kromlijnig verband}'] }],
   soorten: {
     vorm: { naam: 'Lineair of kromlijnig?', gen() { const k = kies([true, false]);
       return { soort: 'vorm', html: diagram({ ...ASSEN, punten: wolk(k ? 'krom' : kies(['pos', 'neg']), 0.3) }) + vraag('Is dit verband lineair of niet-lineair (kromlijnig)?'), sleutel: `v${k}${Math.random()}`, antw: tekstKeuze(['lineair', 'niet-lineair (kromlijnig)'], k ? 'niet-lineair (kromlijnig)' : 'lineair'),
@@ -124,7 +124,7 @@ const D4 = {
   theorie: `${def('Trendlijn', '<p>De <b>trendlijn</b> is de rechte die het best bij de puntenwolk past. Je tekent ze <b>met het oog</b>: ongeveer <b>even veel punten boven als onder</b> de rechte, zo dicht mogelijk bij alle punten. Je houdt rekening met <b>alle</b> punten, niet enkel met het eerste en het laatste.</p>')}
     ${def('Voorspellen', '<p>Op de trendlijn lees je de $y$-waarde af die bij een $x$-waarde past. Ligt die $x$ <b>binnen</b> het bereik van je data, dan <b>interpoleer</b> je; ligt ze <b>buiten</b> het bereik, dan <b>extrapoleer</b> je.</p>')}
     ${kader('Let op', '<p>Een trendlijn geeft een <b>schatting</b>, geen exact resultaat. Extrapoleren ver buiten je data is extra onzeker.</p>', 'eig')}`,
-  voorbeelden: [{ html: diagram({ x: [0, 10, 2], y: [0, 20, 4], punten: DATA[0][2], lijn: [[0, 7], [10, 19]], xn: 'studietijd (uur)', yn: 'examencijfer' }), stappen: ['\\text{bij 5 uur lees je op de trendlijn af: ongeveer } 13'] }],
+  voorbeelden: [{ vraag: 'Hoeveel zal een leerling die 5 uur studeert ongeveer halen volgens de trendlijn?', html: diagram({ x: [0, 10, 2], y: [0, 20, 4], punten: DATA[0][2], lijn: [[0, 7], [10, 19]], xn: 'studietijd (uur)', yn: 'examencijfer' }), stappen: ['\\text{bij 5 uur lees je op de trendlijn af: ongeveer } 13'] }],
   soorten: {
     aflezen: { naam: 'Aflezen op de trendlijn', gen() { const T = trendData(), x = kies([2, 4, 6, 8].filter(v => Number.isInteger(T.y(v)))) ?? 4; if (!Number.isInteger(T.y(x))) return this.gen();
       return { soort: 'aflezen', html: diagram({ x: [0, 10, 2], y: [0, 20, 2], punten: T.P, lijn: [[0, T.y(0)], [10, T.y(10)]] }) + vraag(`Lees op de trendlijn af: welke y-waarde past bij x = ${x}?`), sleutel: `a${T.a}${T.b}${x}`,
@@ -155,7 +155,7 @@ const D5 = {
   nr: 5, titel: 'Uitschieters en correlatie versus causaliteit', kort: 'Een punt buiten de tendens · samenhang is geen oorzaak.', rekenmachine: false,
   theorie: `${def('Uitschieter', '<p>Een punt dat <b>duidelijk buiten de algemene tendens</b> van de andere punten valt. Het kan wijzen op een meetfout, een uitzonderlijk geval of toeval. Negeer het niet zomaar: ga na of er een goede verklaring is.</p>')}
     ${def('Correlatie is geen oorzakelijk verband', '<p>Een <b>correlatie</b> toont enkel dat twee veranderlijken samenhangen. Dat betekent niet dat de ene de andere <b>veroorzaakt</b> (<b>causaliteit</b>). Vaak hangen beide samen met een <b>derde factor</b>. Voor een oorzakelijk verband heb je bijkomend (vaak experimenteel) bewijs nodig.</p>')}`,
-  voorbeelden: [{ tex: '\\text{meer verkochte ijsjes en meer zonnebrillen}', stappen: ['\\text{correlatie: beide stijgen samen}', '\\text{geen oorzaak: beide hangen af van het zonnige weer}'] }],
+  voorbeelden: [{ vraag: 'Is er correlatie? Is er ook een oorzakelijk verband?', tex: '\\text{meer verkochte ijsjes en meer zonnebrillen}', stappen: ['\\text{correlatie: beide stijgen samen}', '\\text{geen oorzaak: beide hangen af van het zonnige weer}'] }],
   soorten: {
     uitschieter: { naam: 'Welk punt is de uitschieter?', gen() { const r = kies(['pos', 'neg']), P = [...Array(12)].map((_, i) => { const x = W.rond(0.6 + i * 0.8 + 0.2 * Math.random(), 2), y = r === 'pos' ? 1 + 0.8 * x : 9 - 0.8 * x; return [x, W.rond(y + 0.45 * ruis(), 2)]; }), lab = 'ABCDE', idx = [1, 3, 5, 8, 10], u = kies([...Array(5).keys()]);
       const i = idx[u], [x] = P[i], yt = r === 'pos' ? 1 + 0.8 * x : 9 - 0.8 * x; P[i] = [x, W.rond(yt > 5 ? yt - 4.5 : yt + 4.5, 2)];

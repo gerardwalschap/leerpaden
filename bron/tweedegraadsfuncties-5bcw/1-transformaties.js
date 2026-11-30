@@ -367,9 +367,9 @@ const D5 = {
       <p class="klein">Controle: de nulwaarden van $x^2 - 6x + 5$ zijn $1$ en $5$; het midden is $3 = h$.</p>
       <p class="klein">Is het getal bij $x$ oneven, dan krijg je breuken: $x^2 + 5x + 1 = \\left(x + \\frac{5}{2}\\right)^2 - \\frac{21}{4}$. Typ <code>(x + 5/2)^2 - 21/4</code>.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 - 4x + 7', stappen: ['= x^2 - 4x + 4 - 4 + 7', '= (x - 2)^2 + 3', '\\text{top } (2, 3)'] },
-    { tex: 'f(x) = x^2 + 6x', stappen: ['= x^2 + 6x + 9 - 9', '= (x + 3)^2 - 9', '\\text{top } (-3, -9)'] },
-    { tex: 'f(x) = x^2 - 3x + 4', stappen: ['= x^2 - 3x + \\frac{9}{4} - \\frac{9}{4} + 4', '= \\left(x - \\frac{3}{2}\\right)^2 + \\frac{7}{4}', '\\text{top } \\left(\\frac{3}{2}, \\frac{7}{4}\\right)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 - 4x + 7', stappen: ['= x^2 - 4x + 4 - 4 + 7', '= (x - 2)^2 + 3', '\\text{top } (2, 3)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 + 6x', stappen: ['= x^2 + 6x + 9 - 9', '= (x + 3)^2 - 9', '\\text{top } (-3, -9)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 - 3x + 4', stappen: ['= x^2 - 3x + \\frac{9}{4} - \\frac{9}{4} + 4', '= \\left(x - \\frac{3}{2}\\right)^2 + \\frac{7}{4}', '\\text{top } \\left(\\frac{3}{2}, \\frac{7}{4}\\right)'] },
   ],
   soorten: {
     even: { naam: 'Even getal bij x', gen() { const b = 2 * nz(-6, 6), c = rnd(-12, 15); return afsplitsVraag(1, b, c, 'even'); } },
@@ -390,9 +390,9 @@ const D6 = {
       <p class="midden">$-x^2 + 6x - 4 = -(x^2 - 6x + 9 - 9) - 4 = -(x - 3)^2 + 9 - 4 = -(x - 3)^2 + 5$</p>
       <p class="let-op">Let op bij een negatieve $a$: $-(\\ldots - 9)$ wordt $+9$ buiten de haakjes.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = 3x^2 + 12x + 5', stappen: ['= 3(x^2 + 4x + 4 - 4) + 5', '= 3(x + 2)^2 - 12 + 5', '= 3(x + 2)^2 - 7 \\quad \\text{top } (-2, -7)'] },
-    { tex: 'f(x) = -2x^2 - 4x + 1', stappen: ['= -2(x^2 + 2x + 1 - 1) + 1', '= -2(x + 1)^2 + 2 + 1', '= -2(x + 1)^2 + 3 \\quad \\text{top } (-1, 3)'] },
-    { tex: 'f(x) = 2x^2 + 6x + 1', stappen: ['= 2\\left(x^2 + 3x + \\frac{9}{4} - \\frac{9}{4}\\right) + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{9}{2} + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{7}{2} \\quad \\text{top } \\left(-\\frac{3}{2}, -\\frac{7}{2}\\right)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = 3x^2 + 12x + 5', stappen: ['= 3(x^2 + 4x + 4 - 4) + 5', '= 3(x + 2)^2 - 12 + 5', '= 3(x + 2)^2 - 7 \\quad \\text{top } (-2, -7)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = -2x^2 - 4x + 1', stappen: ['= -2(x^2 + 2x + 1 - 1) + 1', '= -2(x + 1)^2 + 2 + 1', '= -2(x + 1)^2 + 3 \\quad \\text{top } (-1, 3)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = 2x^2 + 6x + 1', stappen: ['= 2\\left(x^2 + 3x + \\frac{9}{4} - \\frac{9}{4}\\right) + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{9}{2} + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{7}{2} \\quad \\text{top } \\left(-\\frac{3}{2}, -\\frac{7}{2}\\right)'] },
   ],
   soorten: {
     positief: { naam: 'a > 1', gen() { const a = kies([2, 3, 4]), b = 2 * a * nz(-4, 4), c = rnd(-10, 12); return afsplitsVraag(a, b, c, 'positief'); } },
@@ -513,8 +513,8 @@ const D9 = {
       ${graf([{ f: parabool(1, 1, -4) }, { f: parabool(-1, -2, 5), kleur: '#e8772e' }], [{ x: 1, y: -4, label: 'min (1, −4)' }, { x: -2, y: 5, label: 'max (−2, 5)', kleur: '#e8772e' }])}</div>
     <div class="kader"><div class="kader-titel">Zo vul je in</div><p>Typ een ongelijkheid: <code>x &lt; 3</code>, <code>x &gt; -2</code> of <code>-1 &lt; x &lt; 3</code>.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -(x + 2)^2 + 9', stappen: ['\\text{nulwaarden: } (x + 2)^2 = 9 \\Rightarrow x = -5 \\text{ of } x = 1', 'a < 0: \\; f(x) > 0 \\text{ voor } -5 < x < 1, \\; f(x) < 0 \\text{ voor } x < -5 \\text{ en } x > 1'] },
-    { tex: 'f(x) = 4(x + 2)^2 + 1', stappen: ['a > 0 \\Rightarrow \\text{dalparabool}', '\\text{dalend voor } x < -2, \\text{ stijgend voor } x > -2', '\\text{minimum } (-2, 1)'] },
+    { vraag: 'Bepaal de nulwaarden en het tekenverloop van f.', tex: 'f(x) = -(x + 2)^2 + 9', stappen: ['\\text{nulwaarden: } (x + 2)^2 = 9 \\Rightarrow x = -5 \\text{ of } x = 1', 'a < 0: \\; f(x) > 0 \\text{ voor } -5 < x < 1, \\; f(x) < 0 \\text{ voor } x < -5 \\text{ en } x > 1'] },
+    { vraag: 'Waar stijgt en waar daalt f? Heeft f een maximum of een minimum?', tex: 'f(x) = 4(x + 2)^2 + 1', stappen: ['a > 0 \\Rightarrow \\text{dalparabool}', '\\text{dalend voor } x < -2, \\text{ stijgend voor } x > -2', '\\text{minimum } (-2, 1)'] },
   ],
   soorten: {
     teken: { naam: 'Tekenverloop (twee nulwaarden)', gen() {
@@ -616,7 +616,7 @@ const D11 = {
       <tr><td>nulwaarden</td><td>$x = 1$ en $x = 5$</td></tr><tr><td>tekenverloop</td><td>$+$ voor $x < 1$, $0$ in $x = 1$, $-$ voor $1 < x < 5$, $0$ in $x = 5$, $+$ voor $x > 5$</td></tr>
       <tr><td>stijgen/dalen</td><td>dalend voor $x < 3$, stijgend voor $x > 3$</td></tr><tr><td>extremum</td><td>minimum $(3, -4)$</td></tr><tr><td>symmetrie</td><td>t.o.v. de rechte $x = 3$</td></tr></table></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -2x^2 - 4x + 6', stappen: ['= -2(x^2 + 2x + 1 - 1) + 6 = -2(x + 1)^2 + 8', '\\text{top } (-1, 8), \\; \\text{bereik } ]-\\infty, 8]', '(x + 1)^2 = 4 \\Rightarrow \\text{nulwaarden } -3 \\text{ en } 1', '\\text{stijgend voor } x < -1, \\text{ dalend voor } x > -1, \\; \\text{maximum } (-1, 8)', '\\text{symmetrie-as } x = -1'] },
+    { vraag: 'Stel het volledige functieoverzicht op.', tex: 'f(x) = -2x^2 - 4x + 6', stappen: ['= -2(x^2 + 2x + 1 - 1) + 6 = -2(x + 1)^2 + 8', '\\text{top } (-1, 8), \\; \\text{bereik } ]-\\infty, 8]', '(x + 1)^2 = 4 \\Rightarrow \\text{nulwaarden } -3 \\text{ en } 1', '\\text{stijgend voor } x < -1, \\text{ dalend voor } x > -1, \\; \\text{maximum } (-1, 8)', '\\text{symmetrie-as } x = -1'] },
   ],
   soorten: {
     topBereik: { naam: 'Top en bereik', gen() { return overzichtVraag('topBereik', kies([false, true]), 'topBereik'); } },
@@ -646,8 +646,8 @@ const DF = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div>
       <p>$f(x) = 2x^2 - 8x + 3$: $p = -\\dfrac{-8}{2 \\cdot 2} = 2$ en $q = f(2) = 2 \\cdot 4 - 8 \\cdot 2 + 3 = -5$, dus $f(x) = 2(x - 2)^2 - 5$, top $S(2; -5)$.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 - 6x + 5', stappen: ['p = -\\frac{-6}{2 \\cdot 1} = 3', 'q = f(3) = 9 - 18 + 5 = -4', 'f(x) = (x - 3)^2 - 4 \\qquad S(3; -4)'] },
-    { tex: 'f(x) = -x^2 + 6x - 2', stappen: ['p = -\\frac{6}{2 \\cdot (-1)} = 3', 'q = f(3) = -9 + 18 - 2 = 7', 'f(x) = -(x - 3)^2 + 7 \\qquad S(3; 7)'] },
+    { vraag: 'Zet om naar de topvorm met de formules en geef de top.', tex: 'f(x) = x^2 - 6x + 5', stappen: ['p = -\\frac{-6}{2 \\cdot 1} = 3', 'q = f(3) = 9 - 18 + 5 = -4', 'f(x) = (x - 3)^2 - 4 \\qquad S(3; -4)'] },
+    { vraag: 'Zet om naar de topvorm met de formules en geef de top.', tex: 'f(x) = -x^2 + 6x - 2', stappen: ['p = -\\frac{6}{2 \\cdot (-1)} = 3', 'q = f(3) = -9 + 18 - 2 = 7', 'f(x) = -(x - 3)^2 + 7 \\qquad S(3; 7)'] },
   ],
   soorten: {},
   oefenMix: [['geheel', 2], ['negatief', 1], ['breuk', 1]],
@@ -677,8 +677,8 @@ const DA = {
       <p class="klein">Controle met de formule: $p = -\\frac{4}{2 \\cdot 2} = -1$ ✓</p></div>
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Typ de uitgewerkte vorm, bv. <code>2x^2 + 4x - 1</code>.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = (x - 3)^2 + 2', stappen: ['= x^2 - 6x + 9 + 2', '= x^2 - 6x + 11'] },
-    { tex: 'f(x) = -2(x - 1)^2 + 4', stappen: ['= -2(x^2 - 2x + 1) + 4', '= -2x^2 + 4x - 2 + 4', '= -2x^2 + 4x + 2'] },
+    { vraag: 'Schrijf in de algemene vorm ax² + bx + c.', tex: 'f(x) = (x - 3)^2 + 2', stappen: ['= x^2 - 6x + 9 + 2', '= x^2 - 6x + 11'] },
+    { vraag: 'Schrijf in de algemene vorm ax² + bx + c.', tex: 'f(x) = -2(x - 1)^2 + 4', stappen: ['= -2(x^2 - 2x + 1) + 4', '= -2x^2 + 4x - 2 + 4', '= -2x^2 + 4x + 2'] },
   ],
   soorten: {},
   oefenMix: [['een', 1], ['groter', 2], ['negatief', 1]],

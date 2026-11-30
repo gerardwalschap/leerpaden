@@ -270,8 +270,8 @@ const D4 = {
       <p>$> 0$: kolommen met $+$, zonder de nulwaarden &nbsp;⇒&nbsp; $V = {]}-\\infty, -1{[} \\cup {]}5, +\\infty{[}$</p></div>
     <div class="kader"><div class="kader-titel">Zo vul je in</div><p>Bij <b>nulwaarden</b> typ je beide nulwaarden met een puntkomma: <code>-1 ; 5</code>. Bij <b>oplossing</b> typ je $V$, bv. <code>]-∞, -1[ ∪ ]5, +∞[</code>.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: '-x^2 - 2x + 8 \\geq 0', stappen: ['a = -1, \\; b = -2, \\; c = 8: \\; D = (-2)^2 - 4 \\cdot (-1) \\cdot 8 = 4 + 32 = 36', 'x_{1,2} = \\dfrac{2 \\pm 6}{-2} \\Rightarrow x_1 = -4, \\; x_2 = 2', 'a < 0: \\text{ bergparabool}', `\\text{tekenschema: } ${tekenschemaTex(metNulwaarden(-1, -4, 2))}`, '\\geq 0: \\text{ kolom met } +, \\text{ mét de nulwaarden} \\Rightarrow V = [-4, 2]'] },
-    { tex: '2x^2 - 2x - 12 \\geq 0', stappen: ['a = 2, \\; b = -2, \\; c = -12: \\; D = 4 + 96 = 100', 'x_{1,2} = \\dfrac{2 \\pm 10}{4} \\Rightarrow x_1 = -2, \\; x_2 = 3', 'a > 0: \\text{ dalparabool}', `\\text{tekenschema: } ${tekenschemaTex(metNulwaarden(2, -2, 3))}`, '\\geq 0: \\text{ kolommen met } +, \\text{ mét de nulwaarden} \\Rightarrow V = {]}-\\infty, -2] \\cup [3, +\\infty{[}'] },
+    { vraag: 'Los de ongelijkheid algebraïsch op.', tex: '-x^2 - 2x + 8 \\geq 0', stappen: ['a = -1, \\; b = -2, \\; c = 8: \\; D = (-2)^2 - 4 \\cdot (-1) \\cdot 8 = 4 + 32 = 36', 'x_{1,2} = \\dfrac{2 \\pm 6}{-2} \\Rightarrow x_1 = -4, \\; x_2 = 2', 'a < 0: \\text{ bergparabool}', `\\text{tekenschema: } ${tekenschemaTex(metNulwaarden(-1, -4, 2))}`, '\\geq 0: \\text{ kolom met } +, \\text{ mét de nulwaarden} \\Rightarrow V = [-4, 2]'] },
+    { vraag: 'Los de ongelijkheid algebraïsch op.', tex: '2x^2 - 2x - 12 \\geq 0', stappen: ['a = 2, \\; b = -2, \\; c = -12: \\; D = 4 + 96 = 100', 'x_{1,2} = \\dfrac{2 \\pm 10}{4} \\Rightarrow x_1 = -2, \\; x_2 = 3', 'a > 0: \\text{ dalparabool}', `\\text{tekenschema: } ${tekenschemaTex(metNulwaarden(2, -2, 3))}`, '\\geq 0: \\text{ kolommen met } +, \\text{ mét de nulwaarden} \\Rightarrow V = {]}-\\infty, -2] \\cup [3, +\\infty{[}'] },
   ],
   soorten: {
     a1: { naam: 'a = 1 of a = −1', gen() { const x1 = rnd(-6, 5), x2 = x1 + rnd(1, 7); return algebraVraag('a1', metNulwaarden(kies([1, -1]), x1, Math.min(x2, 8)), kiesTeken()); } },
@@ -293,8 +293,8 @@ const D5 = {
       <p>$< 0$: er is geen kolom met $-$ &nbsp;⇒&nbsp; $V = \\varnothing$</p></div>
     <div class="kader"><div class="kader-titel">Zo vul je in</div><p>Geen nulwaarden? Klik bij <b>nulwaarden</b> op de knop $V = \\varnothing$. Eén nulwaarde: typ enkel die waarde.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: '-x^2 + 4x - 4 \\geq 0', stappen: ['D = 16 - 16 = 0: \\text{ één nulwaarde } x = \\dfrac{-4}{-2} = 2', 'a < 0: \\text{ bergparabool, overal } - \\text{ behalve } 0 \\text{ in } x = 2', '\\geq 0: \\text{ enkel in } x = 2 \\Rightarrow V = \\{2\\}'] },
-    { tex: '-2x^2 + x - 3 < 0', stappen: ['D = 1 - 24 = -23 < 0: \\text{ geen nulwaarden}', 'a < 0: \\; f(x) \\text{ is overal negatief}', '< 0: \\text{ overal} \\Rightarrow V = \\mathbb{R}'] },
+    { vraag: 'Los de ongelijkheid algebraïsch op.', tex: '-x^2 + 4x - 4 \\geq 0', stappen: ['D = 16 - 16 = 0: \\text{ één nulwaarde } x = \\dfrac{-4}{-2} = 2', 'a < 0: \\text{ bergparabool, overal } - \\text{ behalve } 0 \\text{ in } x = 2', '\\geq 0: \\text{ enkel in } x = 2 \\Rightarrow V = \\{2\\}'] },
+    { vraag: 'Los de ongelijkheid algebraïsch op.', tex: '-2x^2 + x - 3 < 0', stappen: ['D = 1 - 24 = -23 < 0: \\text{ geen nulwaarden}', 'a < 0: \\; f(x) \\text{ is overal negatief}', '< 0: \\text{ overal} \\Rightarrow V = \\mathbb{R}'] },
   ],
   soorten: {
     nul: { naam: 'D = 0', gen() { return algebraVraag('nul', metEen(kies([1, -1, 2, -2]), nz(-6, 6)), kiesTeken()); } },

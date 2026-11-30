@@ -36,7 +36,7 @@ const D1 = {
     <div class="kader def"><div class="kader-titel">Componenten van $\\vec{AB}$</div><p>Voor $A(x_A, y_A)$ en $B(x_B, y_B)$:</p><p class="midden">$\\vec{AB}(x_B - x_A, \\quad y_B - y_A)$</p>
       <p>Altijd <b>eindpunt − beginpunt</b>. De componenten zeggen hoeveel eenheden je horizontaal en verticaal verplaatst om van $A$ naar $B$ te gaan.</p></div>`,
   voorbeelden: [
-    { tex: 'A(-1, 4), \\quad B(3, 1)', stappen: ['\\vec{AB}(3 - (-1), \\quad 1 - 4)', '\\vec{AB}(4, -3)', '\\text{4 eenheden naar rechts, 3 naar beneden}'] },
+    { vraag: 'Bepaal de componenten van de vector AB.', tex: 'A(-1, 4), \\quad B(3, 1)', stappen: ['\\vec{AB}(3 - (-1), \\quad 1 - 4)', '\\vec{AB}(4, -3)', '\\text{4 eenheden naar rechts, 3 naar beneden}'] },
   ],
   soorten: {
     ab: { naam: 'Componenten berekenen', gen() {
@@ -68,8 +68,8 @@ const D2 = {
       <p>Dat is de <b>stelling van Pythagoras</b>: de componenten zijn de rechthoekszijden, de vector is de schuine zijde.</p></div>
     <div class="kader"><div class="kader-titel">Afspraak</div><p>Is het resultaat geen geheel getal, rond dan af op <b>0,01</b>.</p></div>`,
   voorbeelden: [
-    { tex: '\\vec{v}(-6, 8)', stappen: ['\\|\\vec{v}\\| = \\sqrt{(-6)^2 + 8^2}', '= \\sqrt{36 + 64} = \\sqrt{100} = 10'] },
-    { tex: 'A(1, 2), \\quad B(4, -2)', stappen: ['\\vec{AB}(3, -4)', '\\|\\vec{AB}\\| = \\sqrt{9 + 16} = 5'] },
+    { vraag: 'Bereken de lengte van de vector.', tex: '\\vec{v}(-6, 8)', stappen: ['\\|\\vec{v}\\| = \\sqrt{(-6)^2 + 8^2}', '= \\sqrt{36 + 64} = \\sqrt{100} = 10'] },
+    { vraag: 'Bereken de lengte van de vector AB.', tex: 'A(1, 2), \\quad B(4, -2)', stappen: ['\\vec{AB}(3, -4)', '\\|\\vec{AB}\\| = \\sqrt{9 + 16} = 5'] },
   ],
   soorten: {
     norm: { naam: 'Lengte van een vector', gen() {
@@ -97,8 +97,8 @@ const D3 = {
       <ul><li>som: $\\vec{u} + \\vec{v}\\,(u_1 + v_1, \\quad u_2 + v_2)$</li><li>verschil: $\\vec{u} - \\vec{v}\\,(u_1 - v_1, \\quad u_2 - v_2)$</li><li>vermenigvuldiging met een getal: $k \\cdot \\vec{u}\\,(k \\cdot u_1, \\quad k \\cdot u_2)$</li></ul></div>
     <div class="kader"><div class="kader-titel">Verband met tekenen</div><p>Met de kop-staartmethode teken je $\\vec{v}$ vanaf het eindpunt van $\\vec{u}$. Met coördinaten bereken je dat eindpunt exact, zonder te tekenen. $k \\cdot \\vec{u}$ heeft dezelfde richting; is $k < 0$, dan keert de zin om.</p></div>`,
   voorbeelden: [
-    { tex: '\\vec{u}(5, -2), \\quad \\vec{v}(-3, 6)', stappen: ['\\vec{u} + \\vec{v} = (5 + (-3), \\quad -2 + 6) = (2, 4)', '\\vec{u} - \\vec{v} = (5 - (-3), \\quad -2 - 6) = (8, -8)', '3\\vec{u} = (15, -6)'] },
-    { tex: '2\\vec{u} - \\vec{v} \\text{ met } \\vec{u}(1, 4), \\quad \\vec{v}(5, -1)', stappen: ['2\\vec{u} = (2, 8)', '2\\vec{u} - \\vec{v} = (2 - 5, \\quad 8 - (-1)) = (-3, 9)'] },
+    { vraag: 'Bereken u + v, u − v en 3u.', tex: '\\vec{u}(5, -2), \\quad \\vec{v}(-3, 6)', stappen: ['\\vec{u} + \\vec{v} = (5 + (-3), \\quad -2 + 6) = (2, 4)', '\\vec{u} - \\vec{v} = (5 - (-3), \\quad -2 - 6) = (8, -8)', '3\\vec{u} = (15, -6)'] },
+    { vraag: 'Bereken de vector.', tex: '2\\vec{u} - \\vec{v} \\text{ met } \\vec{u}(1, 4), \\quad \\vec{v}(5, -1)', stappen: ['2\\vec{u} = (2, 8)', '2\\vec{u} - \\vec{v} = (2 - 5, \\quad 8 - (-1)) = (-3, 9)'] },
   ],
   soorten: {
     som: { naam: 'Som', gen() { const a = nz(-8, 8), b = nz(-8, 8), c = nz(-8, 8), d = nz(-8, 8);
@@ -122,8 +122,8 @@ const D4 = {
       <p class="midden">$M\\left(\\dfrac{x_A + x_B}{2}, \\quad \\dfrac{y_A + y_B}{2}\\right)$</p></div>
     <div class="kader"><div class="kader-titel">Hetzelfde idee</div><p>Op dezelfde manier ligt het punt $P = A + \\tfrac{1}{4}\\vec{AB}$ op een vierde van $A$ naar $B$.</p></div>`,
   voorbeelden: [
-    { tex: 'A(-3, 5), \\quad B(7, 2)', stappen: ['M\\left(\\frac{-3 + 7}{2}, \\quad \\frac{5 + 2}{2}\\right)', 'M(2; \\, 3{,}5)'] },
-    { tex: 'P = A + \\tfrac{1}{3}\\vec{AB} \\text{ met } A(1, 2), \\quad B(10, -4)', stappen: ['\\vec{AB}(9, -6), \\quad \\tfrac{1}{3}\\vec{AB} = (3, -2)', 'P(1 + 3, \\quad 2 + (-2)) = P(4, 0)'] },
+    { vraag: 'Bepaal de coördinaat van het midden M van [AB].', tex: 'A(-3, 5), \\quad B(7, 2)', stappen: ['M\\left(\\frac{-3 + 7}{2}, \\quad \\frac{5 + 2}{2}\\right)', 'M(2; \\, 3{,}5)'] },
+    { vraag: 'Bepaal de coördinaat van het punt P.', tex: 'P = A + \\tfrac{1}{3}\\vec{AB} \\text{ met } A(1, 2), \\quad B(10, -4)', stappen: ['\\vec{AB}(9, -6), \\quad \\tfrac{1}{3}\\vec{AB} = (3, -2)', 'P(1 + 3, \\quad 2 + (-2)) = P(4, 0)'] },
   ],
   soorten: {
     midden: { naam: 'Midden berekenen', gen() { const xa = rnd(-8, 8), ya = rnd(-8, 8), xb = rnd(-8, 8), yb = rnd(-8, 8); if (xa === xb && ya === yb) return this.gen();
@@ -142,8 +142,8 @@ const D5 = {
   theorie: `<div class="kader def"><div class="kader-titel">Evenwijdige vectoren</div><p>$\\vec{u}(u_1, u_2)$ en $\\vec{v}(v_1, v_2)$ zijn evenwijdig als en slechts als</p><p class="midden">$u_1 \\cdot v_2 - u_2 \\cdot v_1 = 0$</p>
       <p>Dat betekent dat de componenten <b>evenredig</b> zijn. De kruislingse vorm werkt ook als een component 0 is: je deelt niet.</p></div>`,
   voorbeelden: [
-    { tex: '\\vec{u}(-2, 5), \\quad \\vec{v}(6, -15)', stappen: ['(-2) \\cdot (-15) - 5 \\cdot 6 = 30 - 30 = 0', '\\text{evenwijdig } (\\vec{v} = -3\\vec{u})'] },
-    { tex: '\\vec{u}(3, 7), \\quad \\vec{w}(6, 15)', stappen: ['3 \\cdot 15 - 7 \\cdot 6 = 45 - 42 = 3 \\neq 0', '\\text{niet evenwijdig}'] },
+    { vraag: 'Zijn de vectoren evenwijdig?', tex: '\\vec{u}(-2, 5), \\quad \\vec{v}(6, -15)', stappen: ['(-2) \\cdot (-15) - 5 \\cdot 6 = 30 - 30 = 0', '\\text{evenwijdig } (\\vec{v} = -3\\vec{u})'] },
+    { vraag: 'Zijn de vectoren evenwijdig?', tex: '\\vec{u}(3, 7), \\quad \\vec{w}(6, 15)', stappen: ['3 \\cdot 15 - 7 \\cdot 6 = 45 - 42 = 3 \\neq 0', '\\text{niet evenwijdig}'] },
   ],
   soorten: {
     evw: { naam: 'Evenwijdig of niet?', gen() { const a = nz(-6, 6), b = nz(-6, 6), ja = kies([true, false]), k = kies([2, 3, -1, -2, 0.5, -3]);
@@ -166,7 +166,7 @@ const D6 = {
     <div class="kader def"><div class="kader-titel">Collineaire punten</div><p>$A$, $B$ en $C$ liggen op één rechte (zijn <b>collineair</b>) als $\\vec{AB}$ en $\\vec{AC}$ evenwijdig zijn: ze hebben het punt $A$ gemeenschappelijk.</p></div>`,
   voorbeelden: [
     { tex: 'A(-2, 0), \\quad B(3, 1), \\quad C(5, 4). \\text{ Bereken } D.', stappen: ['\\vec{AB}(5, 1)', 'D = C - \\vec{AB} = (5 - 5, \\quad 4 - 1) = D(0, 3)'] },
-    { tex: 'A(0, 1), \\quad B(2, 4), \\quad C(6, 10)', stappen: ['\\vec{AB}(2, 3), \\quad \\vec{AC}(6, 9)', '2 \\cdot 9 - 3 \\cdot 6 = 0: \\text{ collineair}'] },
+    { vraag: 'Liggen de punten A, B en C op één rechte?', tex: 'A(0, 1), \\quad B(2, 4), \\quad C(6, 10)', stappen: ['\\vec{AB}(2, 3), \\quad \\vec{AC}(6, 9)', '2 \\cdot 9 - 3 \\cdot 6 = 0: \\text{ collineair}'] },
   ],
   soorten: {
     para: { naam: 'Vierde hoekpunt', gen() { const xa = rnd(-5, 2), ya = rnd(-5, 1), ux = rnd(2, 5), uy = rnd(-2, 2), vx = rnd(-2, 2), vy = rnd(2, 5); if (ux * vy - uy * vx === 0) return this.gen();

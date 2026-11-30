@@ -18,9 +18,9 @@ const D1 = {
       <p>Concreet voorschrift na 2 eenheden omhoog: $x^2 + 2$, &nbsp; $\\dfrac{1}{x} + 2$, &nbsp; $\\sqrt{x} + 2$, &nbsp; $x^3 + 2$.</p>
       <p class="klein">Bij $f(x) = \\frac{1}{x}$ schuift ook de horizontale asymptoot mee: van $y = 0$ naar $y = k$.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 \\text{ schuift 3 eenheden omhoog}', stappen: ['k = 3', 'g(x) = x^2 + 3'] },
-    { tex: 'g(x) = x^2 - 7', stappen: ['k = -7 < 0', '\\text{7 eenheden omlaag}'] },
-    { tex: 'f(x) = \\sqrt{x} \\text{ schuift 2 eenheden omlaag}', stappen: ['g(x) = \\sqrt{x} - 2'] },
+    { vraag: 'Geef het voorschrift van de verschoven grafiek g.', tex: 'f(x) = x^2 \\text{ schuift 3 eenheden omhoog}', stappen: ['k = 3', 'g(x) = x^2 + 3'] },
+    { vraag: 'Hoe ontstaat de grafiek van g uit die van f(x) = x²?', tex: 'g(x) = x^2 - 7', stappen: ['k = -7 < 0', '\\text{7 eenheden omlaag}'] },
+    { vraag: 'Geef het voorschrift van de verschoven grafiek g.', tex: 'f(x) = \\sqrt{x} \\text{ schuift 2 eenheden omlaag}', stappen: ['g(x) = \\sqrt{x} - 2'] },
   ],
   soorten: {
     voorschrift: { naam: 'Van beschrijving naar voorschrift', gen() {
@@ -69,9 +69,9 @@ const D2 = {
       <p>Na 2 eenheden naar rechts: $(x - 2)^2$, &nbsp; $\\dfrac{1}{x - 2}$, &nbsp; $\\sqrt{x - 2}$, &nbsp; $(x - 2)^3$.</p>
       <p class="klein">Bij $\\frac{1}{x}$ schuift de verticale asymptoot mee naar $x = h$; bij $\\sqrt{x}$ schuift het domein mee naar $[h, +\\infty[$.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 \\text{ schuift 4 eenheden naar rechts}', stappen: ['h = 4', 'g(x) = (x - 4)^2'] },
-    { tex: 'g(x) = (x + 7)^2', stappen: ['(x + 7)^2 = (x - (-7))^2 \\Rightarrow h = -7', '\\text{7 eenheden naar links}'] },
-    { tex: 'f(x) = \\sqrt{x} \\text{ schuift 3 eenheden naar rechts}', stappen: ['g(x) = \\sqrt{x - 3}'] },
+    { vraag: 'Geef het voorschrift van de verschoven grafiek g.', tex: 'f(x) = x^2 \\text{ schuift 4 eenheden naar rechts}', stappen: ['h = 4', 'g(x) = (x - 4)^2'] },
+    { vraag: 'Hoe ontstaat de grafiek van g uit die van f(x) = x²?', tex: 'g(x) = (x + 7)^2', stappen: ['(x + 7)^2 = (x - (-7))^2 \\Rightarrow h = -7', '\\text{7 eenheden naar links}'] },
+    { vraag: 'Geef het voorschrift van de verschoven grafiek g.', tex: 'f(x) = \\sqrt{x} \\text{ schuift 3 eenheden naar rechts}', stappen: ['g(x) = \\sqrt{x - 3}'] },
   ],
   soorten: {
     voorschrift: { naam: 'Van beschrijving naar voorschrift', gen() {
@@ -128,9 +128,9 @@ const D3 = {
       <p>$2 \\cdot f(x)$: &nbsp; $2x^2$, &nbsp; $\\dfrac{2}{x}$, &nbsp; $2\\sqrt{x}$, &nbsp; $2x^3$. &nbsp;&nbsp; $-f(x)$: &nbsp; $-x^2$, &nbsp; $-\\dfrac{1}{x}$, &nbsp; $-\\sqrt{x}$, &nbsp; $-x^3$.</p>
       <p class="klein">Hoe groter $|k|$, hoe smaller de grafiek. Elke functiewaarde wordt met $k$ vermenigvuldigd.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'g(x) = 4x^2', stappen: ['k = 4 > 1', '\\text{smaller (rek), niet gespiegeld}'] },
-    { tex: 'g(x) = -\\frac{1}{4}x^2', stappen: ['k = -\\frac{1}{4} < 0 \\text{ en } |k| = \\frac{1}{4} < 1', '\\text{breder (krimp) en gespiegeld t.o.v. de } x\\text{-as}'] },
-    { tex: 'f(x) = \\sqrt{x} \\text{ en } k = 2', stappen: ['k \\cdot f(x) = 2\\sqrt{x}'] },
+    { vraag: 'Hoe ontstaat de grafiek van g uit die van f(x) = x²? Is ze smaller of breder, en gespiegeld of niet?', tex: 'g(x) = 4x^2', stappen: ['k = 4 > 1', '\\text{smaller (rek), niet gespiegeld}'] },
+    { vraag: 'Hoe ontstaat de grafiek van g uit die van f(x) = x²? Is ze smaller of breder, en gespiegeld of niet?', tex: 'g(x) = -\\frac{1}{4}x^2', stappen: ['k = -\\frac{1}{4} < 0 \\text{ en } |k| = \\frac{1}{4} < 1', '\\text{breder (krimp) en gespiegeld t.o.v. de } x\\text{-as}'] },
+    { vraag: 'Geef het voorschrift van k · f(x).', tex: 'f(x) = \\sqrt{x} \\text{ en } k = 2', stappen: ['k \\cdot f(x) = 2\\sqrt{x}'] },
   ],
   soorten: {
     vergelijk: { naam: 'Smaller, breder, gespiegeld?', gen() {
@@ -199,9 +199,9 @@ const D4 = {
       <p>$f(x) = (x - 3)^2 + 2$: top $(3, 2)$, $a = 1 > 0$: dalparabool.</p>
       ${graf([STIPPEL_X2, { f: parabool(1, 3, 2) }], [{ x: 3, y: 2, label: 'top (3, 2)' }])}</div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = -2(x + 5)^2 - 3', stappen: ['h = -5, \\; k = -3 \\Rightarrow \\text{top } (-5, -3)', 'a = -2 < 0 \\Rightarrow \\text{bergparabool}'] },
-    { tex: '\\text{spiegeling, rek met factor 3, daarna 6 naar rechts en 4 omlaag}', stappen: ['a = -3, \\; h = 6, \\; k = -4', 'f(x) = -3(x - 6)^2 - 4'] },
-    { tex: 'g(x) = 0{,}5(x + 3)^2', stappen: ['a = 0{,}5: \\text{ verticale krimp}', 'h = -3: \\text{ 3 eenheden naar links (geen verticale verschuiving)}'] },
+    { vraag: 'Bepaal de top van de parabool. Is het een berg- of een dalparabool?', tex: 'f(x) = -2(x + 5)^2 - 3', stappen: ['h = -5, \\; k = -3 \\Rightarrow \\text{top } (-5, -3)', 'a = -2 < 0 \\Rightarrow \\text{bergparabool}'] },
+    { vraag: 'Een parabool ontstaat uit y = x² door deze transformaties. Geef het voorschrift in topvorm.', tex: '\\text{spiegeling, rek met factor 3, daarna 6 naar rechts en 4 omlaag}', stappen: ['a = -3, \\; h = 6, \\; k = -4', 'f(x) = -3(x - 6)^2 - 4'] },
+    { vraag: 'Welke transformaties zetten de grafiek van y = x² om in die van g?', tex: 'g(x) = 0{,}5(x + 3)^2', stappen: ['a = 0{,}5: \\text{ verticale krimp}', 'h = -3: \\text{ 3 eenheden naar links (geen verticale verschuiving)}'] },
   ],
   soorten: {
     top: { naam: 'Top aflezen, dal of berg', gen() {
@@ -278,9 +278,9 @@ const D5 = {
       <p class="klein">Controle: de nulwaarden van $x^2 - 6x + 5$ zijn $1$ en $5$; het midden is $3 = h$.</p>
       <p class="klein">Is het getal bij $x$ oneven, dan krijg je breuken: $x^2 + 5x + 1 = \\left(x + \\frac{5}{2}\\right)^2 - \\frac{21}{4}$. Typ <code>(x + 5/2)^2 - 21/4</code>.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 - 4x + 7', stappen: ['= x^2 - 4x + 4 - 4 + 7', '= (x - 2)^2 + 3', '\\text{top } (2, 3)'] },
-    { tex: 'f(x) = x^2 + 6x', stappen: ['= x^2 + 6x + 9 - 9', '= (x + 3)^2 - 9', '\\text{top } (-3, -9)'] },
-    { tex: 'f(x) = x^2 - 3x + 4', stappen: ['= x^2 - 3x + \\frac{9}{4} - \\frac{9}{4} + 4', '= \\left(x - \\frac{3}{2}\\right)^2 + \\frac{7}{4}', '\\text{top } \\left(\\frac{3}{2}, \\frac{7}{4}\\right)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 - 4x + 7', stappen: ['= x^2 - 4x + 4 - 4 + 7', '= (x - 2)^2 + 3', '\\text{top } (2, 3)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 + 6x', stappen: ['= x^2 + 6x + 9 - 9', '= (x + 3)^2 - 9', '\\text{top } (-3, -9)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = x^2 - 3x + 4', stappen: ['= x^2 - 3x + \\frac{9}{4} - \\frac{9}{4} + 4', '= \\left(x - \\frac{3}{2}\\right)^2 + \\frac{7}{4}', '\\text{top } \\left(\\frac{3}{2}, \\frac{7}{4}\\right)'] },
   ],
   soorten: {
     even: { naam: 'Even getal bij x', gen() { const b = 2 * nz(-6, 6), c = rnd(-12, 15); return afsplitsVraag(1, b, c, 'even'); } },
@@ -301,9 +301,9 @@ const D6 = {
       <p class="midden">$-x^2 + 6x - 4 = -(x^2 - 6x + 9 - 9) - 4 = -(x - 3)^2 + 9 - 4 = -(x - 3)^2 + 5$</p>
       <p class="let-op">Let op bij een negatieve $a$: $-(\\ldots - 9)$ wordt $+9$ buiten de haakjes.</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = 3x^2 + 12x + 5', stappen: ['= 3(x^2 + 4x + 4 - 4) + 5', '= 3(x + 2)^2 - 12 + 5', '= 3(x + 2)^2 - 7 \\quad \\text{top } (-2, -7)'] },
-    { tex: 'f(x) = -2x^2 - 4x + 1', stappen: ['= -2(x^2 + 2x + 1 - 1) + 1', '= -2(x + 1)^2 + 2 + 1', '= -2(x + 1)^2 + 3 \\quad \\text{top } (-1, 3)'] },
-    { tex: 'f(x) = 2x^2 + 6x + 1', stappen: ['= 2\\left(x^2 + 3x + \\frac{9}{4} - \\frac{9}{4}\\right) + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{9}{2} + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{7}{2} \\quad \\text{top } \\left(-\\frac{3}{2}, -\\frac{7}{2}\\right)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = 3x^2 + 12x + 5', stappen: ['= 3(x^2 + 4x + 4 - 4) + 5', '= 3(x + 2)^2 - 12 + 5', '= 3(x + 2)^2 - 7 \\quad \\text{top } (-2, -7)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = -2x^2 - 4x + 1', stappen: ['= -2(x^2 + 2x + 1 - 1) + 1', '= -2(x + 1)^2 + 2 + 1', '= -2(x + 1)^2 + 3 \\quad \\text{top } (-1, 3)'] },
+    { vraag: 'Zet om naar de topvorm door kwadraat af te splitsen en geef de top.', tex: 'f(x) = 2x^2 + 6x + 1', stappen: ['= 2\\left(x^2 + 3x + \\frac{9}{4} - \\frac{9}{4}\\right) + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{9}{2} + 1', '= 2\\left(x + \\frac{3}{2}\\right)^2 - \\frac{7}{2} \\quad \\text{top } \\left(-\\frac{3}{2}, -\\frac{7}{2}\\right)'] },
   ],
   soorten: {
     positief: { naam: 'a > 1', gen() { const a = kies([2, 3, 4]), b = 2 * a * nz(-4, 4), c = rnd(-10, 12); return afsplitsVraag(a, b, c, 'positief'); } },
@@ -342,8 +342,8 @@ const D7 = {
       <p class="midden">$f(x) = (x - 2)^2 - 1$</p>
       ${graf([{ f: parabool(1, 2, -1) }], [{ x: 2, y: -1, label: 'top (2, −1)' }, { x: 0, y: 3, label: '(0, 3)', kleur: '#2e7d4f' }])}</div>${INTYPEN}`,
   voorbeelden: [
-    { tex: '\\text{top } (1, -2) \\text{ en punt } (3, 6)', stappen: ['f(x) = a(x - 1)^2 - 2', '6 = a(3 - 1)^2 - 2 \\Leftrightarrow 4a = 8 \\Leftrightarrow a = 2', 'f(x) = 2(x - 1)^2 - 2'] },
-    { tex: '\\text{top } (0, 3) \\text{ en punt } (2, 4)', stappen: ['f(x) = a(x - 0)^2 + 3 = ax^2 + 3', '4 = 4a + 3 \\Leftrightarrow a = \\frac{1}{4}', 'f(x) = \\frac{1}{4}x^2 + 3'] },
+    { vraag: 'Bepaal het voorschrift van de parabool met deze top die door dit punt gaat.', tex: '\\text{top } (1, -2) \\text{ en punt } (3, 6)', stappen: ['f(x) = a(x - 1)^2 - 2', '6 = a(3 - 1)^2 - 2 \\Leftrightarrow 4a = 8 \\Leftrightarrow a = 2', 'f(x) = 2(x - 1)^2 - 2'] },
+    { vraag: 'Bepaal het voorschrift van de parabool met deze top die door dit punt gaat.', tex: '\\text{top } (0, 3) \\text{ en punt } (2, 4)', stappen: ['f(x) = a(x - 0)^2 + 3 = ax^2 + 3', '4 = 4a + 3 \\Leftrightarrow a = \\frac{1}{4}', 'f(x) = \\frac{1}{4}x^2 + 3'] },
   ],
   soorten: {
     tekst: { naam: 'Top en punt gegeven', gen() { return topPuntVraag('tekst', false); } },
@@ -392,9 +392,9 @@ const D8 = {
       <p>$f(x) = (x - 2)^2 + 5$: $(x - 2)^2 = -5$ kan niet: geen nulwaarden.</p></div>
     <div class="kader"><div class="kader-titel">Zo vul je in</div><p>Bereik als interval: <code>[-5, +∞[</code> of <code>]-∞, 4]</code> (knoppen ∞ en haakjes). Nulwaarden: <code>-2 ; 4</code>, of de knop ∅ als er geen zijn.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -0{,}5(x + 4)^2 - 1', stappen: ['\\text{domein } \\mathbb{R}', 'a < 0 \\Rightarrow \\text{bereik } ]-\\infty, -1]'] },
-    { tex: 'f(x) = 2(x + 3)^2 - 8', stappen: ['(x + 3)^2 = \\dfrac{8}{2} = 4', 'x + 3 = 2 \\text{ of } x + 3 = -2', 'x = -1 \\text{ of } x = -5'] },
-    { tex: 'f(x) = -(x + 4)^2', stappen: ['(x + 4)^2 = 0 \\Leftrightarrow x = -4', '\\text{1 nulwaarde}'] },
+    { vraag: 'Bepaal het domein en het bereik van f.', tex: 'f(x) = -0{,}5(x + 4)^2 - 1', stappen: ['\\text{domein } \\mathbb{R}', 'a < 0 \\Rightarrow \\text{bereik } ]-\\infty, -1]'] },
+    { vraag: 'Bereken de nulwaarden van f.', tex: 'f(x) = 2(x + 3)^2 - 8', stappen: ['(x + 3)^2 = \\dfrac{8}{2} = 4', 'x + 3 = 2 \\text{ of } x + 3 = -2', 'x = -1 \\text{ of } x = -5'] },
+    { vraag: 'Bereken de nulwaarden van f.', tex: 'f(x) = -(x + 4)^2', stappen: ['(x + 4)^2 = 0 \\Leftrightarrow x = -4', '\\text{1 nulwaarde}'] },
   ],
   soorten: {
     bereik: { naam: 'Domein en bereik', gen() {
@@ -424,8 +424,8 @@ const D9 = {
       ${graf([{ f: parabool(1, 1, -4) }, { f: parabool(-1, -2, 5), kleur: '#e8772e' }], [{ x: 1, y: -4, label: 'min (1, −4)' }, { x: -2, y: 5, label: 'max (−2, 5)', kleur: '#e8772e' }])}</div>
     <div class="kader"><div class="kader-titel">Zo vul je in</div><p>Typ een ongelijkheid: <code>x &lt; 3</code>, <code>x &gt; -2</code> of <code>-1 &lt; x &lt; 3</code>.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -(x + 2)^2 + 9', stappen: ['\\text{nulwaarden: } (x + 2)^2 = 9 \\Rightarrow x = -5 \\text{ of } x = 1', 'a < 0: \\; f(x) > 0 \\text{ voor } -5 < x < 1, \\; f(x) < 0 \\text{ voor } x < -5 \\text{ en } x > 1'] },
-    { tex: 'f(x) = 4(x + 2)^2 + 1', stappen: ['a > 0 \\Rightarrow \\text{dalparabool}', '\\text{dalend voor } x < -2, \\text{ stijgend voor } x > -2', '\\text{minimum } (-2, 1)'] },
+    { vraag: 'Bepaal de nulwaarden en het tekenverloop van f.', tex: 'f(x) = -(x + 2)^2 + 9', stappen: ['\\text{nulwaarden: } (x + 2)^2 = 9 \\Rightarrow x = -5 \\text{ of } x = 1', 'a < 0: \\; f(x) > 0 \\text{ voor } -5 < x < 1, \\; f(x) < 0 \\text{ voor } x < -5 \\text{ en } x > 1'] },
+    { vraag: 'Waar stijgt en waar daalt f? Heeft f een maximum of een minimum?', tex: 'f(x) = 4(x + 2)^2 + 1', stappen: ['a > 0 \\Rightarrow \\text{dalparabool}', '\\text{dalend voor } x < -2, \\text{ stijgend voor } x > -2', '\\text{minimum } (-2, 1)'] },
   ],
   soorten: {
     teken: { naam: 'Tekenverloop (twee nulwaarden)', gen() {
@@ -468,8 +468,8 @@ const D10 = {
       ${graf([{ f: parabool(1, 3, 1) }, { f: (x) => NaN }], [{ x: 3, y: 1, label: 'top' }, { x: 1, y: 5, label: '(1, 5)', kleur: '#2e7d4f' }, { x: 5, y: 5, label: '(5, 5)', kleur: '#2e7d4f' }])}
       <p class="klein midden">$f(x) = (x - 3)^2 + 1$: symmetrie-as $x = 3$. $x = 1$ ligt 2 links van de as, $x = 5$ ligt 2 rechts: $f(1) = f(5) = 5$.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -3(x + 4)^2', stappen: ['h = -4', '\\text{symmetrie-as: } x = -4'] },
-    { tex: 'f(x) = 2x^2 - 5', stappen: ['h = 0', '\\text{symmetrie-as: } x = 0 \\text{ (de } y\\text{-as)}'] },
+    { vraag: 'Geef de vergelijking van de symmetrie-as.', tex: 'f(x) = -3(x + 4)^2', stappen: ['h = -4', '\\text{symmetrie-as: } x = -4'] },
+    { vraag: 'Geef de vergelijking van de symmetrie-as.', tex: 'f(x) = 2x^2 - 5', stappen: ['h = 0', '\\text{symmetrie-as: } x = 0 \\text{ (de } y\\text{-as)}'] },
     { tex: '\\text{top } (-2, 3), \\text{ punt } (0, -1)\\text{: spiegelbeeld?}', stappen: ['\\text{as } x = -2; \\; (0, -1) \\text{ ligt 2 rechts van de as}', '\\text{spiegelbeeld: 2 links van de as: } (-4, -1)'] },
   ],
   soorten: {
@@ -527,7 +527,7 @@ const D11 = {
       <tr><td>nulwaarden</td><td>$x = 1$ en $x = 5$</td></tr><tr><td>tekenverloop</td><td>$+$ voor $x < 1$, $0$ in $x = 1$, $-$ voor $1 < x < 5$, $0$ in $x = 5$, $+$ voor $x > 5$</td></tr>
       <tr><td>stijgen/dalen</td><td>dalend voor $x < 3$, stijgend voor $x > 3$</td></tr><tr><td>extremum</td><td>minimum $(3, -4)$</td></tr><tr><td>symmetrie</td><td>t.o.v. de rechte $x = 3$</td></tr></table></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -2x^2 - 4x + 6', stappen: ['= -2(x^2 + 2x + 1 - 1) + 6 = -2(x + 1)^2 + 8', '\\text{top } (-1, 8), \\; \\text{bereik } ]-\\infty, 8]', '(x + 1)^2 = 4 \\Rightarrow \\text{nulwaarden } -3 \\text{ en } 1', '\\text{stijgend voor } x < -1, \\text{ dalend voor } x > -1, \\; \\text{maximum } (-1, 8)', '\\text{symmetrie-as } x = -1'] },
+    { vraag: 'Stel het volledige functieoverzicht op.', tex: 'f(x) = -2x^2 - 4x + 6', stappen: ['= -2(x^2 + 2x + 1 - 1) + 6 = -2(x + 1)^2 + 8', '\\text{top } (-1, 8), \\; \\text{bereik } ]-\\infty, 8]', '(x + 1)^2 = 4 \\Rightarrow \\text{nulwaarden } -3 \\text{ en } 1', '\\text{stijgend voor } x < -1, \\text{ dalend voor } x > -1, \\; \\text{maximum } (-1, 8)', '\\text{symmetrie-as } x = -1'] },
   ],
   soorten: {
     topBereik: { naam: 'Top en bereik', gen() { return overzichtVraag('topBereik', kies([false, true]), 'topBereik'); } },

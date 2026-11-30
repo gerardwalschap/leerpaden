@@ -454,7 +454,7 @@ const D8 = {
       <p><b>In een rooster</b>: bereken de kwadraten van de drie afstanden en gebruik de omgekeerde stelling.</p>`),
   voorbeelden: [
     { html: 'Een balk is 4 cm lang, 3 cm breed en 12 cm hoog. Hoe lang is de lichaamsdiagonaal?', stappen: ['d = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5', 'D = \\sqrt{5^2 + 12^2} = \\sqrt{169} = 13', '\\text{Antwoord: } 13 \\text{ cm}'] },
-    { tex: 'A(1, 1),\\ B(4, 2),\\ C(2, 4) \\text{ rechthoekig?}', stappen: ['AB^2 = 9 + 1 = 10,\\ AC^2 = 1 + 9 = 10,\\ BC^2 = 4 + 4 = 8', '10 + 8 \\neq 10, \\; 10 + 10 \\neq 8', '\\text{nee}'] },
+    { vraag: 'Is driehoek ABC rechthoekig? Controleer met de stelling van Pythagoras.', tex: 'A(1, 1),\\ B(4, 2),\\ C(2, 4)', stappen: ['AB^2 = 9 + 1 = 10,\\ AC^2 = 1 + 9 = 10,\\ BC^2 = 4 + 4 = 8', '10 + 8 \\neq 10, \\; 10 + 10 \\neq 8', '\\text{nee}'] },
   ],
   soorten: {
     vraagstuk: { naam: 'Vraagstukken in twee stappen', gen() {

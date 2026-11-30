@@ -27,8 +27,8 @@ const D1 = {
       <p>Stel $f(x)$ gelijk aan 0: $ax^2 = 0 \\iff x^2 = 0 \\iff x = 0$ (beide leden delen door $a \\neq 0$, en enkel $0^2 = 0$).</p>
       <p>Er is precies <b>één nulwaarde: $x = 0$</b>. Alle grafieken gaan door de oorsprong $(0, 0)$.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -2{,}5x^2', stappen: ['\\text{hoogste macht van } x \\text{ is 2: tweedegraadsfunctie}', 'a = -2{,}5', '-2{,}5x^2 = 0 \\iff x^2 = 0 \\iff x = 0'] },
-    { tex: 'g(x) = 3x + 2', stappen: ['\\text{hoogste macht van } x \\text{ is 1}', '\\text{eerstegraadsfunctie, geen tweedegraadsfunctie}'] },
+    { vraag: 'Is f een tweedegraadsfunctie? Geef a en bereken de nulwaarde.', tex: 'f(x) = -2{,}5x^2', stappen: ['\\text{hoogste macht van } x \\text{ is 2: tweedegraadsfunctie}', 'a = -2{,}5', '-2{,}5x^2 = 0 \\iff x^2 = 0 \\iff x = 0'] },
+    { vraag: 'Is g een tweedegraadsfunctie?', tex: 'g(x) = 3x + 2', stappen: ['\\text{hoogste macht van } x \\text{ is 1}', '\\text{eerstegraadsfunctie, geen tweedegraadsfunctie}'] },
   ],
   soorten: {
     herken: { naam: 'Herkennen', gen() {
@@ -186,7 +186,7 @@ const D4 = {
       <p>$a < 0$: $f(x) < 0$ voor $x \\neq 0$ en $f(0) = 0$ (onder de $x$-as, behalve in de oorsprong).</p>
       <p class="midden">$${tekenTab(-1)}$</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -3x^2', stappen: ['\\text{dom} f = \\mathbb{R}', 'a = -3 < 0: \\; \\text{ber} f = \\,]-\\infty, 0]', tekenTab(-3), 'f(x) < 0 \\text{ voor } x \\in \\mathbb{R} \\setminus \\{0\\}'] },
+    { vraag: 'Bepaal het domein, het bereik en het tekenverloop van f.', tex: 'f(x) = -3x^2', stappen: ['\\text{dom} f = \\mathbb{R}', 'a = -3 < 0: \\; \\text{ber} f = \\,]-\\infty, 0]', tekenTab(-3), 'f(x) < 0 \\text{ voor } x \\in \\mathbb{R} \\setminus \\{0\\}'] },
   ],
   soorten: {
     domein: { naam: 'Domein', gen() {
@@ -235,7 +235,7 @@ const D5 = {
       <p class="midden">$\\begin{array}{c|cccccc} x & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline x^2 & 0 & 1 & 4 & 9 & 16 & 25 \\\\ \\text{verschil} & / & +1 & +3 & +5 & +7 & +9 \\end{array}$</p>
       <p class="klein">De verschillen worden steeds groter: de stijging is toenemend. Bij de rechte $g(x) = 2x$ is het verschil altijd $+2$: gelijkmatig.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = -1{,}2x^2', stappen: ['a < 0: \\text{ bergparabool}', '\\text{stijgt voor } x < 0, \\text{ daalt voor } x > 0', '\\text{maximum in } (0, 0)'] },
+    { vraag: 'Waar stijgt en waar daalt f? Heeft f een maximum of een minimum?', tex: 'f(x) = -1{,}2x^2', stappen: ['a < 0: \\text{ bergparabool}', '\\text{stijgt voor } x < 0, \\text{ daalt voor } x > 0', '\\text{maximum in } (0, 0)'] },
   ],
   soorten: {
     verloop: { naam: 'Het juiste verloopschema', gen() {
@@ -289,7 +289,7 @@ const D6 = {
       <ul><li>Ligt $(3, 27)$ op de grafiek, dan ligt ook $(-3, 27)$ op de grafiek.</li>
       <li>Een tabel aanvullen zonder rekenen: $f(-4) = f(4)$, $f(-2) = f(2)$, …</li></ul></div>`,
   voorbeelden: [
-    { tex: 'f(x) = 1{,}5x^2: \\; f(-4) \\text{ en } f(4)', stappen: ['f(-4) = 1{,}5 \\cdot 16 = 24', 'f(4) = 1{,}5 \\cdot 16 = 24', '\\text{dezelfde functiewaarde: symmetrie t.o.v. de } y\\text{-as}'] },
+    { vraag: 'Bereken f(−4) en f(4). Wat stel je vast?', tex: 'f(x) = 1{,}5x^2: \\; f(-4) \\text{ en } f(4)', stappen: ['f(-4) = 1{,}5 \\cdot 16 = 24', 'f(4) = 1{,}5 \\cdot 16 = 24', '\\text{dezelfde functiewaarde: symmetrie t.o.v. de } y\\text{-as}'] },
   ],
   soorten: {
     punt: { naam: 'Het symmetrische punt', gen() {
@@ -432,7 +432,7 @@ const D8 = {
       <p>Wiskundig is het domein van $f(x) = ax^2$ altijd $\\mathbb{R}$. In een context is het vaak kleiner: een zijde of een snelheid is positief, een val duurt maar enkele seconden.</p>
       <p class="klein">Vierkant $A(z) = z^2$: domein $]0, +\\infty[$. Steen die na 3 s het water raakt: domein $[0, 3]$.</p></div>`,
   voorbeelden: [
-    { tex: 'd(v) = 0{,}01v^2: \\; d(50) \\text{ en } d(100)', stappen: ['d(50) = 0{,}01 \\cdot 2500 = 25 \\text{ m}', 'd(100) = 0{,}01 \\cdot 10\\,000 = 100 \\text{ m}', '\\text{dubbel zo snel: 4 keer zo lang}'] },
+    { vraag: 'De remafstand d (in m) hangt af van de snelheid v (in km/u). Bereken d(50) en d(100). Wat stel je vast?', tex: 'd(v) = 0{,}01v^2: \\; d(50) \\text{ en } d(100)', stappen: ['d(50) = 0{,}01 \\cdot 2500 = 25 \\text{ m}', 'd(100) = 0{,}01 \\cdot 10\\,000 = 100 \\text{ m}', '\\text{dubbel zo snel: 4 keer zo lang}'] },
   ],
   soorten: {
     context: { naam: 'Contexten', gen() {

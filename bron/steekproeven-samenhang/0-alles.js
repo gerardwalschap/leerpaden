@@ -264,7 +264,7 @@ const D2 = {
       <tr><td><b>geen randomisatie:</b> bedlegerige bewoners of wie de cafetaria vermijdt, maakt nooit kans</td><td><b>wel randomisatie:</b> elke bewoner had op voorhand evenveel kans</td></tr></table></div>${AFSPRAAK}`,
   voorbeelden: [
     { html: opgave('Een begeleider bevraagt de jongeren die vanavond toevallig in het jeugdhuis zijn.'), stappen: [tx('geen randomisatie: wie vanavond niet komt, maakt geen kans')] },
-    { html: opgave('Een stad trekt willekeurig 500 adressen uit het bevolkingsregister.'), stappen: [tx('wel randomisatie: elke inwoner heeft evenveel kans')] },
+    { vraag: 'Is dit een aselecte steekproef?', html: opgave('Een stad trekt willekeurig 500 adressen uit het bevolkingsregister.'), stappen: [tx('wel randomisatie: elke inwoner heeft evenveel kans')] },
   ],
   soorten: {
     isRandom: { naam: 'Is dit randomisatie?', gen() {
@@ -314,7 +314,7 @@ const D3 = {
       <li><b>Te kleine steekproef</b>: een kleine steekproef kan toevallig een vertekend beeld geven, zelfs als ze aselect getrokken is.</li></ul></div>${AFSPRAAK}`,
   voorbeelden: [
     { html: opgave('Een stad wil weten hoeveel inwoners de buurtgezondheidscentra gebruiken en bevraagt mensen bij de ingang van een centrum.'), stappen: [tx('niet representatief: iedereen die je bevraagt, gebruikt het centrum al')] },
-    { html: opgave('Een thuisverpleging bevraagt enkel cliënten via een online formulier.'), stappen: [tx('bereikbaarheid: cliënten zonder internet vallen weg')] },
+    { vraag: 'Is deze steekproef representatief? Waarom (niet)?', html: opgave('Een thuisverpleging bevraagt enkel cliënten via een online formulier.'), stappen: [tx('bereikbaarheid: cliënten zonder internet vallen weg')] },
   ],
   soorten: {
     oorzaak: { naam: 'Welke oorzaak?', gen() {
@@ -363,8 +363,8 @@ const D4 = {
       ${diagram('warm weer', 'meer ijsjes', 'meer verdrinkingen')}</div>
     <div class="kader"><div class="kader-titel">Signaalwoorden</div><p>"zorgt voor", "veroorzaakt", "verlaagt", "leidt tot", "maakt je …", "dus" … beweren een <b>oorzaak</b>. "hangt samen met", "hebben vaker", "gaat samen met" beschrijven een <b>samenhang</b>.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { html: bericht('Jongeren die meer sporten, slapen gemiddeld beter.'), stappen: [tx('samenhang: er staat alleen dat ze samen voorkomen')] },
-    { html: bericht('Sporten zorgt ervoor dat jongeren beter slapen.'), stappen: [tx('causaliteit: "zorgt ervoor" beweert een oorzaak')] },
+    { vraag: 'Gaat deze uitspraak over samenhang of over causaliteit?', html: bericht('Jongeren die meer sporten, slapen gemiddeld beter.'), stappen: [tx('samenhang: er staat alleen dat ze samen voorkomen')] },
+    { vraag: 'Gaat deze uitspraak over samenhang of over causaliteit?', html: bericht('Sporten zorgt ervoor dat jongeren beter slapen.'), stappen: [tx('causaliteit: "zorgt ervoor" beweert een oorzaak')] },
   ],
   soorten: {
     samOfCaus: { naam: 'Samenhang of causaliteit?', gen() {
@@ -408,8 +408,8 @@ const D5 = {
       <p>"Mensen met meer grijze haren dragen vaker een bril." De derde factor is de <b>leeftijd</b>: oudere mensen hebben vaker grijze haren én zien vaker slechter.</p>
       ${diagram('leeftijd', 'grijze haren', 'een bril dragen')}</div>${AFSPRAAK}`,
   voorbeelden: [
-    { html: bericht('Mensen die veel pijnstillers nemen, hebben vaker pijn.'), stappen: [tx('omgekeerde causaliteit: wie pijn heeft, neemt pijnstillers')] },
-    { html: bericht('In ons dagcentrum van 8 cliënten kwamen de cliënten met een kat het vaakst op tijd.'), stappen: [tx('toeval: veel te kleine groep')] },
+    { vraag: 'Welke valkuil zit in deze redenering?', html: bericht('Mensen die veel pijnstillers nemen, hebben vaker pijn.'), stappen: [tx('omgekeerde causaliteit: wie pijn heeft, neemt pijnstillers')] },
+    { vraag: 'Welke valkuil zit in deze redenering?', html: bericht('In ons dagcentrum van 8 cliënten kwamen de cliënten met een kat het vaakst op tijd.'), stappen: [tx('toeval: veel te kleine groep')] },
   ],
   soorten: {
     welke: { naam: 'Welke valkuil?', gen() {

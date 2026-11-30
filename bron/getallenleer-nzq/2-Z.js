@@ -104,9 +104,9 @@ const Z4 = {
     <div class="kader eig"><div class="kader-titel">Logaritme</div>
       <p>$\\log_2 16 = 4$ want $2^4 = 16$ &nbsp; · &nbsp; $\\log_{10} 100 = 2$ &nbsp; · &nbsp; $\\log_3 27 = 3$</p></div>`,
   voorbeelden: [
-    { tex: '\\sqrt{4 - 13}', stappen: ['= \\sqrt{-9}', '\\text{bestaat niet in } \\mathbb{Z}'] },
-    { tex: '-\\sqrt[3]{8}', stappen: ['= -(2)', '= -2'] },
-    { tex: '\\sqrt[3]{-1}', stappen: ['(-1)^3 = -1', '= -1'] },
+    { vraag: 'Bereken, als het bestaat.', tex: '\\sqrt{4 - 13}', stappen: ['= \\sqrt{-9}', '\\text{bestaat niet in } \\mathbb{Z}'] },
+    { vraag: 'Bereken.', tex: '-\\sqrt[3]{8}', stappen: ['= -(2)', '= -2'] },
+    { vraag: 'Bereken.', tex: '\\sqrt[3]{-1}', stappen: ['(-1)^3 = -1', '= -1'] },
   ],
   soorten: {
     vierkant: { naam: 'Vierkantswortels', gen() {
@@ -182,8 +182,8 @@ const Z6 = {
       ${rooster([{ x: 3, y: 4, label: 'A' }, { x: -5, y: 2, label: 'B' }, { x: -2, y: -4, label: 'C' }])}
       <p class="klein midden">$A(3, 4)$, $B(-5, 2)$, $C(-2, -4)$</p></div>`,
   voorbeelden: [
-    { tex: '(-2)^2 \\;\\ldots\\; -2^2', stappen: ['(-2)^2 = 4 \\text{ en } -2^2 = -4', '4 > -4'] },
-    { tex: '-10 : 2 \\;\\ldots\\; -10 : (-2)', stappen: ['-5 \\text{ en } 5', '-5 < 5'] },
+    { vraag: 'Vul in met <, > of =.', tex: '(-2)^2 \\;\\ldots\\; -2^2', stappen: ['(-2)^2 = 4 \\text{ en } -2^2 = -4', '4 > -4'] },
+    { vraag: 'Vul in met <, > of =.', tex: '-10 : 2 \\;\\ldots\\; -10 : (-2)', stappen: ['-5 \\text{ en } 5', '-5 < 5'] },
   ],
   soorten: {
     vergelijk: { naam: 'Vergelijken', gen() {
@@ -219,9 +219,9 @@ const Z7 = {
     <p>$6a - 9a = -3a$ &nbsp; · &nbsp; $-3(2a - 5) = -6a + 15$ &nbsp; · &nbsp; $-(4a - b) = -4a + b$ (een minteken vóór de haakjes verandert alle tekens).</p>
     <p>Getalwaarde voor $a = -2$, $b = 3$: &nbsp; $3a - b = 3 \\cdot (-2) - 3 = -9$ &nbsp; · &nbsp; zet een negatief getal altijd tussen haakjes!</p></div>`,
   voorbeelden: [
-    { tex: '-4a + b - a - 3b + 5a', stappen: ['\\text{a-termen: } -4a - a + 5a = 0', '\\text{b-termen: } b - 3b = -2b', '= -2b'] },
-    { tex: '5a - 2(3a - b)', stappen: ['= 5a - 6a + 2b', '= -a + 2b'] },
-    { tex: '-2a(a - b) \\text{ voor } a = -2, \\; b = 3', stappen: ['= -2 \\cdot (-2) \\cdot (-2 - 3)', '= 4 \\cdot (-5) = -20'] },
+    { vraag: 'Vereenvoudig.', tex: '-4a + b - a - 3b + 5a', stappen: ['\\text{a-termen: } -4a - a + 5a = 0', '\\text{b-termen: } b - 3b = -2b', '= -2b'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '5a - 2(3a - b)', stappen: ['= 5a - 6a + 2b', '= -a + 2b'] },
+    { vraag: 'Bereken de getalwaarde.', tex: '-2a(a - b) \\text{ voor } a = -2, \\; b = 3', stappen: ['= -2 \\cdot (-2) \\cdot (-2 - 3)', '= 4 \\cdot (-5) = -20'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', gen() { const r = kies(ZV2)(); return { soort: 'vereenvoudig', opdracht: 'Vereenvoudig.', tex: r.tex, antw: vt(r.e, null), uitleg: [] }; } },
@@ -272,9 +272,9 @@ const Z8 = {
   nr: 8, titel: 'Rekenregels met machten en veeltermen', kort: 'Exponenten optellen, aftrekken, vermenigvuldigen; haakjes uitwerken.', rekenmachine: false,
   theorie: MACHT_REGELS,
   voorbeelden: [
-    { tex: '18a^7 : (-6a^3)', stappen: ['\\text{getallen: } 18 : (-6) = -3', '\\text{letters: } a^7 : a^3 = a^4', '= -3a^4'] },
-    { tex: '(3x^2)^2 \\cdot x^3', stappen: ['= 9x^4 \\cdot x^3', '= 9x^7'] },
-    { tex: '2x^2(x^3 + 4) - x(x^4 - 3x)', stappen: ['= 2x^5 + 8x^2 - x^5 + 3x^2', '= x^5 + 11x^2'] },
+    { vraag: 'Werk uit.', tex: '18a^7 : (-6a^3)', stappen: ['\\text{getallen: } 18 : (-6) = -3', '\\text{letters: } a^7 : a^3 = a^4', '= -3a^4'] },
+    { vraag: 'Werk uit.', tex: '(3x^2)^2 \\cdot x^3', stappen: ['= 9x^4 \\cdot x^3', '= 9x^7'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '2x^2(x^3 + 4) - x(x^4 - 3x)', stappen: ['= 2x^5 + 8x^2 - x^5 + 3x^2', '= x^5 + 11x^2'] },
   ],
   soorten: {
     regels: { naam: 'Rekenregels met machten', gen() { const r = kies(MR)(); const j = VT.texVan(r.e); return { soort: 'regels', opdracht: 'Vereenvoudig met de rekenregels van machten.', tex: r.tex, antw: vt(r.e, j), uitleg: [`= ${r.L}`, `= ${j}`] }; } },
@@ -302,8 +302,8 @@ const Z9 = {
       <tr><td><b>omgekeerd evenredig</b></td><td>$x \\cdot y$ is constant (het product)</td><td>48 stoelen over $r$ rijen: $r \\cdot s = 48$</td></tr>
       <tr><td><b>lineair</b></td><td>als $x$ telkens met 1 stijgt, verandert $y$ telkens met hetzelfde getal; bij $x = 0$ is $y \\neq 0$</td><td>€ 25 lidgeld + € 5 per beurt</td></tr></table></div>`,
   voorbeelden: [
-    { tex: '\\begin{array}{c|cccccc} x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 36 & 18 & 12 & 9 & 6 & 4 \\end{array}', stappen: ['1 \\cdot 36 = 2 \\cdot 18 = 3 \\cdot 12 = 36', '\\text{omgekeerd evenredig}'] },
-    { tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 10 & 7 & 4 & 1 & -2 & -5 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3', '\\text{bij } x = 0 \\text{ is } y = 4: \\text{ lineair}'] },
+    { vraag: 'Welk verband is er tussen x en y?', tex: '\\begin{array}{c|cccccc} x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 36 & 18 & 12 & 9 & 6 & 4 \\end{array}', stappen: ['1 \\cdot 36 = 2 \\cdot 18 = 3 \\cdot 12 = 36', '\\text{omgekeerd evenredig}'] },
+    { vraag: 'Welk verband is er tussen x en y?', tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 10 & 7 & 4 & 1 & -2 & -5 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3', '\\text{bij } x = 0 \\text{ is } y = 4: \\text{ lineair}'] },
   ],
   soorten: {
     verband: { naam: 'Verband herkennen en tabel aanvullen', gen() {

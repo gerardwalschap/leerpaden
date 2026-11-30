@@ -50,7 +50,7 @@ const D1 = {
       <p>De tangens lees je af op de verticale raaklijn in $(1, 0)$: verleng $OP$ tot ze die raaklijn snijdt in $T$; de $y$-coördinaat van $T$ is $\\tan \\alpha$.</p></div>
     ${cirkel(130, { proj: true })}
     <div class="kader eig"><div class="kader-titel">Positieve en negatieve hoeken</div><p><b>Positieve hoek:</b> je draait <b>tegen</b> de wijzers van de klok in. <b>Negatieve hoek:</b> je draait <b>met</b> de wijzers van de klok mee.</p></div>${AFSPRAAK}`,
-  voorbeelden: [{ tex: '\\alpha = 130°', stappen: ['P(\\cos 130°, \\; \\sin 130°) \\approx (-0{,}64; \\; 0{,}77)', '\\text{P ligt links boven: kwadrant II}'] }],
+  voorbeelden: [{ vraag: 'Bepaal de coördinaat van het punt P op de goniometrische cirkel. In welk kwadrant ligt P?', tex: '\\alpha = 130°', stappen: ['P(\\cos 130°, \\; \\sin 130°) \\approx (-0{,}64; \\; 0{,}77)', '\\text{P ligt links boven: kwadrant II}'] }],
   soorten: {
     punt: { naam: 'Coördinaten van P', gen() { const a = kies([rnd(10, 350), -rnd(10, 170)]); return { soort: 'punt', html: cirkel(a) + vraag(`Bereken de coördinaten van het punt P bij α = ${kg(a)}° (afgerond op 0,01).`), sleutel: `pu${a}`,
       antw: { soort: 'delen', delen: [{ label: 'x = \\cos \\alpha =', antw: getal(r2(cos(a)), { dec: 2 }) }, { label: 'y = \\sin \\alpha =', antw: getal(r2(sin(a)), { dec: 2 }) }] }, uitleg: [`\\cos(${a}°) \\approx ${tg(r2(cos(a)))}, \\quad \\sin(${a}°) \\approx ${tg(r2(sin(a)))}`] }; } },
@@ -66,7 +66,7 @@ const D2 = {
   nr: 2, titel: 'De kwadranten en de tekens', kort: 'Het teken van sin, cos en tan per kwadrant.', rekenmachine: false,
   theorie: `<div class="kader def"><div class="kader-titel">Kwadranten</div><p>De assen verdelen de cirkel in vier kwadranten, tegen de wijzers van de klok in genummerd: I, II, III en IV.</p>${TEKENS}
     <p>$\\tan \\alpha = \\dfrac{\\sin \\alpha}{\\cos \\alpha}$: gelijke tekens geven $+$, verschillende tekens geven $-$.</p></div>${cirkel(null, { kwadranten: true })}`,
-  voorbeelden: [{ tex: '\\alpha = 230°', stappen: ['230° \\text{ ligt tussen } 180° \\text{ en } 270°: \\text{ kwadrant III}', '\\cos \\alpha < 0, \\; \\sin \\alpha < 0, \\; \\tan \\alpha > 0'] }],
+  voorbeelden: [{ vraag: 'In welk kwadrant ligt α? Wat is het teken van cos α, sin α en tan α?', tex: '\\alpha = 230°', stappen: ['230° \\text{ ligt tussen } 180° \\text{ en } 270°: \\text{ kwadrant III}', '\\cos \\alpha < 0, \\; \\sin \\alpha < 0, \\; \\tan \\alpha > 0'] }],
   soorten: {
     kwadrant: { naam: 'In welk kwadrant?', gen() { const a = hoekNiet0(); return { soort: 'kwadrant', tex: `\\alpha = ${a}°`, html: vraag('In welk kwadrant ligt het beeldpunt P?'), sleutel: `kw${a}`, antw: tekstKeuze(['I', 'II', 'III', 'IV'], kwadrantVan(a)), uitleg: [tx(`kwadrant ${kwadrantVan(a)}`)] }; } },
     teken: { naam: 'Teken van sin, cos of tan', gen() { const a = hoekNiet0(), f = kies(['sin', 'cos', 'tan']), w = f === 'sin' ? sin(a) : f === 'cos' ? cos(a) : sin(a) / cos(a);
@@ -83,7 +83,7 @@ const D3 = {
   theorie: `<div class="kader def"><div class="kader-titel">Hoeken met hetzelfde eindbeen</div><p>Draai je een volledige omwenteling (360°) meer of minder, dan kom je in hetzelfde punt $P$ uit. Voor elk geheel getal $k$:</p>
     <p class="midden">$\\sin(\\alpha + k \\cdot 360°) = \\sin \\alpha \\qquad \\cos(\\alpha + k \\cdot 360°) = \\cos \\alpha \\qquad \\tan(\\alpha + k \\cdot 360°) = \\tan \\alpha$</p></div>
     <div class="kader werk"><div class="kader-titel">Voorbeelden</div><p>$500° = 140° + 360°$, dus $\\sin 500° = \\sin 140°$. &nbsp; $-70° = 290° - 360°$, dus $\\cos(-70°) = \\cos 290°$.</p></div>`,
-  voorbeelden: [{ tex: '\\alpha = 780°', stappen: ['780° - 2 \\cdot 360° = 60°', '\\sin 780° = \\sin 60°'] }],
+  voorbeelden: [{ vraag: 'Herleid α tot een hoek tussen 0° en 360° en schrijf sin α met die hoek.', tex: '\\alpha = 780°', stappen: ['780° - 2 \\cdot 360° = 60°', '\\sin 780° = \\sin 60°'] }],
   soorten: {
     herleid: { naam: 'Herleid naar 0° tot 360°', gen() { const b = rnd(1, 359), k = kies([1, 2, 3, -1, -2]), a = b + k * 360; return { soort: 'herleid', tex: `\\alpha = ${a}°`, html: vraag('Welke hoek tussen 0° en 360° heeft hetzelfde eindbeen?'), sleutel: `he${a}`,
       antw: getal(b, { na: '°' }), uitleg: [`${a}° ${k > 0 ? '-' : '+'} ${Math.abs(k)} \\cdot 360° = ${b}°`] }; } },
@@ -101,7 +101,7 @@ const D4 = {
   theorie: `<div class="kader def"><div class="kader-titel">Grondformule</div><p>$P(\\cos \\alpha, \\sin \\alpha)$ ligt op een cirkel met straal 1. Met Pythagoras volgt voor élke hoek:</p><p class="midden">$\\sin^2 \\alpha + \\cos^2 \\alpha = 1$</p>
     <p>En ook: $\\tan \\alpha = \\dfrac{\\sin \\alpha}{\\cos \\alpha}$ (met $\\cos \\alpha \\neq 0$).</p></div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$\\sin \\alpha = 0{,}8$ met $\\alpha$ scherp: $\\cos^2 \\alpha = 1 - 0{,}64 = 0{,}36$, dus $\\cos \\alpha = 0{,}6$ (positief, want kwadrant I). Dan $\\tan \\alpha = \\dfrac{0{,}8}{0{,}6} \\approx 1{,}33$.</p></div>${AFSPRAAK}`,
-  voorbeelden: [{ tex: '\\cos \\alpha = 0{,}28, \\; \\alpha \\text{ scherp}', stappen: ['\\sin^2 \\alpha = 1 - 0{,}28^2 = 0{,}9216', '\\sin \\alpha = 0{,}96'] }],
+  voorbeelden: [{ vraag: 'Bereken sin α met de grondformule.', tex: '\\cos \\alpha = 0{,}28, \\; \\alpha \\text{ scherp}', stappen: ['\\sin^2 \\alpha = 1 - 0{,}28^2 = 0{,}9216', '\\sin \\alpha = 0{,}96'] }],
   soorten: {
     cos: { naam: 'cos α uit sin α (of omgekeerd)', gen() { const [p, q] = kies([[0.6, 0.8], [0.8, 0.6], [0.28, 0.96], [0.96, 0.28], [0.5, 0.87], [0.3, 0.95], [0.45, 0.89]]), wat = kies(['sin', 'cos']), gegeven = wat === 'sin' ? 'cos' : 'sin', w = r2(Math.sqrt(1 - p * p));
       return { soort: 'cos', tex: `\\${gegeven} \\alpha = ${tg(p)}, \\; \\alpha \\text{ scherp}`, html: vraag(`Bereken ${wat} α met de grondformule (afgerond op 0,01).`), sleutel: `co${p}${wat}`,
@@ -125,7 +125,7 @@ const D5 = {
       <li>$-\\alpha$: spiegeling t.o.v. de $x$-as (zelfde $x$, tegengestelde $y$)</li><li>$180° - \\alpha$: spiegeling t.o.v. de $y$-as (tegengestelde $x$, zelfde $y$)</li>
       <li>$180° + \\alpha$: puntspiegeling t.o.v. de oorsprong (beide tegengesteld)</li><li>$90° - \\alpha$: spiegeling t.o.v. de rechte $y = x$ ($x$ en $y$ wisselen)</li></ul>
       <p>Teken altijd de goniometrische cirkel erbij: de spiegeling vertelt je het teken.</p></div>`,
-  voorbeelden: [{ tex: '\\cos(180° + \\alpha)', stappen: ['\\text{puntspiegeling t.o.v. de oorsprong: beide coördinaten tegengesteld}', '\\cos(180° + \\alpha) = -\\cos \\alpha'] }],
+  voorbeelden: [{ vraag: 'Schrijf als een goniometrisch getal van α.', tex: '\\cos(180° + \\alpha)', stappen: ['\\text{puntspiegeling t.o.v. de oorsprong: beide coördinaten tegengesteld}', '\\cos(180° + \\alpha) = -\\cos \\alpha'] }],
   soorten: {
     formule: { naam: 'Schrijf in functie van α', gen() { const v = kies(Object.keys(VERW)), f = kies(Object.keys(VERW[v])), juist = VERW[v][f];
       return { soort: 'formule', tex: `\\${f}(${VTEX[v]}) = \\; ?`, html: vraag('Schrijf in functie van sin α, cos α of tan α.'), sleutel: `fo${v}${f}`, antw: texKeuze([juist, ...schud(['\\sin \\alpha', '-\\sin \\alpha', '\\cos \\alpha', '-\\cos \\alpha', '\\tan \\alpha', '-\\tan \\alpha'].filter(o => o !== juist)).slice(0, 3)], juist),
@@ -167,7 +167,7 @@ const D6 = {
       <p>$(1 - \\cos \\alpha)(1 + \\cos \\alpha) = 1 - \\cos^2 \\alpha = \\sin^2 \\alpha$</p>
       <p>$\\sin^3 \\alpha + \\sin \\alpha \\cos^2 \\alpha = \\sin \\alpha(\\sin^2 \\alpha + \\cos^2 \\alpha) = \\sin \\alpha$</p></div>
     <div class="kader eig"><div class="kader-titel">Controle</div><p>Vul een concrete hoek in (bv. 30°) in de opgave en in je resultaat: je moet hetzelfde getal krijgen.</p></div>`,
-  voorbeelden: [{ tex: '\\sin^2(180° + \\alpha) + \\cos^2 \\alpha', stappen: ['= (-\\sin \\alpha)^2 + \\cos^2 \\alpha', '= \\sin^2 \\alpha + \\cos^2 \\alpha = 1'] }],
+  voorbeelden: [{ vraag: 'Vereenvoudig de uitdrukking.', tex: '\\sin^2(180° + \\alpha) + \\cos^2 \\alpha', stappen: ['= (-\\sin \\alpha)^2 + \\cos^2 \\alpha', '= \\sin^2 \\alpha + \\cos^2 \\alpha = 1'] }],
   soorten: {
     vereenv: { naam: 'Vereenvoudig', gen() { const [e, r, u] = kies(VEREENV); return { soort: 'vereenv', tex: e, html: vraag('Vereenvoudig zo ver mogelijk.'), sleutel: `ve${e}`,
       antw: texKeuze([r, ...schud(UITK.filter(x => x !== r)).slice(0, 3)], r), uitleg: [e, ...u] }; } },

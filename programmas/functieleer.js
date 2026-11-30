@@ -448,7 +448,7 @@ const D4 = {
   oefenMix: [['nulwaarden', 1], ['tekentabel', 1], ['verloop', 1], ['extremum', 1]],
   test: [['nulwaarden', 2], ['tekentabel', 3], ['verloop', 3], ['extremum', 2]], testSchudden: true,
 };
-D4.voorbeelden = [{ html: fgraf({ stukken: [{ pts: [[-1, -4], [2, 2], [4, -2]], begin: 'door', eind: 'door' }], breed: 260 }), stappen: ['\\text{de grafiek stijgt tot } x = 2 \\text{ en daalt daarna}', verloopTex([{ x: 2, y: 2, max: true }], 1), '\\text{snijpunten met de } x\\text{-as: } x = 1 \\text{ en } x = 3', tekenTex([1, 3], ['-', '+', '-'])] }];
+D4.voorbeelden = [{ vraag: 'Stel het verloopschema en de tekentabel op van f.', html: fgraf({ stukken: [{ pts: [[-1, -4], [2, 2], [4, -2]], begin: 'door', eind: 'door' }], breed: 260 }), stappen: ['\\text{de grafiek stijgt tot } x = 2 \\text{ en daalt daarna}', verloopTex([{ x: 2, y: 2, max: true }], 1), '\\text{snijpunten met de } x\\text{-as: } x = 1 \\text{ en } x = 3', tekenTex([1, 3], ['-', '+', '-'])] }];
 
 // ---- 5. De functies f(x) = c en f(x) = ax -------------------------------------------------
 const A_WAARDEN = [Q(1), Q(2), Q(3), Q(-1), Q(-2), Q(-3), Q(1, 2), Q(-1, 2), Q(4), Q(-4)];
@@ -758,7 +758,7 @@ const D9 = {
       <ol><li>Zet je rekenmachine in graden (DEG of D op het scherm).</li><li>$\\tan^{-1}$ vind je meestal met SHIFT (of 2nd) + tan.</li>
       <li>Zet breuken en negatieve getallen tussen haakjes: $\\tan^{-1}(-8/5)$.</li><li>Rond af op 2 decimalen.</li></ol></div>`,
   voorbeelden: [
-    { tex: 'B(2, 6), \\; C(3, 13): \\; \\text{dq}_{[2, 3]}', stappen: ['= \\frac{13 - 6}{3 - 2} = 7', '\\text{dq} > 0: \\text{ stijgend}'] },
+    { vraag: 'Bereken het differentiequotiënt op [2, 3]. Stijgt of daalt de functie daar?', tex: 'B(2, 6), \\; C(3, 13): \\; \\text{dq}_{[2, 3]}', stappen: ['= \\frac{13 - 6}{3 - 2} = 7', '\\text{dq} > 0: \\text{ stijgend}'] },
     { tex: 'f(x) = -6{,}5x - 7: \\; \\alpha = ?', stappen: ['\\alpha = \\tan^{-1}(-6{,}5)', '\\approx -81{,}25^\\circ'] },
     { tex: '\\alpha = 33^\\circ: \\; a = ?', stappen: ['a = \\tan(33^\\circ)', '\\approx 0{,}65'] },
   ],

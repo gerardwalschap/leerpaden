@@ -65,7 +65,7 @@ const D1 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld: $f(x) = x^2$ in $a = 3$</div>
       <p class="midden">$\\dfrac{f(3 + h) - f(3)}{h} = \\dfrac{9 + 6h + h^2 - 9}{h} = \\dfrac{6h + h^2}{h} = 6 + h \\;\\xrightarrow{h \\to 0}\\; 6$</p><p>Dus $f'(3) = 6$.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = x^2 + 2x, \\; a = 1', stappen: ['f(1 + h) - f(1) = (1 + h)^2 + 2(1 + h) - 3 = 4h + h^2', '\\frac{4h + h^2}{h} = 4 + h', "h \\to 0: \\; f'(1) = 4"] },
+    { vraag: 'Bereken f′(a) met de definitie van de afgeleide.', tex: 'f(x) = x^2 + 2x, \\; a = 1', stappen: ['f(1 + h) - f(1) = (1 + h)^2 + 2(1 + h) - 3 = 4h + h^2', '\\frac{4h + h^2}{h} = 4 + h', "h \\to 0: \\; f'(1) = 4"] },
   ],
   soorten: {
     definitie: { naam: 'Met de definitie', gen() {
@@ -104,7 +104,7 @@ const D2 = {
       ${grafiek((x) => Math.abs(x), { x: [-4, 4], y: [-1, 4], punten: [[0, 0]] })}
       <p>$f(x) = |x|$ is continu in $x = 0$, maar niet afleidbaar: de grafiek maakt er een <b>scherpe knik</b>. Van links nadert de rico $-1$, van rechts $+1$: er is geen eenduidige raaklijn.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = |x - 2|', stappen: ['\\text{continu overal (geen sprong)}', '\\text{knik in } x = 2: \\text{ rico links } -1, \\text{ rechts } +1', '\\text{niet afleidbaar in } x = 2'] },
+    { vraag: 'Is f continu in x = 2? Is f afleidbaar in x = 2?', tex: 'f(x) = |x - 2|', stappen: ['\\text{continu overal (geen sprong)}', '\\text{knik in } x = 2: \\text{ rico links } -1, \\text{ rechts } +1', '\\text{niet afleidbaar in } x = 2'] },
   ],
   soorten: {
     knik: { naam: 'Waar niet afleidbaar?', gen() {
@@ -133,7 +133,7 @@ const D3 = {
   theorie: `<div class="kader eig"><div class="kader-titel">Basisregels voor het afleiden</div>${TABEL}</div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p class="midden">$f(x) = 3x^4 - 2x^2 + 5 \\;\\Rightarrow\\; f'(x) = 12x^3 - 4x$</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = 5x^3 - 4x^2 + 7x - 1', stappen: ["f'(x) = 5 \\cdot 3x^2 - 4 \\cdot 2x + 7 - 0", '= 15x^2 - 8x + 7'] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = 5x^3 - 4x^2 + 7x - 1', stappen: ["f'(x) = 5 \\cdot 3x^2 - 4 \\cdot 2x + 7 - 0", '= 15x^2 - 8x + 7'] },
   ],
   soorten: {
     poly: { naam: 'Veeltermen', gen() {
@@ -168,7 +168,7 @@ const D4 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p class="midden">$f(x) = x^2 \\cdot \\sin x \\;\\Rightarrow\\; f'(x) = 2x \\cdot \\sin x + x^2 \\cdot \\cos x$</p>
       <p class="klein">Je gebruikt hier $(\\sin x)' = \\cos x$ en $(\\cos x)' = -\\sin x$ (zie deel 7).</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = (2x + 1)(x - 3)', stappen: ["f'(x) = 2 \\cdot (x - 3) + (2x + 1) \\cdot 1", '= 2x - 6 + 2x + 1 = 4x - 5'] },
+    { vraag: 'Bereken de afgeleide met de productregel.', tex: 'f(x) = (2x + 1)(x - 3)', stappen: ["f'(x) = 2 \\cdot (x - 3) + (2x + 1) \\cdot 1", '= 2x - 6 + 2x + 1 = 4x - 5'] },
   ],
   soorten: {
     lin: { naam: 'Twee eerstegraadsfactoren', gen() { const P = PROD[0](); return { soort: 'lin', opdracht: 'Gebruik de productregel.', tex: `f(x) = ${P.tex}`, sleutel: P.tex, _f: P.f, antw: afg(P.expr), uitleg: [`f'(x) = ${P.uit}`] }; } },
@@ -187,7 +187,7 @@ const D5 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld (rationale functie)</div>
       <p class="midden">$f(x) = \\dfrac{x + 3}{x - 2} \\;\\Rightarrow\\; f'(x) = \\dfrac{1 \\cdot (x - 2) - (x + 3) \\cdot 1}{(x - 2)^2} = \\dfrac{-5}{(x - 2)^2}$</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = \\frac{2x - 1}{x + 4}', stappen: ["f'(x) = \\frac{2(x + 4) - (2x - 1) \\cdot 1}{(x + 4)^2}", '= \\frac{9}{(x + 4)^2}'] },
+    { vraag: 'Bereken de afgeleide met de quotiëntregel.', tex: 'f(x) = \\frac{2x - 1}{x + 4}', stappen: ["f'(x) = \\frac{2(x + 4) - (2x - 1) \\cdot 1}{(x + 4)^2}", '= \\frac{9}{(x + 4)^2}'] },
   ],
   soorten: {
     lin: { naam: '(ax + b) / (cx + d)', gen() {
@@ -221,7 +221,7 @@ const D6 = {
       <p>$f(x) = (2x + 1)^5$: buitenfunctie $\\text{iets}^5$, binnenfunctie $2x + 1$.</p>
       <p class="midden">$f'(x) = 5(2x + 1)^4 \\cdot 2 = 10(2x + 1)^4$</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = (x^2 - 1)^5', stappen: ["f'(x) = 5(x^2 - 1)^4 \\cdot 2x", '= 10x(x^2 - 1)^4'] },
+    { vraag: 'Bereken de afgeleide met de kettingregel.', tex: 'f(x) = (x^2 - 1)^5', stappen: ["f'(x) = 5(x^2 - 1)^4 \\cdot 2x", '= 10x(x^2 - 1)^4'] },
   ],
   soorten: {
     lin: { naam: '(ax + b)ⁿ', gen() {
@@ -253,8 +253,8 @@ const D7 = {
     <div class="kader werk"><div class="kader-titel">Samen met de kettingregel</div>
       <p class="midden">$f(x) = \\sin(2x) \\Rightarrow f'(x) = 2\\cos(2x) \\qquad f(x) = \\cos(x^2 + 1) \\Rightarrow f'(x) = -2x \\sin(x^2 + 1)$</p></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = 3\\sin x - 2\\cos x', stappen: ["f'(x) = 3\\cos x - 2 \\cdot (-\\sin x)", '= 3\\cos x + 2\\sin x'] },
-    { tex: 'f(x) = \\tan(2x)', stappen: ["f'(x) = \\frac{1}{\\cos^2(2x)} \\cdot 2 = \\frac{2}{\\cos^2(2x)}"] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = 3\\sin x - 2\\cos x', stappen: ["f'(x) = 3\\cos x - 2 \\cdot (-\\sin x)", '= 3\\cos x + 2\\sin x'] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = \\tan(2x)', stappen: ["f'(x) = \\frac{1}{\\cos^2(2x)} \\cdot 2 = \\frac{2}{\\cos^2(2x)}"] },
   ],
   soorten: {
     basis: { naam: 'a sin x + b cos x', gen() {
@@ -295,9 +295,9 @@ const DX = {
       <li>$\\ln x$: <code>ln x</code> of <code>ln(5x - 2)</code> · $\\ln 3$: <code>ln 3</code></li>
       <li>wortel: <code>√x</code>, <code>1/(2√x)</code> of een macht: <code>x^(1/2)</code>, <code>x^(-2/3)</code></li></ul></div>${INTYPEN}`,
   voorbeelden: [
-    { tex: 'f(x) = 4e^x - \\ln x', stappen: ["f'(x) = 4e^x - \\dfrac{1}{x}"] },
-    { tex: 'f(x) = 3^x + \\log_2 x', stappen: ["f'(x) = 3^x \\cdot \\ln 3 + \\dfrac{1}{x \\cdot \\ln 2}"] },
-    { tex: 'f(x) = \\sqrt{x^2 + 9}', stappen: ["f'(x) = \\dfrac{1}{2\\sqrt{x^2 + 9}} \\cdot 2x", '= \\dfrac{x}{\\sqrt{x^2 + 9}}'] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = 4e^x - \\ln x', stappen: ["f'(x) = 4e^x - \\dfrac{1}{x}"] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = 3^x + \\log_2 x', stappen: ["f'(x) = 3^x \\cdot \\ln 3 + \\dfrac{1}{x \\cdot \\ln 2}"] },
+    { vraag: 'Bereken de afgeleide.', tex: 'f(x) = \\sqrt{x^2 + 9}', stappen: ["f'(x) = \\dfrac{1}{2\\sqrt{x^2 + 9}} \\cdot 2x", '= \\dfrac{x}{\\sqrt{x^2 + 9}}'] },
   ],
   soorten: {
     exp: { naam: 'aˣ en eˣ', gen() {
@@ -348,7 +348,7 @@ const D8 = {
       <p>Is $h(t)$ een hoogte in functie van de tijd, dan is $h'(t)$ de <b>snelheid</b>. Op het hoogste punt is de snelheid nul: $h'(t) = 0$.</p>
       <p class="klein">Voorbeeld: $h(t) = -5t^2 + 20t + 1$, $h'(t) = -10t + 20 = 0 \\Rightarrow t = 2$ s.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = x^3 - 2x, \\; x = 1', stappen: ["f(1) = -1, \\; f'(x) = 3x^2 - 2, \\; f'(1) = 1", 'y + 1 = 1 \\cdot (x - 1) \\Rightarrow y = x - 2'] },
+    { vraag: 'Bepaal de vergelijking van de raaklijn aan de grafiek van f in x = 1.', tex: 'f(x) = x^3 - 2x, \\; x = 1', stappen: ["f(1) = -1, \\; f'(x) = 3x^2 - 2, \\; f'(1) = 1", 'y + 1 = 1 \\cdot (x - 1) \\Rightarrow y = x - 2'] },
   ],
   soorten: {
     raaklijn: { naam: 'Raaklijn opstellen', gen() {

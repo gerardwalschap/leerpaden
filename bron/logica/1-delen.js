@@ -51,7 +51,7 @@ const D1 = {
     { html: `Vertaal met $p$: Ik heb honger. en $q$: Ik eet een boterham. <br>‘Als ik geen honger heb, dan eet ik geen boterham.’`, stappen: ['\\text{‘geen honger’: } \\neg p', '\\text{‘geen boterham’: } \\neg q', '\\text{‘als … dan …’: } \\neg p \\Rightarrow \\neg q'] },
     { html: `Een vader zegt: ‘Als je je huiswerk maakt, dan mag je tv kijken.’ Je maakt je huiswerk niet en je mag toch tv kijken. Heeft hij gelogen?`, stappen: ['p = 0 \\text{ (geen huiswerk)}, \\; q = 1 \\text{ (tv)}', 'p \\Rightarrow q = 0 \\Rightarrow 1 = 1', '\\text{De implicatie is waar: hij heeft niet gelogen.}'] },
     { html: `‘Voor alle reële getallen $a$ geldt $a^2 \\geq a$.’ Waar of vals?`, stappen: ['\\text{Zoek een tegenvoorbeeld: probeer een getal tussen 0 en 1.}', 'a = 0{,}5: \\; a^2 = 0{,}25 < 0{,}5', '\\text{Eén tegenvoorbeeld volstaat: de uitspraak is vals.}'] },
-    { tex: `\\begin{array}{cc|cc} p & q & \\neg p & \\neg p \\wedge q \\\\ \\hline 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & 1 & 0 \\end{array}`, stappen: ['\\text{eerst de kolom } \\neg p', '\\text{dan de conjunctie met } q: \\text{ enkel 1 als beide 1 zijn}'] },
+    { vraag: 'Vul de waarheidstabel aan.', tex: `\\begin{array}{cc|cc} p & q & \\neg p & \\neg p \\wedge q \\\\ \\hline 1 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\\\ 0 & 1 & 1 & 1 \\\\ 0 & 0 & 1 & 0 \\end{array}`, stappen: ['\\text{eerst de kolom } \\neg p', '\\text{dan de conjunctie met } q: \\text{ enkel 1 als beide 1 zijn}'] },
   ],
   soorten: {
     operator: { naam: 'Welke operator?', gen() {
@@ -180,7 +180,7 @@ const D2 = {
       <p>Computers werken met stroom die doorstroomt of niet: aan (1) of uit (0). <b>Booleaanse data</b> zijn gegevens die slechts twee waarden kunnen aannemen: 1 (waar) of 0 (onwaar).</p>
       <p><b>Logische poorten</b> zijn visuele voorstellingen van elektronische schakelingen met één of meer inputs en één output. Elke poort heeft een waarheidstabel. We gebruiken de <b>IEC-symbolen</b>: een rechthoek met een label.</p></div>
     ${POORTEN_THEORIE(['NOT', 'AND', 'OR', 'XOR'])}`,
-  voorbeelden: [{ html: gateIcoon('OR'), stappen: ['\\text{label } \\geq 1: \\text{ OR-poort}', 'A = 0, \\; B = 1 \\Rightarrow X = 1 \\text{ (minstens één input is 1)}'] }],
+  voorbeelden: [{ vraag: 'Welke poort is dit? Wat is de output X als A = 0 en B = 1?', html: gateIcoon('OR'), stappen: ['\\text{label } \\geq 1: \\text{ OR-poort}', 'A = 0, \\; B = 1 \\Rightarrow X = 1 \\text{ (minstens één input is 1)}'] }],
   soorten: { ...poortSoorten(['NOT', 'AND', 'OR', 'XOR'], ['NOT', 'AND', 'OR', 'XOR']),
     operator: { naam: 'Poort en operator', gen() {
       const t = kies(['NOT', 'AND', 'OR', 'XOR']), opts = ['negatie', 'conjunctie', 'inclusieve disjunctie', 'exclusieve disjunctie'];
@@ -195,7 +195,7 @@ const D3 = {
   theorie: `<div class="kader def"><div class="kader-titel">N-poorten</div>
       <p>Elke poort met meervoudige input kan gecombineerd worden met een NOT-schakeling: je neemt eerst de gewone poort en negeert daarna de output. Zo ontstaan <b>NAND</b>, <b>NOR</b> en <b>XNOR</b>.</p>
       <p>Het kleine rondje (<b>bubble</b>) op de output betekent telkens negatie.</p></div>${POORTEN_THEORIE(['NAND', 'NOR', 'XNOR'])}`,
-  voorbeelden: [{ html: gateIcoon('NAND'), stappen: ['\\text{label \\& met bolletje: NAND}', 'A = 1, \\; B = 1: \\; \\text{AND geeft } 1, \\text{ de negatie } 0'] }],
+  voorbeelden: [{ vraag: 'Welke poort is dit? Wat is de output X als A = 1 en B = 1?', html: gateIcoon('NAND'), stappen: ['\\text{label \\& met bolletje: NAND}', 'A = 1, \\; B = 1: \\; \\text{AND geeft } 1, \\text{ de negatie } 0'] }],
   soorten: poortSoorten(['NAND', 'NOR', 'XNOR', 'NAND', 'NOR', 'XNOR', 'AND', 'OR', 'XOR', 'NOT'], ALLE7),
   oefenMix: [['herken', 1], ['tabel', 1], ['uitvoer', 1], ['welke', 1]],
   test: [['herken', 3], ['tabel', 2], ['uitvoer', 3], ['welke', 2]], testSchudden: true,
@@ -236,7 +236,7 @@ const D4 = {
       ${LG.vastSVG({ ingangen: ['A', 'B', 'C'], uitgang: 'X' }, { t: 'OR', a: [{ t: 'AND', a: [0, 1] }, 2] })}</div>
     <div class="kader eig"><div class="kader-titel">Notatie van de logische functie</div>
       <p>$\\cdot$ = AND &nbsp; · &nbsp; $+$ = OR &nbsp; · &nbsp; $\\neg$ = NOT &nbsp; · &nbsp; $\\oplus$ = XOR. Met 3 inputs heeft de waarheidstabel $2^3 = 8$ rijen.</p></div>`,
-  voorbeelden: [{ tex: `\\begin{array}{ccc|cc} A & B & C & Y = A \\cdot B & X = Y + C \\\\ \\hline ${LG.rijen(3).map(([a, b, c]) => `${a} & ${b} & ${c} & ${a & b} & ${(a & b) | c}`).join(' \\\\ ')} \\end{array}`, stappen: ['\\text{eerst de kolom } Y, \\text{ dan } X'] }],
+  voorbeelden: [{ vraag: 'Vul de waarheidstabel van de schakeling aan.', tex: `\\begin{array}{ccc|cc} A & B & C & Y = A \\cdot B & X = Y + C \\\\ \\hline ${LG.rijen(3).map(([a, b, c]) => `${a} & ${b} & ${c} & ${a & b} & ${(a & b) | c}`).join(' \\\\ ')} \\end{array}`, stappen: ['\\text{eerst de kolom } Y, \\text{ dan } X'] }],
   soorten: {
     tabel: { naam: 'Waarheidstabel van een schakeling', gen() {
       const b = schakelBoom(), namen = ['A', 'B', 'C'].slice(0, nIn(b)), a = { ingangen: namen, uitgang: 'X' };

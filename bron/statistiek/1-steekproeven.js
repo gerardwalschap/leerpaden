@@ -30,8 +30,8 @@ const D1 = {
       ${htmlTabel([['onderzoeksvraag', 'Met welk vervoermiddel komen de leerlingen naar school?'], ['populatie', 'alle leerlingen van de school'], ['steekproef', 'de leerlingen die ’s morgens te laat komen']], false)}
       <p>Goed beeld? <b>Nee</b>: laatkomers komen vaker met de bus of de tram. Fietsers en voetgangers zitten er te weinig in.</p></div>`,
   voorbeelden: [
-    { tex: '\\text{De stad bevraagt 500 inwoners over de nieuwe fietspaden.}', stappen: ['\\text{populatie: alle inwoners van de stad}', '\\text{steekproef: de 500 bevraagde inwoners}'] },
-    { tex: '\\text{Een fabriek test 50 lampen uit de productie van één dag.}', stappen: ['\\text{populatie: alle lampen van die dag}', '\\text{steekproef: de 50 geteste lampen}'] },
+    { vraag: 'Wat is de populatie en wat is de steekproef?', tex: '\\text{De stad bevraagt 500 inwoners over de nieuwe fietspaden.}', stappen: ['\\text{populatie: alle inwoners van de stad}', '\\text{steekproef: de 500 bevraagde inwoners}'] },
+    { vraag: 'Wat is de populatie en wat is de steekproef?', tex: '\\text{Een fabriek test 50 lampen uit de productie van één dag.}', stappen: ['\\text{populatie: alle lampen van die dag}', '\\text{steekproef: de 50 geteste lampen}'] },
   ],
   soorten: {
     populatie: { naam: 'Wat is de populatie?', gen() {

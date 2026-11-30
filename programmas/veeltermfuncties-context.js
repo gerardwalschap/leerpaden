@@ -1235,7 +1235,7 @@ const D5 = {
       <tr><td>${rgraf({ x: [0, 12], y: [-600, 1200], xs: 2, ys: 300, functies: [{ f: (m) => -5 * m ** 3 + 120 * m * m - 780 * m + 1120 }], klein: true, breed: 200, hoog: 110 })}</td><td>saldo van een jeugdbeweging</td><td>de grafiek komt onder de $x$-as (in het rood)</td></tr>
       <tr><td>${rgraf({ x: [0, 8], y: [0, 110], xs: 1, ys: 20, functies: [{ f: (t) => 100 - 12.5 * t }], klein: true, breed: 200, hoog: 110 })}</td><td>batterij van een gsm die gelijkmatig leegloopt</td><td>een dalende rechte</td></tr></table></div>${AFSPRAAK}`,
   voorbeelden: [
-    { html: figuur(rgraf({ x: [0, 20], y: [0, 170], xs: 2, ys: 20, functies: [{ f: (t) => -0.8 * t * t + 16 * t + 70, e: '-0.8*x**2+16*x+70' }] })),
+    { vraag: 'Beschrijf het verloop van de grafiek. Bij welke situatie past ze?', html: figuur(rgraf({ x: [0, 20], y: [0, 170], xs: 2, ys: 20, functies: [{ f: (t) => -0.8 * t * t + 16 * t + 70, e: '-0.8*x**2+16*x+70' }] })),
       stappen: ['\\text{Start bij 70 (niet bij 0), stijgt tot een top van 150 en daalt weer tot 70.}', '\\text{Past bij: de hartslag tijdens een looptest.}'] },
   ],
   soorten: {

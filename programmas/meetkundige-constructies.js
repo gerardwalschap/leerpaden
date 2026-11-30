@@ -76,7 +76,7 @@ const D1 = {
     ${stp('Middelloodlijn construeren', ['Neem een passeropening <b>groter dan de helft</b> van $[AB]$ (anders snijden de bogen elkaar niet).', 'Teken met middelpunt $A$ een boog boven én onder $AB$.', 'Teken met dezelfde opening en middelpunt $B$ twee bogen die de eerste snijden.', 'Verbind de twee snijpunten: dat is de middelloodlijn.'])}
     ${def('Bissectrice van een hoek', '<p>De <b>bissectrice</b> is de halfrechte die de hoek in <b>twee gelijke delen</b> verdeelt. Elk punt ervan ligt <b>even ver van de twee benen</b>.</p>')}
     ${stp('Bissectrice construeren (3 bogen)', ['Boog met middelpunt het hoekpunt $Z$: snijdt beide benen.', 'Vanuit elk van die twee snijpunten een boog met dezelfde opening, binnen de hoek.', 'Verbind $Z$ met het snijpunt van die twee bogen.'])}`,
-  voorbeelden: [{ html: FIG.middelloodlijn(), stappen: ['\\text{de twee snijpunten liggen even ver van } A \\text{ als van } B', '\\text{de rechte erdoor is de middelloodlijn}'] }, { html: FIG.bissectrice(), stappen: ['\\text{3 bogen: één rond } Z, \\text{ twee vanuit de snijpunten op de benen}'] }],
+  voorbeelden: [{ vraag: 'Construeer de middelloodlijn van [AB].', html: FIG.middelloodlijn(), stappen: ['\\text{de twee snijpunten liggen even ver van } A \\text{ als van } B', '\\text{de rechte erdoor is de middelloodlijn}'] }, { vraag: 'Construeer de bissectrice van de hoek met top Z.', html: FIG.bissectrice(), stappen: ['\\text{3 bogen: één rond } Z, \\text{ twee vanuit de snijpunten op de benen}'] }],
   soorten: {
     herken: herken(['middelloodlijn', 'bissectrice']),
     eig: bank('Eigenschappen en stappen', [
@@ -100,7 +100,7 @@ const D2 = {
     ${def('Evenwijdige door een punt $P$', '<p>Teken een snijlijn door $P$ die de gegeven rechte snijdt. Breng de hoek tussen snijlijn en rechte over naar $P$: zo maak je <b>F-hoeken (overeenkomstige hoeken)</b> of <b>Z-hoeken (verwisselende binnenhoeken)</b> gelijk, en dan zijn de rechten evenwijdig.</p>')}
     ${stp('Een hoek overbrengen (zonder gradenboog)', ['Boog met middelpunt $Z$: snijdt beide benen.', 'Dezelfde boog met middelpunt $Z′$ op de nieuwe halfrechte.', 'Neem met je passer de <b>afstand tussen de twee snijpunten</b> (de koorde) over.', 'Zet die afstand af op de boog rond $Z′$ en teken het tweede been.'])}
     <p>Twee gelijke stralen en een gelijke koorde geven <b>congruente driehoeken</b>, dus een even grote hoek.</p>`,
-  voorbeelden: [{ html: FIG.loodlijn(), stappen: ['\\text{boog rond } P \\text{ snijdt de rechte in twee punten}', '\\text{middelloodlijn van die twee punten gaat door } P'] }, { html: FIG.overbrengen(), stappen: ['\\text{gelijke stralen en gelijke koorde: gelijke hoek}'] }],
+  voorbeelden: [{ vraag: 'Construeer de loodlijn uit P op de rechte.', html: FIG.loodlijn(), stappen: ['\\text{boog rond } P \\text{ snijdt de rechte in twee punten}', '\\text{middelloodlijn van die twee punten gaat door } P'] }, { vraag: 'Teken een hoek gelijk aan de gegeven hoek (hoek overbrengen).', html: FIG.overbrengen(), stappen: ['\\text{gelijke stralen en gelijke koorde: gelijke hoek}'] }],
   soorten: {
     herken: herken(['loodlijn', 'evenwijdige', 'overbrengen']),
     eig: bank('Eigenschappen en stappen', [
@@ -121,7 +121,7 @@ const D3 = {
   nr: 3, titel: 'Een lijnstuk verdelen in gelijke delen', kort: 'Steunt op de stelling van Thales.', rekenmachine: true,
   theorie: `${WERK}${stp('Lijnstuk $[AB]$ verdelen in $n$ gelijke delen', ['Teken vanuit $A$ een hulphalfrechte in een <b>andere richting</b> dan $[AB]$.', 'Zet met de passer $n$ keer <b>dezelfde afstand</b> af op die hulphalfrechte.', 'Verbind het laatste punt met $B$.', 'Teken door de andere punten <b>evenwijdigen</b> met die verbindingslijn: ze verdelen $[AB]$ in $n$ gelijke delen.'])}
     ${def('Waarom werkt dit?', '<p>Door de <b>stelling van Thales</b> (hoofdstuk 6): evenwijdige rechten verdelen de twee snijlijnen in evenredige stukken. Gelijke stukken op de hulplijn geven dus gelijke stukken op $[AB]$. De hulplijn moet een andere richting hebben, anders snijden de evenwijdigen $[AB]$ niet.</p>')}`,
-  voorbeelden: [{ html: FIG.verdelen(), stappen: ['\\text{5 gelijke stukken op de hulplijn}', '\\text{evenwijdigen met de laatste verbindingslijn: 5 gelijke delen op } [AB]'] }],
+  voorbeelden: [{ vraag: 'Verdeel het lijnstuk [AB] in 5 gelijke delen.', html: FIG.verdelen(), stappen: ['\\text{5 gelijke stukken op de hulplijn}', '\\text{evenwijdigen met de laatste verbindingslijn: 5 gelijke delen op } [AB]'] }],
   soorten: {
     herken: herken(['verdelen', 'evenwijdige', 'middelloodlijn']),
     deel: { naam: 'Lengte van een deel', gen() { const n = kies([3, 4, 5, 6, 7]), L = kies([9, 10, 12, 14, 15, 18, 21]), k = rnd(1, n - 1);
@@ -144,7 +144,7 @@ const D4 = {
   theorie: `${WERK}${def('Omgeschreven cirkel', '<p>De omgeschreven cirkel gaat door de <b>drie hoekpunten</b>. Het middelpunt is het <b>omcentrum</b>: het snijpunt van de drie <b>middelloodlijnen</b> van de zijden. Het ligt even ver van de drie hoekpunten; die afstand is de straal.</p>')}
     ${def('Ingeschreven cirkel', '<p>De ingeschreven cirkel <b>raakt de drie zijden</b>. Het middelpunt is het <b>incentrum</b>: het snijpunt van de drie <b>bissectrices</b> van de hoeken. Het ligt even ver van de drie zijden.</p><p>De straal: teken vanuit het incentrum de <b>loodlijn</b> op een zijde; de afstand tot het voetpunt is de straal.</p>')}
     <p class="klein">Twee middelloodlijnen (of twee bissectrices) volstaan al om het snijpunt te vinden; de derde dient als controle.</p>`,
-  voorbeelden: [{ html: FIG.omgeschreven(), stappen: ['\\text{middelloodlijnen snijden in het omcentrum } O'] }, { html: FIG.ingeschreven(), stappen: ['\\text{bissectrices snijden in het incentrum } I'] }],
+  voorbeelden: [{ vraag: 'Construeer de omgeschreven cirkel van de driehoek.', html: FIG.omgeschreven(), stappen: ['\\text{middelloodlijnen snijden in het omcentrum } O'] }, { vraag: 'Construeer de ingeschreven cirkel van de driehoek.', html: FIG.ingeschreven(), stappen: ['\\text{bissectrices snijden in het incentrum } I'] }],
   soorten: {
     herken: herken(['omgeschreven', 'ingeschreven']),
     eig: bank('Eigenschappen en stappen', [
@@ -165,7 +165,7 @@ const D5 = {
   nr: 5, titel: 'Regelmatige zeshoek en raaklijn', kort: 'Zijde = straal · raaklijn ⟂ straal.', rekenmachine: true,
   theorie: `${WERK}${def('Regelmatige zeshoek in een cirkel', '<p>Zet vanaf $P$ met de <b>straal</b> als passeropening zes keer een boog af op de cirkel en verbind de punten. Dat werkt omdat de zeshoek bestaat uit <b>zes gelijkzijdige driehoeken</b>: elke zijde is even lang als de straal.</p><p>Verbind je slechts elk tweede hoekpunt, dan krijg je een <b>gelijkzijdige driehoek</b>.</p>')}
     ${def('Raaklijn vanuit een extern punt $P$', '<p>Een raaklijn heeft precies één punt gemeen met de cirkel en staat daar <b>loodrecht op de straal</b> (hoek van 90°).</p><ol><li>Construeer het midden $M$ van $[OP]$ (middelloodlijn).</li><li>Teken de cirkel met middelpunt $M$ door $O$ en $P$.</li><li>De snijpunten met de gegeven cirkel zijn de raakpunten: de hoek in een halve cirkel is 90°.</li><li>Verbind $P$ met de raakpunten.</li></ol><p>Vanuit een extern punt zijn er <b>twee</b> raaklijnen, vanuit een punt op de cirkel <b>één</b>.</p>')}`,
-  voorbeelden: [{ html: FIG.zeshoek(), stappen: ['\\text{passeropening} = \\text{straal: zes keer afzetten}'] }, { html: FIG.raaklijn(), stappen: ['\\text{cirkel op } [OP] \\text{ als middellijn geeft hoeken van } 90°'] }],
+  voorbeelden: [{ vraag: 'Construeer een regelmatige zeshoek in de cirkel.', html: FIG.zeshoek(), stappen: ['\\text{passeropening} = \\text{straal: zes keer afzetten}'] }, { vraag: 'Construeer de raaklijnen uit P aan de cirkel.', html: FIG.raaklijn(), stappen: ['\\text{cirkel op } [OP] \\text{ als middellijn geeft hoeken van } 90°'] }],
   soorten: {
     herken: herken(['zeshoek', 'raaklijn', 'omgeschreven']),
     omtrek: { naam: 'Zijde en omtrek van de zeshoek', gen() { const r = kies([3, 3.5, 4, 4.5, 5, 6, 7.5]); const wat = kies(['zijde', 'omtrek']);

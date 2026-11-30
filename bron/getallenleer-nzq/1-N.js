@@ -92,9 +92,9 @@ const N2 = {
     <p class="midden">$a = 3, \\; b = 2, \\; c = 1$: &nbsp; $2a + 3b - c = 2 \\cdot 3 + 3 \\cdot 2 - 1 = 6 + 6 - 1 = 11$</p>
     <p class="klein">Soms is het handig om eerst te vereenvoudigen: $3a + 2a + 5b - b = 5a + 4b$, en pas dan in te vullen.</p></div>`,
   voorbeelden: [
-    { tex: '3 \\cdot (a + b) + 2 \\cdot (a + 2b)', stappen: ['= 3a + 3b + 2a + 4b', '= 5a + 7b'] },
-    { tex: 'a \\cdot 4 + a + b \\cdot a + 3b + 2a', stappen: ['= 4a + a + ab + 3b + 2a', '= 7a + ab + 3b'] },
-    { tex: '5a^2 + 3a \\cdot a - 2a^2', stappen: ['= 5a^2 + 3a^2 - 2a^2', '= 6a^2'] },
+    { vraag: 'Vereenvoudig.', tex: '3 \\cdot (a + b) + 2 \\cdot (a + 2b)', stappen: ['= 3a + 3b + 2a + 4b', '= 5a + 7b'] },
+    { vraag: 'Vereenvoudig.', tex: 'a \\cdot 4 + a + b \\cdot a + 3b + 2a', stappen: ['= 4a + a + ab + 3b + 2a', '= 7a + ab + 3b'] },
+    { vraag: 'Vereenvoudig.', tex: '5a^2 + 3a \\cdot a - 2a^2', stappen: ['= 5a^2 + 3a^2 - 2a^2', '= 6a^2'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', opdracht: 'Vereenvoudig.', gen() { const r = kies(NV2)(); return { soort: 'vereenvoudig', opdracht: 'Vereenvoudig.', tex: r.tex, antw: vt(r.e, r.j), uitleg: [`= ${r.j}`] }; } },
@@ -137,8 +137,8 @@ const N3 = {
       <p class="klein">$\\leq$ en $\\geq$: de grens hoort erbij. $<$ en $>$: de grens hoort er niet bij. Vergeet $0$ niet: $x < 4$ geeft $V = \\{0 ; 1 ; 2 ; 3\\}$.</p></div>
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Scheid de getallen met een puntkomma: <code>4 ; 5 ; 6 ; 7 ; 8 ; 9</code>.</p></div>`,
   voorbeelden: [
-    { tex: '\\sqrt{49} \\;\\ldots\\; 3^2', stappen: ['\\sqrt{49} = 7 \\text{ en } 3^2 = 9', '7 < 9'] },
-    { tex: '7 + 3 \\leq x < 2 \\cdot 8 \\text{ in } \\mathbb{N}', stappen: ['10 \\leq x < 16', 'V = \\{10 ; 11 ; 12 ; 13 ; 14 ; 15\\}'] },
+    { vraag: 'Vul in met <, > of =.', tex: '\\sqrt{49} \\;\\ldots\\; 3^2', stappen: ['\\sqrt{49} = 7 \\text{ en } 3^2 = 9', '7 < 9'] },
+    { vraag: 'Bepaal de oplossingsverzameling V.', tex: '7 + 3 \\leq x < 2 \\cdot 8 \\text{ in } \\mathbb{N}', stappen: ['10 \\leq x < 16', 'V = \\{10 ; 11 ; 12 ; 13 ; 14 ; 15\\}'] },
   ],
   soorten: {
     vergelijk: { naam: 'Vergelijken', gen() {
@@ -215,7 +215,7 @@ const N4 = {
     ${verhoudingstabel(['%', 'euro'], [['100', '80'], ['25', '20']], 'bewerking: $: 4$')}
     <p>Korting: € 20. Nieuwe prijs: $80 - 20 = 60$ euro.</p></div>`,
   voorbeelden: [
-    { tex: '75\\% \\text{ van } 64', stappen: [vtTex(['%', 'aantal'], [['100', '64'], ['25', '16'], ['75', '48']]), '\\text{bewerking: } : 4 \\text{ en } \\cdot 3', '75\\% \\text{ van } 64 = 48'] },
+    { vraag: 'Bereken met een verhoudingstabel.', tex: '75\\% \\text{ van } 64', stappen: [vtTex(['%', 'aantal'], [['100', '64'], ['25', '16'], ['75', '48']]), '\\text{bewerking: } : 4 \\text{ en } \\cdot 3', '75\\% \\text{ van } 64 = 48'] },
     { tex: '\\text{Een fiets kost 240 euro. De prijs stijgt met 15\\%. Nieuwe prijs?}', stappen: [vtTex(['%', 'euro'], [['100', '240'], ['5', '12'], ['15', '36']]), '\\text{stijging: 36 euro}', '240 + 36 = 276 \\text{ euro}'] },
   ],
   soorten: {

@@ -53,8 +53,8 @@ const D1 = {
   theorie: `${kader('Punten, rechten en vlakken', `<p>In de ruimte komt bij punten en rechten een derde soort object: het <b>vlak</b>.</p>${REF}${kubus()}`)}
     ${def('Twee rechten', '<ul><li><b>snijdend</b>: precies één gemeenschappelijk punt (bv. $AB$ en $BC$ in $B$)</li><li><b>evenwijdig</b>: dezelfde richting, geen gemeenschappelijk punt (bv. $AB$ en $DC$)</li><li><b>kruisend</b>: geen gemeenschappelijk punt en niet evenwijdig: ze liggen <b>niet in eenzelfde vlak</b> (bv. $AB$ en $CG$). Dit bestaat enkel in de ruimte.</li></ul>')}
     ${kader('Tip', '<p>Twijfel je tussen evenwijdig en kruisend? Ga eerst na of de twee rechten in hetzelfde vlak liggen: enkel dan kunnen ze evenwijdig zijn.</p>', 'eig')}`,
-  voorbeelden: [{ html: kubus({ rechten: [{ n: 'EH', kl: BL }, { n: 'BC', kl: OR }] }), stappen: ['EH \\text{ en } BC: \\text{ dezelfde richting, liggen samen in vlak } BCHE', '\\text{evenwijdig}'] },
-    { html: kubus({ rechten: [{ n: 'EF', kl: BL }, { n: 'DH', kl: OR }] }), stappen: ['\\text{geen gemeenschappelijk punt, niet evenwijdig, niet in één vlak}', '\\text{kruisend}'] }],
+  voorbeelden: [{ vraag: 'Wat is de onderlinge ligging van de rechten EH en BC?', html: kubus({ rechten: [{ n: 'EH', kl: BL }, { n: 'BC', kl: OR }] }), stappen: ['EH \\text{ en } BC: \\text{ dezelfde richting, liggen samen in vlak } BCHE', '\\text{evenwijdig}'] },
+    { vraag: 'Wat is de onderlinge ligging van de twee rechten?', html: kubus({ rechten: [{ n: 'EF', kl: BL }, { n: 'DH', kl: OR }] }), stappen: ['\\text{geen gemeenschappelijk punt, niet evenwijdig, niet in één vlak}', '\\text{kruisend}'] }],
   soorten: {
     ribben: { naam: 'Twee ribben', gen() { let r, s; do { [r, s] = schud(RIBBEN).slice(0, 2); } while (ligRR(r, s) === 'samenvallend'); const l = ligRR(r, s);
       return { soort: 'ribben', html: kubus({ rechten: [{ n: r, kl: BL }, { n: s, kl: OR }] }) + vraag(`Wat is de onderlinge ligging van de rechten ${r} en ${s}?`), sleutel: `r${r}${s}`, antw: tekstKeuze(['snijdend', 'evenwijdig', 'kruisend'], l),
@@ -76,7 +76,7 @@ const D1 = {
 const D2 = {
   nr: 2, titel: 'Twee vlakken in de ruimte', kort: 'Snijdend (met een snijlijn) of evenwijdig.', rekenmachine: false,
   theorie: `${def('Twee vlakken', '<ul><li><b>snijdend</b>: ze hebben een gemeenschappelijke rechte, de <b>snijlijn</b> (bv. $ABCD$ en $ABFE$ met snijlijn $AB$)</li><li><b>evenwijdig</b>: geen enkel gemeenschappelijk punt (bv. $ABCD$ en $EFGH$)</li></ul>')}${REF}`,
-  voorbeelden: [{ html: kubus({ vlakken: [{ n: 'ADHE', kl: BL }, { n: 'EFGH', kl: OR }] }), stappen: ['\\text{gemeenschappelijke punten: } E \\text{ en } H', '\\text{snijdend, snijlijn } EH'] }],
+  voorbeelden: [{ vraag: 'Wat is de onderlinge ligging van de twee vlakken?', html: kubus({ vlakken: [{ n: 'ADHE', kl: BL }, { n: 'EFGH', kl: OR }] }), stappen: ['\\text{gemeenschappelijke punten: } E \\text{ en } H', '\\text{snijdend, snijlijn } EH'] }],
   soorten: {
     ligging: { naam: 'Snijdend of evenwijdig?', gen() { const [a, b] = schud(ZIJVLAKKEN).slice(0, 2), l = ligVV(a, b);
       return { soort: 'ligging', html: kubus({ vlakken: [{ n: a, kl: BL }, { n: b, kl: OR }] }) + vraag(`Wat is de onderlinge ligging van de vlakken ${a} en ${b}?`), sleutel: `v${a}${b}`, antw: tekstKeuze(['snijdend', 'evenwijdig'], l),
@@ -95,7 +95,7 @@ const D3 = {
   nr: 3, titel: 'Een rechte en een vlak', kort: 'In het vlak, snijdend of evenwijdig.', rekenmachine: false,
   theorie: `${def('Een rechte en een vlak', '<ul><li>de rechte <b>ligt in het vlak</b> (bv. $AB$ in $ABCD$)</li><li>de rechte <b>snijdt het vlak</b>: precies één gemeenschappelijk punt (bv. $AG$ snijdt $BCGF$ in $G$)</li><li>de rechte is <b>evenwijdig met het vlak</b>: geen gemeenschappelijk punt (bv. $AB$ en $EFGH$, want $AB$ is evenwijdig met $EF$ en $EF$ ligt in $EFGH$)</li></ul>')}
     ${kader('Tip', '<p>Een rechte is evenwijdig met een vlak als ze evenwijdig is met een rechte <b>in</b> dat vlak (en er zelf niet in ligt).</p>', 'eig')}`,
-  voorbeelden: [{ html: kubus({ rechten: [{ n: 'CG', kl: OR }], vlakken: [{ n: 'ABFE', kl: BL }] }), stappen: ['CG \\parallel BF \\text{ en } BF \\text{ ligt in } ABFE', '\\text{evenwijdig met het vlak}'] }],
+  voorbeelden: [{ vraag: 'Wat is de onderlinge ligging van de rechte CG en het vlak ABFE?', html: kubus({ rechten: [{ n: 'CG', kl: OR }], vlakken: [{ n: 'ABFE', kl: BL }] }), stappen: ['CG \\parallel BF \\text{ en } BF \\text{ ligt in } ABFE', '\\text{evenwijdig met het vlak}'] }],
   soorten: {
     ligging: { naam: 'Rechte en vlak', gen() { const r = kies([...RIBBEN, ...RIBBEN, ...DIAG, ...RUIMTE]), vl = kies(ZIJVLAKKEN), l = ligRV(r, vl);
       return { soort: 'ligging', html: kubus({ rechten: [{ n: r, kl: OR }], vlakken: [{ n: vl, kl: BL }] }) + vraag(`Wat is de onderlinge ligging van de rechte ${r} en het vlak ${vl}?`), sleutel: `l${r}${vl}`, antw: tekstKeuze(['ligt in het vlak', 'snijdt het vlak', 'evenwijdig met het vlak'], l),

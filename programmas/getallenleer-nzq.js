@@ -154,9 +154,9 @@ const N2 = {
     <p class="midden">$a = 3, \\; b = 2, \\; c = 1$: &nbsp; $2a + 3b - c = 2 \\cdot 3 + 3 \\cdot 2 - 1 = 6 + 6 - 1 = 11$</p>
     <p class="klein">Soms is het handig om eerst te vereenvoudigen: $3a + 2a + 5b - b = 5a + 4b$, en pas dan in te vullen.</p></div>`,
   voorbeelden: [
-    { tex: '3 \\cdot (a + b) + 2 \\cdot (a + 2b)', stappen: ['= 3a + 3b + 2a + 4b', '= 5a + 7b'] },
-    { tex: 'a \\cdot 4 + a + b \\cdot a + 3b + 2a', stappen: ['= 4a + a + ab + 3b + 2a', '= 7a + ab + 3b'] },
-    { tex: '5a^2 + 3a \\cdot a - 2a^2', stappen: ['= 5a^2 + 3a^2 - 2a^2', '= 6a^2'] },
+    { vraag: 'Vereenvoudig.', tex: '3 \\cdot (a + b) + 2 \\cdot (a + 2b)', stappen: ['= 3a + 3b + 2a + 4b', '= 5a + 7b'] },
+    { vraag: 'Vereenvoudig.', tex: 'a \\cdot 4 + a + b \\cdot a + 3b + 2a', stappen: ['= 4a + a + ab + 3b + 2a', '= 7a + ab + 3b'] },
+    { vraag: 'Vereenvoudig.', tex: '5a^2 + 3a \\cdot a - 2a^2', stappen: ['= 5a^2 + 3a^2 - 2a^2', '= 6a^2'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', opdracht: 'Vereenvoudig.', gen() { const r = kies(NV2)(); return { soort: 'vereenvoudig', opdracht: 'Vereenvoudig.', tex: r.tex, antw: vt(r.e, r.j), uitleg: [`= ${r.j}`] }; } },
@@ -199,8 +199,8 @@ const N3 = {
       <p class="klein">$\\leq$ en $\\geq$: de grens hoort erbij. $<$ en $>$: de grens hoort er niet bij. Vergeet $0$ niet: $x < 4$ geeft $V = \\{0 ; 1 ; 2 ; 3\\}$.</p></div>
     <div class="kader"><div class="kader-titel">Zo typ je</div><p>Scheid de getallen met een puntkomma: <code>4 ; 5 ; 6 ; 7 ; 8 ; 9</code>.</p></div>`,
   voorbeelden: [
-    { tex: '\\sqrt{49} \\;\\ldots\\; 3^2', stappen: ['\\sqrt{49} = 7 \\text{ en } 3^2 = 9', '7 < 9'] },
-    { tex: '7 + 3 \\leq x < 2 \\cdot 8 \\text{ in } \\mathbb{N}', stappen: ['10 \\leq x < 16', 'V = \\{10 ; 11 ; 12 ; 13 ; 14 ; 15\\}'] },
+    { vraag: 'Vul in met <, > of =.', tex: '\\sqrt{49} \\;\\ldots\\; 3^2', stappen: ['\\sqrt{49} = 7 \\text{ en } 3^2 = 9', '7 < 9'] },
+    { vraag: 'Bepaal de oplossingsverzameling V.', tex: '7 + 3 \\leq x < 2 \\cdot 8 \\text{ in } \\mathbb{N}', stappen: ['10 \\leq x < 16', 'V = \\{10 ; 11 ; 12 ; 13 ; 14 ; 15\\}'] },
   ],
   soorten: {
     vergelijk: { naam: 'Vergelijken', gen() {
@@ -277,7 +277,7 @@ const N4 = {
     ${verhoudingstabel(['%', 'euro'], [['100', '80'], ['25', '20']], 'bewerking: $: 4$')}
     <p>Korting: € 20. Nieuwe prijs: $80 - 20 = 60$ euro.</p></div>`,
   voorbeelden: [
-    { tex: '75\\% \\text{ van } 64', stappen: [vtTex(['%', 'aantal'], [['100', '64'], ['25', '16'], ['75', '48']]), '\\text{bewerking: } : 4 \\text{ en } \\cdot 3', '75\\% \\text{ van } 64 = 48'] },
+    { vraag: 'Bereken met een verhoudingstabel.', tex: '75\\% \\text{ van } 64', stappen: [vtTex(['%', 'aantal'], [['100', '64'], ['25', '16'], ['75', '48']]), '\\text{bewerking: } : 4 \\text{ en } \\cdot 3', '75\\% \\text{ van } 64 = 48'] },
     { tex: '\\text{Een fiets kost 240 euro. De prijs stijgt met 15\\%. Nieuwe prijs?}', stappen: [vtTex(['%', 'euro'], [['100', '240'], ['5', '12'], ['15', '36']]), '\\text{stijging: 36 euro}', '240 + 36 = 276 \\text{ euro}'] },
   ],
   soorten: {
@@ -482,9 +482,9 @@ const Z4 = {
     <div class="kader eig"><div class="kader-titel">Logaritme</div>
       <p>$\\log_2 16 = 4$ want $2^4 = 16$ &nbsp; · &nbsp; $\\log_{10} 100 = 2$ &nbsp; · &nbsp; $\\log_3 27 = 3$</p></div>`,
   voorbeelden: [
-    { tex: '\\sqrt{4 - 13}', stappen: ['= \\sqrt{-9}', '\\text{bestaat niet in } \\mathbb{Z}'] },
-    { tex: '-\\sqrt[3]{8}', stappen: ['= -(2)', '= -2'] },
-    { tex: '\\sqrt[3]{-1}', stappen: ['(-1)^3 = -1', '= -1'] },
+    { vraag: 'Bereken, als het bestaat.', tex: '\\sqrt{4 - 13}', stappen: ['= \\sqrt{-9}', '\\text{bestaat niet in } \\mathbb{Z}'] },
+    { vraag: 'Bereken.', tex: '-\\sqrt[3]{8}', stappen: ['= -(2)', '= -2'] },
+    { vraag: 'Bereken.', tex: '\\sqrt[3]{-1}', stappen: ['(-1)^3 = -1', '= -1'] },
   ],
   soorten: {
     vierkant: { naam: 'Vierkantswortels', gen() {
@@ -560,8 +560,8 @@ const Z6 = {
       ${rooster([{ x: 3, y: 4, label: 'A' }, { x: -5, y: 2, label: 'B' }, { x: -2, y: -4, label: 'C' }])}
       <p class="klein midden">$A(3, 4)$, $B(-5, 2)$, $C(-2, -4)$</p></div>`,
   voorbeelden: [
-    { tex: '(-2)^2 \\;\\ldots\\; -2^2', stappen: ['(-2)^2 = 4 \\text{ en } -2^2 = -4', '4 > -4'] },
-    { tex: '-10 : 2 \\;\\ldots\\; -10 : (-2)', stappen: ['-5 \\text{ en } 5', '-5 < 5'] },
+    { vraag: 'Vul in met <, > of =.', tex: '(-2)^2 \\;\\ldots\\; -2^2', stappen: ['(-2)^2 = 4 \\text{ en } -2^2 = -4', '4 > -4'] },
+    { vraag: 'Vul in met <, > of =.', tex: '-10 : 2 \\;\\ldots\\; -10 : (-2)', stappen: ['-5 \\text{ en } 5', '-5 < 5'] },
   ],
   soorten: {
     vergelijk: { naam: 'Vergelijken', gen() {
@@ -597,9 +597,9 @@ const Z7 = {
     <p>$6a - 9a = -3a$ &nbsp; · &nbsp; $-3(2a - 5) = -6a + 15$ &nbsp; · &nbsp; $-(4a - b) = -4a + b$ (een minteken vóór de haakjes verandert alle tekens).</p>
     <p>Getalwaarde voor $a = -2$, $b = 3$: &nbsp; $3a - b = 3 \\cdot (-2) - 3 = -9$ &nbsp; · &nbsp; zet een negatief getal altijd tussen haakjes!</p></div>`,
   voorbeelden: [
-    { tex: '-4a + b - a - 3b + 5a', stappen: ['\\text{a-termen: } -4a - a + 5a = 0', '\\text{b-termen: } b - 3b = -2b', '= -2b'] },
-    { tex: '5a - 2(3a - b)', stappen: ['= 5a - 6a + 2b', '= -a + 2b'] },
-    { tex: '-2a(a - b) \\text{ voor } a = -2, \\; b = 3', stappen: ['= -2 \\cdot (-2) \\cdot (-2 - 3)', '= 4 \\cdot (-5) = -20'] },
+    { vraag: 'Vereenvoudig.', tex: '-4a + b - a - 3b + 5a', stappen: ['\\text{a-termen: } -4a - a + 5a = 0', '\\text{b-termen: } b - 3b = -2b', '= -2b'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '5a - 2(3a - b)', stappen: ['= 5a - 6a + 2b', '= -a + 2b'] },
+    { vraag: 'Bereken de getalwaarde.', tex: '-2a(a - b) \\text{ voor } a = -2, \\; b = 3', stappen: ['= -2 \\cdot (-2) \\cdot (-2 - 3)', '= 4 \\cdot (-5) = -20'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', gen() { const r = kies(ZV2)(); return { soort: 'vereenvoudig', opdracht: 'Vereenvoudig.', tex: r.tex, antw: vt(r.e, null), uitleg: [] }; } },
@@ -650,9 +650,9 @@ const Z8 = {
   nr: 8, titel: 'Rekenregels met machten en veeltermen', kort: 'Exponenten optellen, aftrekken, vermenigvuldigen; haakjes uitwerken.', rekenmachine: false,
   theorie: MACHT_REGELS,
   voorbeelden: [
-    { tex: '18a^7 : (-6a^3)', stappen: ['\\text{getallen: } 18 : (-6) = -3', '\\text{letters: } a^7 : a^3 = a^4', '= -3a^4'] },
-    { tex: '(3x^2)^2 \\cdot x^3', stappen: ['= 9x^4 \\cdot x^3', '= 9x^7'] },
-    { tex: '2x^2(x^3 + 4) - x(x^4 - 3x)', stappen: ['= 2x^5 + 8x^2 - x^5 + 3x^2', '= x^5 + 11x^2'] },
+    { vraag: 'Werk uit.', tex: '18a^7 : (-6a^3)', stappen: ['\\text{getallen: } 18 : (-6) = -3', '\\text{letters: } a^7 : a^3 = a^4', '= -3a^4'] },
+    { vraag: 'Werk uit.', tex: '(3x^2)^2 \\cdot x^3', stappen: ['= 9x^4 \\cdot x^3', '= 9x^7'] },
+    { vraag: 'Werk uit en vereenvoudig.', tex: '2x^2(x^3 + 4) - x(x^4 - 3x)', stappen: ['= 2x^5 + 8x^2 - x^5 + 3x^2', '= x^5 + 11x^2'] },
   ],
   soorten: {
     regels: { naam: 'Rekenregels met machten', gen() { const r = kies(MR)(); const j = VT.texVan(r.e); return { soort: 'regels', opdracht: 'Vereenvoudig met de rekenregels van machten.', tex: r.tex, antw: vt(r.e, j), uitleg: [`= ${r.L}`, `= ${j}`] }; } },
@@ -680,8 +680,8 @@ const Z9 = {
       <tr><td><b>omgekeerd evenredig</b></td><td>$x \\cdot y$ is constant (het product)</td><td>48 stoelen over $r$ rijen: $r \\cdot s = 48$</td></tr>
       <tr><td><b>lineair</b></td><td>als $x$ telkens met 1 stijgt, verandert $y$ telkens met hetzelfde getal; bij $x = 0$ is $y \\neq 0$</td><td>€ 25 lidgeld + € 5 per beurt</td></tr></table></div>`,
   voorbeelden: [
-    { tex: '\\begin{array}{c|cccccc} x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 36 & 18 & 12 & 9 & 6 & 4 \\end{array}', stappen: ['1 \\cdot 36 = 2 \\cdot 18 = 3 \\cdot 12 = 36', '\\text{omgekeerd evenredig}'] },
-    { tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 10 & 7 & 4 & 1 & -2 & -5 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3', '\\text{bij } x = 0 \\text{ is } y = 4: \\text{ lineair}'] },
+    { vraag: 'Welk verband is er tussen x en y?', tex: '\\begin{array}{c|cccccc} x & 1 & 2 & 3 & 4 & 6 & 9 \\\\ \\hline y & 36 & 18 & 12 & 9 & 6 & 4 \\end{array}', stappen: ['1 \\cdot 36 = 2 \\cdot 18 = 3 \\cdot 12 = 36', '\\text{omgekeerd evenredig}'] },
+    { vraag: 'Welk verband is er tussen x en y?', tex: '\\begin{array}{c|cccccc} x & -2 & -1 & 0 & 1 & 2 & 3 \\\\ \\hline y & 10 & 7 & 4 & 1 & -2 & -5 \\end{array}', stappen: ['x + 1 \\Rightarrow y - 3', '\\text{bij } x = 0 \\text{ is } y = 4: \\text{ lineair}'] },
   ],
   soorten: {
     verband: { naam: 'Verband herkennen en tabel aanvullen', gen() {
@@ -788,13 +788,13 @@ const Q2 = {
   soorten: {
     decimaal: { naam: 'Een decimaal getal afronden', gen() {
       const d = rnd(0, 3), x = (kies([1, -1]) * rnd(1, 999999)) / 10 ** rnd(d + 2, 6); if (W.grensgeval(x, d)) return this.gen();
-      return { soort: 'decimaal', opdracht: `Rond af op ${d === 0 ? 'een geheel getal' : d === 1 ? '1 decimaal' : d + ' decimalen'}.`, tex: `${tg(x)}`, antw: getal(x, { dec: d, voor: '\\approx' }), uitleg: [`\\approx ${W.texGetal(x, d, true)}`] };
+      return { soort: 'decimaal', opdracht: `Rond af op ${d === 0 ? 'een geheel getal' : d === 1 ? '1 decimaal' : d + ' decimalen'}.`, tex: `${tg(x)}`, antw: getal(x, { dec: d, voor: '\\approx' }), uitleg: [`\\approx ${tg(W.rond(x, d), d)}`] };
     } },
     repeterend: { naam: 'Een repeterend getal of breuk afronden', gen() {
       const n = kies([3, 6, 7, 9, 11, 12, 13, 15, 18, 22]), t = Rteller(n) + n * rnd(0, 3), d = rnd(1, 3), v = decimaleVorm(t, n);
       const alsBreuk = kies([true, false]), x = t / n;
       return { soort: 'repeterend', opdracht: `Rond af op ${d === 1 ? '1 decimaal' : d + ' decimalen'}.`, tex: alsBreuk ? fr(t, n) : v.tex, antw: getal(x, { dec: d, voor: '\\approx' }),
-        uitleg: [`= ${x.toFixed(d + 3).replace('.', '{,}')}\\ldots`, `\\approx ${W.texGetal(x, d, true)}`] };
+        uitleg: [`= ${x.toFixed(d + 3).replace('.', '{,}')}\\ldots`, `\\approx ${tg(W.rond(x, d), d)}`] };
     } },
   },
   oefenMix: [['decimaal', 1], ['repeterend', 1]],
@@ -811,8 +811,8 @@ const Q3 = {
       <p>Zoek het <b>kleinste gemeenschappelijk veelvoud</b> (kgv) van de noemers: $\\frac{3}{4}$ en $\\frac{5}{6}$ &nbsp; → &nbsp; kgv$(4, 6) = 12$ &nbsp; → &nbsp; $\\frac{9}{12}$ en $\\frac{10}{12}$. Dus $\\frac{3}{4} < \\frac{5}{6}$.</p>
       <p class="klein">Bij negatieve breuken: $-\\frac{3}{4} > -\\frac{5}{6}$ (hoe verder naar links, hoe kleiner).</p></div>${BREUK_TYPEN}`,
   voorbeelden: [
-    { tex: '\\frac{-45}{60}', stappen: ['\\text{ggd}(45, 60) = 15', '= -\\frac{3}{4}'] },
-    { tex: '\\text{Grootste van } \\frac{2}{3}, \\; \\frac{5}{8}, \\; \\frac{7}{12}', stappen: ['\\text{kgv}(3, 8, 12) = 24', '\\frac{16}{24}, \\; \\frac{15}{24}, \\; \\frac{14}{24}', '\\text{grootste: } \\frac{2}{3}'] },
+    { vraag: 'Vereenvoudig de breuk.', tex: '\\frac{-45}{60}', stappen: ['\\text{ggd}(45, 60) = 15', '= -\\frac{3}{4}'] },
+    { vraag: 'Welke breuk is de grootste?', tex: '\\text{Grootste van } \\frac{2}{3}, \\; \\frac{5}{8}, \\; \\frac{7}{12}', stappen: ['\\text{kgv}(3, 8, 12) = 24', '\\frac{16}{24}, \\; \\frac{15}{24}, \\; \\frac{14}{24}', '\\text{grootste: } \\frac{2}{3}'] },
   ],
   soorten: {
     vereenvoudig: { naam: 'Vereenvoudigen', gen() {
@@ -1027,15 +1027,15 @@ const Q10 = {
 const euro = (x) => Math.round(x * 100) / 100;
 const QPV = [
   () => { const p = euro(rnd(1000, 30000) / 100), b = kies([6, 21]); const w = euro(p * (1 + b / 100));
-    return { tekst: `Een artikel kost € ${naarTekst(p)} zonder btw. Er komt ${b}% btw bij. Wat is de prijs met btw?`, w, dec: 2, na: '\\text{ euro}', L: [vtTex(['%', 'euro'], [['100', tg(p)], [String(100 + b), `${tg(p)} \\cdot ${tg((100 + b) / 100)}`]]), `= ${W.texGetal(w, 2, true)} \\text{ euro}`] }; },
+    return { tekst: `Een artikel kost € ${naarTekst(p)} zonder btw. Er komt ${b}% btw bij. Wat is de prijs met btw?`, w, dec: 2, na: '\\text{ euro}', L: [vtTex(['%', 'euro'], [['100', tg(p)], [String(100 + b), `${tg(p)} \\cdot ${tg((100 + b) / 100)}`]]), `= ${tg(w, 2)} \\text{ euro}`] }; },
   () => { const p = euro(rnd(2000, 20000) / 100), k = kies([15, 20, 30, 35, 40, 12]); const w = euro(p * (1 - k / 100));
-    return { tekst: `Een jas kost € ${naarTekst(p)}. In de solden krijg je ${k}% korting. Hoeveel betaal je?`, w, dec: 2, na: '\\text{ euro}', L: [`\\text{je betaalt } ${100 - k}\\%`, vtTex(['%', 'euro'], [['100', tg(p)], [String(100 - k), `${tg(p)} \\cdot ${tg((100 - k) / 100)}`]]), `= ${W.texGetal(w, 2, true)} \\text{ euro}`] }; },
+    return { tekst: `Een jas kost € ${naarTekst(p)}. In de solden krijg je ${k}% korting. Hoeveel betaal je?`, w, dec: 2, na: '\\text{ euro}', L: [`\\text{je betaalt } ${100 - k}\\%`, vtTex(['%', 'euro'], [['100', tg(p)], [String(100 - k), `${tg(p)} \\cdot ${tg((100 - k) / 100)}`]]), `= ${tg(w, 2)} \\text{ euro}`] }; },
   () => { const oud = rnd(40, 400), nieuw = oud + rnd(3, Math.round(oud / 2)), w = (nieuw - oud) / oud * 100;
-    return { tekst: `De prijs van een abonnement stijgt van € ${oud} naar € ${nieuw}. Met hoeveel procent is de prijs gestegen? Rond af op 1 decimaal.`, w, dec: 1, na: '\\%', L: [`\\text{stijging: } ${nieuw} - ${oud} = ${nieuw - oud} \\text{ euro}`, vtTex(['euro', '%'], [[oud, '100'], [nieuw - oud, `\\frac{${nieuw - oud}}{${oud}} \\cdot 100`]]), `\\approx ${W.texGetal(w, 1, true)}\\%`] }; },
+    return { tekst: `De prijs van een abonnement stijgt van € ${oud} naar € ${nieuw}. Met hoeveel procent is de prijs gestegen? Rond af op 1 decimaal.`, w, dec: 1, na: '\\%', L: [`\\text{stijging: } ${nieuw} - ${oud} = ${nieuw - oud} \\text{ euro}`, vtTex(['euro', '%'], [[oud, '100'], [nieuw - oud, `\\frac{${nieuw - oud}}{${oud}} \\cdot 100`]]), `\\approx ${tg(W.rond(w, 1), 1)}\\%`] }; },
   () => { const na = euro(rnd(2000, 30000) / 100), k = kies([10, 20, 25, 40, 50]), w = euro(na / (1 - k / 100));
-    return { tekst: `Na ${k}% korting betaal je € ${naarTekst(na)}. Wat was de oorspronkelijke prijs? Rond af op de cent.`, w, dec: 2, na: '\\text{ euro}', L: [`${tg(na)} \\text{ euro is } ${100 - k}\\%`, vtTex(['%', 'euro'], [[String(100 - k), tg(na)], ['1', `${tg(na)} : ${100 - k}`], ['100', `${tg(na)} : ${100 - k} \\cdot 100`]]), `\\approx ${W.texGetal(w, 2, true)} \\text{ euro}`] }; },
+    return { tekst: `Na ${k}% korting betaal je € ${naarTekst(na)}. Wat was de oorspronkelijke prijs? Rond af op de cent.`, w, dec: 2, na: '\\text{ euro}', L: [`${tg(na)} \\text{ euro is } ${100 - k}\\%`, vtTex(['%', 'euro'], [[String(100 - k), tg(na)], ['1', `${tg(na)} : ${100 - k}`], ['100', `${tg(na)} : ${100 - k} \\cdot 100`]]), `\\approx ${tg(w, 2)} \\text{ euro}`] }; },
   () => { const n = rnd(18, 32), d = rnd(2, n - 4), w = d / n * 100;
-    return { tekst: `In een klas van ${n} leerlingen dragen er ${d} een bril. Hoeveel procent is dat? Rond af op 1 decimaal.`, w, dec: 1, na: '\\%', L: [vtTex(['leerlingen', '%'], [[n, '100'], [d, `\\frac{${d}}{${n}} \\cdot 100`]]), `\\approx ${W.texGetal(w, 1, true)}\\%`] }; },
+    return { tekst: `In een klas van ${n} leerlingen dragen er ${d} een bril. Hoeveel procent is dat? Rond af op 1 decimaal.`, w, dec: 1, na: '\\%', L: [vtTex(['leerlingen', '%'], [[n, '100'], [d, `\\frac{${d}}{${n}} \\cdot 100`]]), `\\approx ${tg(W.rond(w, 1), 1)}\\%`] }; },
 ];
 const Q11 = {
   nr: 11, titel: 'Vraagstukken met procenten', kort: 'Verhoudingstabel en rekentoestel.', rekenmachine: true,
@@ -1048,7 +1048,7 @@ const Q11 = {
   ],
   soorten: {
     vraagstuk: { naam: 'Vraagstukken met procenten', gen() { const r = kies(QPV)(); if (W.grensgeval(r.w, r.dec)) return this.gen();
-      return { soort: 'vraagstuk', html: `<p class="opgave-tekst">${r.tekst}</p>`, sleutel: r.tekst, rapport: r.tekst, antw: getal(r.w, { dec: r.dec, na: r.na, vast: r.na.includes('euro') }), uitleg: r.L }; } },
+      return { soort: 'vraagstuk', html: `<p class="opgave-tekst">${r.tekst}</p>`, sleutel: r.tekst, rapport: r.tekst, antw: getal(r.w, { dec: r.dec, na: r.na }), uitleg: r.L }; } },
   },
   oefenMix: [['vraagstuk', 1]],
   test: [['vraagstuk', 10]], testSchudden: true,

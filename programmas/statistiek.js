@@ -183,8 +183,8 @@ const D1 = {
       ${htmlTabel([['onderzoeksvraag', 'Met welk vervoermiddel komen de leerlingen naar school?'], ['populatie', 'alle leerlingen van de school'], ['steekproef', 'de leerlingen die ’s morgens te laat komen']], false)}
       <p>Goed beeld? <b>Nee</b>: laatkomers komen vaker met de bus of de tram. Fietsers en voetgangers zitten er te weinig in.</p></div>`,
   voorbeelden: [
-    { tex: '\\text{De stad bevraagt 500 inwoners over de nieuwe fietspaden.}', stappen: ['\\text{populatie: alle inwoners van de stad}', '\\text{steekproef: de 500 bevraagde inwoners}'] },
-    { tex: '\\text{Een fabriek test 50 lampen uit de productie van één dag.}', stappen: ['\\text{populatie: alle lampen van die dag}', '\\text{steekproef: de 50 geteste lampen}'] },
+    { vraag: 'Wat is de populatie en wat is de steekproef?', tex: '\\text{De stad bevraagt 500 inwoners over de nieuwe fietspaden.}', stappen: ['\\text{populatie: alle inwoners van de stad}', '\\text{steekproef: de 500 bevraagde inwoners}'] },
+    { vraag: 'Wat is de populatie en wat is de steekproef?', tex: '\\text{Een fabriek test 50 lampen uit de productie van één dag.}', stappen: ['\\text{populatie: alle lampen van die dag}', '\\text{steekproef: de 50 geteste lampen}'] },
   ],
   soorten: {
     populatie: { naam: 'Wat is de populatie?', gen() {
@@ -445,7 +445,7 @@ const D5 = {
       In klas Q liggen de punten veel verder uit elkaar: er zijn zowel heel lage als heel hoge scores.</p></div>`,
   voorbeelden: [
     { tex: '\\text{Punten: } 12,\\ 15,\\ 9,\\ 14,\\ 10. \\text{ Gemiddelde?}', stappen: ['\\bar{x} = \\frac{12 + 15 + 9 + 14 + 10}{5} = \\frac{60}{5} = 12'] },
-    { tex: '\\text{Bakkerij A en B: broden van gemiddeld 800 g. A: } s = 5 \\text{ g, B: } s = 25 \\text{ g.}', stappen: ['\\text{bij A wegen bijna alle broden ongeveer 800 g}', '\\text{bij A weet je beter wat je krijgt}'] },
+    { vraag: 'Wat betekent het verschil in standaardafwijking? Bij welke bakkerij weet je beter wat je krijgt?', tex: '\\text{Bakkerij A en B: broden van gemiddeld 800 g. A: } s = 5 \\text{ g, B: } s = 25 \\text{ g.}', stappen: ['\\text{bij A wegen bijna alle broden ongeveer 800 g}', '\\text{bij A weet je beter wat je krijgt}'] },
   ],
   soorten: {
     gemiddelde: { naam: 'Het gemiddelde berekenen', gen() {

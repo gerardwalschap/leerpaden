@@ -202,9 +202,9 @@ const D1 = {
       <p class="midden">Hier: $\\Delta f : \\Delta x = 3 : 2 = 1{,}5$</p>
       <p>Het differentiequotiënt geeft de <b>gemiddelde</b> verandering over het hele interval $[x_1, x_2]$, niet wat er op elk moment daarbinnen gebeurt. De <b>eenheid</b> is: eenheid van f <b>per</b> eenheid van x (bv. °C per uur).</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'A(2, 5) \\text{ en } B(6, 13)', stappen: ['\\Delta f = 13 - 5 = 8', '\\Delta x = 6 - 2 = 4', '\\Delta f : \\Delta x = 8 : 4 = 2', '\\text{f stijgt gemiddeld met 2 per eenheid}'] },
-    { html: opgave('Grafiek van f(x) = 0,15(x + 3)(x − 1)(x − 4): tussen C(1, 0) en D(4, 0).'), stappen: ['\\Delta f : \\Delta x = (0 - 0) : (4 - 1) = 0', '\\text{Gemiddeld nul, maar f is daar niet constant: ze daalt eerst en stijgt dan.}'] },
-    { html: opgave('Een patiënt heeft 38,2 °C om 8 u en 39,4 °C om 11 u.'), stappen: ['(39{,}4 - 38{,}2) : (11 - 8) = 1{,}2 : 3 = 0{,}4', '\\text{gemiddeld } 0{,}4\\text{ °C per uur}'] },
+    { vraag: 'Bereken het differentiequotiënt tussen A en B. Wat betekent het?', tex: 'A(2, 5) \\text{ en } B(6, 13)', stappen: ['\\Delta f = 13 - 5 = 8', '\\Delta x = 6 - 2 = 4', '\\Delta f : \\Delta x = 8 : 4 = 2', '\\text{f stijgt gemiddeld met 2 per eenheid}'] },
+    { vraag: 'Bereken het differentiequotiënt tussen C en D. Betekent dit dat f daar constant is?', html: opgave('Grafiek van f(x) = 0,15(x + 3)(x − 1)(x − 4): tussen C(1, 0) en D(4, 0).'), stappen: ['\\Delta f : \\Delta x = (0 - 0) : (4 - 1) = 0', '\\text{Gemiddeld nul, maar f is daar niet constant: ze daalt eerst en stijgt dan.}'] },
+    { vraag: 'Bereken de gemiddelde temperatuurstijging per uur.', html: opgave('Een patiënt heeft 38,2 °C om 8 u en 39,4 °C om 11 u.'), stappen: ['(39{,}4 - 38{,}2) : (11 - 8) = 1{,}2 : 3 = 0{,}4', '\\text{gemiddeld } 0{,}4\\text{ °C per uur}'] },
   ],
   soorten: {
     tweePunten: { naam: 'Twee punten gegeven', gen() {
@@ -332,7 +332,7 @@ const D3 = {
       <p>Raaklijn aan $g(x) = 0{,}5x^2$ in $P(2, 2)$. Kies twee <b>roosterpunten</b> op de raaklijn: $(1, 0)$ en $(3, 4)$. Rico $= \\Delta y : \\Delta x = 4 : 2 = 2$, dus $g'(2) = 2$.</p></div>${AFSPRAAK}`,
   voorbeelden: [
     { html: opgave("Mindfulnesssessie: op t ≈ 18 min is de raaklijn aan de grafiek horizontaal."), stappen: ["N'(18) = 0", '\\text{Het ontspanningsniveau verandert even niet: het is maximaal.}'] },
-    { tex: "f'(3) = -2", stappen: ['\\text{rico van de raaklijn negatief}', '\\text{de grafiek daalt in } x = 3'] },
+    { vraag: 'Wat weet je over de raaklijn en over het verloop van f in x = 3?', tex: "f'(3) = -2", stappen: ['\\text{rico van de raaklijn negatief}', '\\text{de grafiek daalt in } x = 3'] },
   ],
   soorten: {
     teken: { naam: "Teken van f '(a)", gen() {
@@ -388,7 +388,7 @@ const D4 = {
       ${figuur(agraf({ x: [-2, 4], y: [-2, 7], xs: 1, ys: 1, functies: [{ f: (x) => 0.5 * (x - 1) ** 2 - 1, kleur: GRIJS, dun: true }, { f: (x) => 0.5 * (x - 1) ** 2 + 1 }, { f: (x) => 0.5 * (x - 1) ** 2 + 3, kleur: GRIJS, dun: true }], breed: 300, hoog: 170 }))}
       <p><b>Let op:</b> er zijn oneindig veel functies f die bij dezelfde $f'$ passen (ze zijn verticaal verschoven), maar het <b>verloop</b> (stijgend, dalend, extremum) ligt wel volledig vast.</p></div>${AFSPRAAK}`,
   voorbeelden: [
-    { tex: 'f(x) = -x^2 + 4x \\quad (\\text{top in } (2, 4))', stappen: ["x < 2: f \\text{ stijgt, dus } f'(x) > 0", "f'(2) = 0 \\text{ (horizontale raaklijn)}", "x > 2: f \\text{ daalt, dus } f'(x) < 0"] },
+    { vraag: 'Wat is het teken van f′(x) links van de top, in de top en rechts van de top?', tex: 'f(x) = -x^2 + 4x \\quad (\\text{top in } (2, 4))', stappen: ["x < 2: f \\text{ stijgt, dus } f'(x) > 0", "f'(2) = 0 \\text{ (horizontale raaklijn)}", "x > 2: f \\text{ daalt, dus } f'(x) < 0"] },
     { html: opgave("De grafiek van k ' is een dalparabool met nulwaarden −1 en 2 (boven de x-as links van −1 en rechts van 2)."), stappen: ["k' > 0 \\text{ voor } x < -1: \\; k \\text{ stijgt}", "k' < 0 \\text{ tussen } -1 \\text{ en } 2: \\; k \\text{ daalt}", '\\text{lokaal maximum in } x = -1, \\text{ lokaal minimum in } x = 2'] },
   ],
   soorten: {
@@ -467,7 +467,7 @@ const D5 = {
       <p>Twee patiënten hebben allebei 38,5 °C. Bij patiënt 1 is $T'$ sterk positief, bij patiënt 2 is $T' < 0$. Patiënt 1 vraagt de meeste aandacht: zijn koorts loopt snel op.</p></div>${AFSPRAAK}`,
   voorbeelden: [
     { html: opgave('De concentratie van een medicijn is ongeveer 7,4 mg/l na 2 uur en 3,0 mg/l na 6 uur.'), stappen: ['(3{,}0 - 7{,}4) : (6 - 2) = -4{,}4 : 4 = -1{,}1', '\\text{gemiddeld daalt de concentratie met 1,1 mg/l per uur}'] },
-    { tex: "C'(2) = 0", stappen: ['\\text{Na 2 uur is de concentratie maximaal.}'] },
+    { vraag: 'C(t) is de concentratie van een geneesmiddel na t uur. Wat betekent C′(2) = 0?', tex: "C'(2) = 0", stappen: ['\\text{Na 2 uur is de concentratie maximaal.}'] },
   ],
   soorten: {
     gemiddeld: { naam: 'Gemiddelde verandering', gen() {

@@ -1,4 +1,138 @@
 // ===================================================================
+//  FUNCTIELEER (7VJHO) — gedeelde hulpfuncties
+// ===================================================================
+const { rnd, kies, schud } = W;
+const nz = (a, b) => { let x; do { x = rnd(a, b); } while (x === 0); return x; };
+const tg = (x, d = null) => W.texGetal(x, d);
+const tgA = (x, d) => W.texGetal(x, d, Math.abs(W.rond(x, d) - x) > 1e-9); // afgerond: alle gevraagde decimalen
+const h = (x) => x < 0 ? `(${tg(x)})` : tg(x);
+const ggd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
+const getal = (waarde, extra = {}) => ({ soort: 'getal', waarde, voor: '', ...extra });
+const keuze = (opties, juist) => ({ soort: 'keuze', opties, juist: String(juist) });
+const kT = (teksten) => teksten.map((t, i) => ({ k: String(i), l: `\\text{${t}}` }));
+const kTex = (texen) => texen.map((t, i) => ({ k: String(i), l: t }));
+const delen = (...d) => ({ soort: 'delen', delen: d.map(([label, antw]) => ({ label, antw })) });
+const tekst = (s) => String(s).replace('.', ',');
+const opgave = (t) => `<p class="opgave-tekst">${t}</p>`;
+
+// ---- breuken: Q = {t, n} met n > 0, vereenvoudigd
+const Q = (t, n = 1) => { if (n < 0) { t = -t; n = -n; } const g = ggd(t, n); return { t: t / g, n: n / g, v: t / n }; };
+const qTex = (q) => q.n === 1 ? tg(q.t) : `${q.t < 0 ? '-' : ''}\\frac{${Math.abs(q.t)}}{${q.n}}`;
+const qStr = (q) => q.n === 1 ? String(q.t) : `(${q.t}/${q.n})`;
+const qGetal = (q, extra = {}) => getal(q.v, q.n === 1 ? extra : { editor: true, placeholder: '', tex: qTex(q), ...extra });
+// ax + b als TeX (a en b als Q of getal)
+function linTex(a, b, naam = 'f', vr = 'x') {
+  a = typeof a === 'number' ? Q(a) : a; b = typeof b === 'number' ? Q(b) : b;
+  let s = '';
+  if (a.t !== 0) s = (a.n === 1 && Math.abs(a.t) === 1 ? (a.t < 0 ? '-' : '') : qTex(a)) + vr;
+  if (b.t !== 0 || !s) s += s ? ` ${b.t < 0 ? '-' : '+'} ${qTex(Q(Math.abs(b.t), b.n))}` : qTex(b);
+  return naam ? `${naam}(${vr}) = ${s}` : s;
+}
+const linExpr = (a, b) => { a = typeof a === 'number' ? Q(a) : a; b = typeof b === 'number' ? Q(b) : b; return `${qStr(a)}*x+${qStr(b)}`; };
+const fAntw = (a, b, naam = 'f') => ({ soort: 'functie', vorm: 'vrij', expr: linExpr(a, b), tex: linTex(a, b, null), voor: `${naam}(x) =`, placeholder: 'bv. 2x + 1' });
+
+// ---- verzamelingen (domein, bereik)
+const vzAntw = (stukken, voor) => ({ soort: 'verzameling', stukken, voor });
+const vzTex = (st) => VZ.texVan(st);
+
+// ---- functiewaardentabel als TeX
+function tabelTex(xs, ys, xn = 'x', yn = 'f(x)') {
+  const c = (v) => v === null ? '/' : typeof v === 'string' ? v : tg(v);
+  return `\\begin{array}{c|${'c'.repeat(xs.length)}} ${xn} & ${xs.map(c).join(' & ')} \\\\ \\hline ${yn} & ${ys.map(c).join(' & ')} \\end{array}`;
+}
+
+// ---- grafieken (SVG) ---------------------------------------------------------------
+// opt.stukken: [{pts:[[x,y],…] (x stijgend), begin/eind: 'vol'|'hol'|'door'}]  — veelhoekslijnen
+// opt.rechten: [{a, b, label?, kleur?}] · opt.krommen: [{pts, kleur?}] · opt.functies: [{f, kleur?}] · opt.punten: [{x, y, label?, hol?}]
+const BLAUW = '#1c4e8a', ORANJE = '#e8772e';
+function fgraf(opt = {}) {
+  const [X0, X1] = opt.x || [-7, 7], [Y0, Y1] = opt.y || [-6, 6];
+  const B = opt.breed || 320, sc = B / (X1 - X0), scY = opt.hoog ? opt.hoog / (Y1 - Y0) : sc, H = (Y1 - Y0) * scY, m = 20;
+  const X = (x) => m + (x - X0) * sc, Y = (y) => m + (Y1 - y) * scY;
+  const stap = opt.stap || 1, ys = opt.ystap || 1;
+  let g = '';
+  for (let k = Math.ceil(X0); k <= X1; k++) g += `<line x1="${X(k)}" y1="${Y(Y0)}" x2="${X(k)}" y2="${Y(Y1)}" stroke="#e3e7ee"/>`;
+  for (let k = Math.ceil(Y0); k <= Y1; k++) g += `<line x1="${X(X0)}" y1="${Y(k)}" x2="${X(X1)}" y2="${Y(k)}" stroke="#e3e7ee"/>`;
+  g += `<line x1="${X(X0)}" y1="${Y(0)}" x2="${X(X1) + 8}" y2="${Y(0)}" stroke="#1f2733" stroke-width="1.3" marker-end="url(#fp)"/>`;
+  g += `<line x1="${X(0)}" y1="${Y(Y0)}" x2="${X(0)}" y2="${Y(Y1) - 8}" stroke="#1f2733" stroke-width="1.3" marker-end="url(#fp)"/>`;
+  g += `<text x="${X(X1) + 4}" y="${Y(0) - 6}" font-size="12" text-anchor="end" font-style="italic">${opt.xn || 'x'}</text><text x="${X(0) + 6}" y="${Y(Y1) + 4}" font-size="12" font-style="italic">${opt.yn || 'y'}</text>`;
+  const num = (v) => v < 0 ? '−' + (-v) : String(v);
+  for (let k = Math.ceil(X0 / stap) * stap; k < X1; k += stap) if (k) g += `<text x="${X(k)}" y="${Y(0) + 12}" font-size="9" text-anchor="middle" fill="#555">${num(k)}</text>`;
+  for (let k = Math.ceil(Y0 / ys) * ys; k < Y1; k += ys) if (k) g += `<text x="${X(0) - 3}" y="${Y(k) + 3}" font-size="9" text-anchor="end" fill="#555">${num(k)}</text>`;
+  g += `<text x="${X(0) - 3}" y="${Y(0) + 11}" font-size="9" text-anchor="end" fill="#555">0</text>`;
+  // verlengen tot de rand van de figuur
+  const rand = (p, q) => { // van p in de richting p→q… verder dan q tot de rand
+    const dx = q[0] - p[0], dy = q[1] - p[1]; let t = Infinity;
+    if (dx > 0) t = Math.min(t, (X1 - q[0]) / dx); if (dx < 0) t = Math.min(t, (X0 - q[0]) / dx);
+    if (dy > 0) t = Math.min(t, (Y1 - q[1]) / dy); if (dy < 0) t = Math.min(t, (Y0 - q[1]) / dy);
+    return [q[0] + dx * t, q[1] + dy * t];
+  };
+  const pad = (pts, kleur, dik = 2.4) => `<path d="${pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="${kleur}" stroke-width="${dik}" stroke-linejoin="round"/>`;
+  const bol = (x, y, hol, kleur = BLAUW) => `<circle cx="${X(x)}" cy="${Y(y)}" r="4.2" fill="${hol ? '#fff' : kleur}" stroke="${kleur}" stroke-width="1.8"/>`;
+  for (const s of opt.stukken || []) {
+    let pts = s.pts.slice();
+    if (s.begin === 'door') pts.unshift(rand(pts[1], pts[0]));
+    if (s.eind === 'door') pts.push(rand(pts[pts.length - 2], pts[pts.length - 1]));
+    g += pad(pts, s.kleur || BLAUW);
+    if (s.begin !== 'door') g += bol(...s.pts[0], s.begin === 'hol', s.kleur || BLAUW);
+    if (s.eind !== 'door') g += bol(...s.pts[s.pts.length - 1], s.eind === 'hol', s.kleur || BLAUW);
+  }
+  for (const k of opt.krommen || []) g += pad(k.pts.filter(p => p[0] >= X0 - 1 && p[0] <= X1 + 1 && p[1] >= Y0 - 1 && p[1] <= Y1 + 1), k.kleur || BLAUW);
+  for (const fu of opt.functies || []) {
+    const pts = []; for (let i = 0; i <= 400; i++) { const x = (fu.van ?? X0) + ((fu.tot ?? X1) - (fu.van ?? X0)) * i / 400, y = fu.f(x); if (Number.isFinite(y) && y >= Y0 && y <= Y1) pts.push([x, y]); }
+    if (pts.length > 1) g += pad(pts, fu.kleur || BLAUW);
+  }
+  for (const r of opt.rechten || []) {
+    const kl = r.kleur || BLAUW, f = (x) => r.a * x + r.b;
+    const p = [X0, f(X0)], q = [X1, f(X1)];
+    const knip = (u) => { if (u[1] > Y1) return [(Y1 - r.b) / r.a, Y1]; if (u[1] < Y0) return [(Y0 - r.b) / r.a, Y0]; return u; };
+    const P = r.a ? knip(p) : p, Qp = r.a ? knip(q) : q;
+    g += pad([P, Qp], kl, 2.2);
+    if (r.label) {
+      const lx = r.lx ?? (Qp[0] - (Qp[0] - P[0]) * 0.12), ly = f(lx);
+      g += `<text x="${X(lx) + 5}" y="${Y(ly) - 5}" font-size="14" font-weight="bold" fill="${kl}">${r.label}</text>`;
+    }
+  }
+  for (const p of opt.punten || []) {
+    g += bol(p.x, p.y, p.hol, p.kleur || ORANJE);
+    if (p.label) g += `<text x="${X(p.x) + 7}" y="${Y(p.y) - 7}" font-size="12" font-weight="bold" fill="${p.kleur || ORANJE}">${p.label}</text>`;
+  }
+  const w = B + 2 * m, hh = H + 2 * m;
+  return `<div class="figuur"><svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="grafiek" style="font-family:Verdana,sans-serif;max-width:100%;height:auto">
+    <defs><marker id="fp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2733"/></marker></defs>${g}</svg></div>`;
+}
+const KLEUREN = ['#1c4e8a', '#e8772e', '#2e7d4f', '#8e44ad', '#b83a2e'];
+
+// waarde van een veelhoekslijn (met doorlopende uiteinden) in x
+function lijnWaarde(st, x) {
+  const p = st.pts;
+  for (let i = 0; i < p.length - 1; i++) if (x >= p[i][0] && x <= p[i + 1][0]) return p[i][1] + (p[i + 1][1] - p[i][1]) * (x - p[i][0]) / (p[i + 1][0] - p[i][0]);
+  if (x < p[0][0] && st.begin === 'door') return p[0][1] + (p[1][1] - p[0][1]) * (x - p[0][0]) / (p[1][0] - p[0][0]);
+  const n = p.length - 1;
+  if (x > p[n][0] && st.eind === 'door') return p[n][1] + (p[n][1] - p[n - 1][1]) * (x - p[n][0]) / (p[n][0] - p[n - 1][0]);
+  return null;
+}
+// domein en bereik van een grafiek uit stukken
+function domBer(stukken) {
+  const dom = [], ber = [];
+  for (const s of stukken) {
+    const p = s.pts, n = p.length - 1;
+    dom.push({ a: s.begin === 'door' ? -Infinity : p[0][0], ai: s.begin === 'vol', b: s.eind === 'door' ? Infinity : p[n][0], bi: s.eind === 'vol' });
+    // kandidaten voor min en max: alle hoekpunten (binnenin: inbegrepen), uiteinden volgens bolletje
+    const kand = p.map((q, i) => ({ y: q[1], in: i === 0 ? s.begin === 'vol' : i === n ? s.eind === 'vol' : true, door: (i === 0 && s.begin === 'door') || (i === n && s.eind === 'door') }));
+    let lo = Infinity, hi = -Infinity;
+    if (s.begin === 'door') { const sl = p[1][1] - p[0][1]; if (sl > 0) lo = -Infinity; if (sl < 0) hi = Infinity; }
+    if (s.eind === 'door') { const sl = p[n][1] - p[n - 1][1]; if (sl > 0) hi = Infinity; if (sl < 0) lo = -Infinity; }
+    const ys = kand.map(k => k.y);
+    const mn = Math.min(...ys), mx = Math.max(...ys);
+    const a = lo === -Infinity ? -Infinity : mn, b = hi === Infinity ? Infinity : mx;
+    const ai = a !== -Infinity && kand.some(k => k.y === mn && (k.in || k.door));
+    const bi = b !== Infinity && kand.some(k => k.y === mx && (k.in || k.door));
+    ber.push({ a, ai, b, bi });
+  }
+  return { dom: VZ.normaliseer(dom), ber: VZ.normaliseer(ber) };
+}
+// ===================================================================
 //  FUNCTIELEER 7VJHO — de delen
 // ===================================================================
 const mix = (D, s, naam) => ({ naam: naam || D.soorten[s].naam, gen() { const v = D.soorten[s].gen(); return { ...v, soort: 'D' + D.nr + s, opdracht: v.opdracht || D.soorten[s].opdracht || D.opdracht }; } });
@@ -192,7 +326,7 @@ function stukGen(x0, x1, eindKeuzes) {
   }
 }
 function domBerGrafiek() {
-  const v = kies(['een', 'een', 'een', 'twee', 'constant']);
+  const v = kies(['een', 'een', 'een', 'een', 'een', 'twee', 'twee', 'constant']);   // horizontale rechte: hooguit af en toe
   if (v === 'constant') { const c = nz(-4, 4); return [{ pts: [[-3, c], [3, c]], begin: 'door', eind: 'door' }]; }
   if (v === 'een') return [stukGen(-6, 6, ['vol', 'hol', 'door', 'vol'])];
   const L = stukGen(-6, -1, ['vol', 'hol', 'door']), R = stukGen(1, 6, ['vol', 'hol', 'door']);
@@ -312,7 +446,7 @@ const D4 = {
   oefenMix: [['nulwaarden', 1], ['tekentabel', 1], ['verloop', 1], ['extremum', 1]],
   test: [['nulwaarden', 2], ['tekentabel', 3], ['verloop', 3], ['extremum', 2]], testSchudden: true,
 };
-D4.voorbeelden = [{ html: fgraf({ stukken: [{ pts: [[-1, -4], [2, 2], [4, -2]], begin: 'door', eind: 'door' }], breed: 260 }), stappen: ['\\text{de grafiek stijgt tot } x = 2 \\text{ en daalt daarna}', verloopTex([{ x: 2, y: 2, max: true }], 1), '\\text{snijpunten met de } x\\text{-as: } x = 1 \\text{ en } x = 3', tekenTex([1, 3], ['-', '+', '-'])] }];
+D4.voorbeelden = [{ vraag: 'Stel het verloopschema en de tekentabel op van f.', html: fgraf({ stukken: [{ pts: [[-1, -4], [2, 2], [4, -2]], begin: 'door', eind: 'door' }], breed: 260 }), stappen: ['\\text{de grafiek stijgt tot } x = 2 \\text{ en daalt daarna}', verloopTex([{ x: 2, y: 2, max: true }], 1), '\\text{snijpunten met de } x\\text{-as: } x = 1 \\text{ en } x = 3', tekenTex([1, 3], ['-', '+', '-'])] }];
 
 // ---- 5. De functies f(x) = c en f(x) = ax -------------------------------------------------
 const A_WAARDEN = [Q(1), Q(2), Q(3), Q(-1), Q(-2), Q(-3), Q(1, 2), Q(-1, 2), Q(4), Q(-4)];
@@ -377,7 +511,7 @@ const D5 = {
     } },
     zoeka: { naam: 'Zoek a', gen() {
       const a = kies([Q(2), Q(3), Q(-2), Q(-1, 2), Q(1, 2), Q(-3), Q(4), Q(3, 2), Q(-2, 3)]), p = a.n * nz(-3, 3), q = a.v * p;
-      return { soort: 'zoeka', opdracht: `De grafiek van f(x) = ax gaat door het punt (${tekst(p)}, ${tekst(q)}). Bereken a.`, tex: `f(x) = ax \\text{ door } (${tg(p)}, ${tg(q)})`, antw: getal(a.v, { voor: 'a =' }),
+      return { soort: 'zoeka', opdracht: `De grafiek van f(x) = ax gaat door het punt (${tekst(p)}, ${tekst(q)}). Bereken a.`, tex: `f(x) = ax \\text{ door } (${tg(p)}, ${tg(q)})`, antw: qGetal(a, { voor: 'a =' }),
         uitleg: [`a \\cdot ${h(p)} = ${tg(q)}`, `a = ${tg(q)} : ${h(p)} = ${qTex(a)}`] };
     } },
   },
@@ -467,7 +601,7 @@ const D7 = {
   theorie: `<div class="kader def"><div class="kader-titel">Het toenamegetal $a$</div>
       <p class="midden">$a = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{y_B - y_A}{x_B - x_A}$</p>
       <p>Kies 2 punten die je goed kan aflezen. $\\Delta x$: stappen naar rechts (naar links = negatief). $\\Delta y$: stappen naar boven (naar beneden = negatief). De volgorde van A en B mag je omwisselen, maar boven en onder in dezelfde volgorde!</p>
-      <p class="klein">In een functiewaardentabel van een eerstegraadsfunctie is de toename van $x$ overal dezelfde en de toename van $y$ ook. Is dat niet zo, dan hoort de tabel <b>niet</b> bij een eerstegraadsfunctie.</p></div>
+      <p class="klein">Bij een eerstegraadsfunctie is $a = \\frac{\\Delta y}{\\Delta x}$ overal hetzelfde. Is de toename van $x$ overal dezelfde, dan moet de toename van $y$ dus ook overal dezelfde zijn. Kom je ergens een andere $a$ uit, dan hoort de tabel <b>niet</b> bij een eerstegraadsfunctie.</p></div>
     <div class="kader eig"><div class="kader-titel">Methode 1: gegeven $a$ en één punt A</div>
       <p class="midden">$y - y_A = a(x - x_A)$</p>
       <p>Vul in, werk de haakjes uit en breng $y_A$ naar het rechterlid. &nbsp; $a = 4$, $A(3, 5)$: $y - 5 = 4(x - 3) \\Rightarrow y = 4x - 12 + 5 \\Rightarrow f(x) = 4x - 7$</p></div>
@@ -517,8 +651,9 @@ const D7 = {
       const dx = kies([1, 2, 3, 5]), dy = nz(-6, 6), x0 = rnd(-6, 0), y0 = rnd(-10, 10), ok = kies([true, false]);
       let xs = Array.from({ length: 6 }, (_, i) => x0 + i * dx), ys = xs.map((_, i) => y0 + i * dy), reden;
       if (!ok) {
-        if (kies([true, false])) { const i = rnd(2, 4); ys = ys.map((y, k) => k >= i ? y + kies([1, -1]) : y); reden = '\\text{de toename van } y \\text{ is niet overal dezelfde}'; }
-        else { const i = rnd(2, 4); xs = xs.map((x, k) => k >= i ? x + 1 : x); reden = '\\text{de toename van } x \\text{ is niet overal dezelfde}'; }
+        const i = rnd(2, 4), plus = kies([1, -1]);
+        if (kies([true, false])) { ys = ys.map((y, k) => k >= i ? y + plus : y); reden = `\\Delta x = +${dx} \\text{ overal, maar van } x = ${tg(xs[i - 1])} \\text{ naar } ${tg(xs[i])} \\text{ is } \\Delta y = ${tg(dy + plus)} \\text{ i.p.v. } ${tg(dy)}`; }
+        else { xs = xs.map((x, k) => k >= i ? x + 1 : x); reden = `\\text{van } x = ${tg(xs[i - 1])} \\text{ naar } ${tg(xs[i])} \\text{ is } \\Delta x = +${dx + 1} \\text{ maar } \\Delta y = ${tg(dy)} \\text{ blijft: } \\tfrac{\\Delta y}{\\Delta x} \\text{ is daar anders}`; }
       } else reden = `\\Delta x = +${dx} \\text{ en } \\Delta y = ${tg(dy)} \\text{ overal}`;
       return { soort: 'herken', opdracht: 'Hoort deze tabel bij een eerstegraadsfunctie?', tex: tabelTex(xs, ys), antw: keuze(kT(['ja', 'nee']), ok ? 0 : 1), uitleg: [reden, `\\text{${ok ? 'ja' : 'nee'}}`] };
     } },
@@ -527,10 +662,88 @@ const D7 = {
   test: [['a', 1], ['methode1', 2], ['methode2', 3], ['grafiek', 2], ['tabel', 1], ['herken', 1]], testSchudden: true,
 };
 
-// ---- 8. Differentiecoëfficiënt en hellingshoek ----------------------------------------------
-const graden = (r) => r * 180 / Math.PI;
+// ---- 8. Vergelijkingen en ongelijkheden grafisch oplossen ----------------------------------
+const TEKENS = { '<': ['<', 'onder', false, 'kleiner dan'], '>': ['>', 'boven', false, 'groter dan'], '<=': ['\\leq', 'onder of op', true, 'kleiner dan of gelijk aan'], '>=': ['\\geq', 'boven of op', true, 'groter dan of gelijk aan'] };
+function rechteDoor(x0, y0, aKeuzes) { // a (Q) en b (geheel) zodat de rechte door (x0, y0) gaat en b binnen de figuur valt
+  for (;;) {
+    const a = kies(aKeuzes), b = Q(y0 * a.n - a.t * x0, a.n);
+    if (b.n === 1 && Math.abs(b.v) <= 6) return { a, b };
+  }
+}
+const A_KEUZES = [Q(1), Q(2), Q(-1), Q(-2), Q(1, 2), Q(-1, 2), Q(3), Q(-3)];
+const rTex = (L, n = 'f') => linTex(L.a, L.b, n);
+const exprTex = (L) => linTex(L.a, L.b, null);
+// oplossing van  f(x) teken g(x)  met snijpunt in x0, verschil = f − g heeft richting d (d > 0: f − g stijgt)
+function ivOpl(x0, teken, d) {
+  const [, , incl] = TEKENS[teken], groter = teken[0] === '>';
+  const rechts = (d > 0) === groter;
+  return rechts ? { a: x0, ai: incl, b: Infinity, bi: false } : { a: -Infinity, ai: false, b: x0, bi: incl };
+}
 const D8 = {
-  nr: 8, titel: 'Differentiecoëfficiënt en hellingshoek', kort: 'dq = Δy : Δx · a = tan α en α = tan⁻¹ a.', rekenmachine: true,
+  nr: 8, titel: 'Vergelijkingen en ongelijkheden grafisch oplossen', kort: 'Zoek het snijpunt: daar zijn beide leden even hoog.', rekenmachine: false,
+  theorie: `<div class="kader def"><div class="kader-titel">Een vergelijking grafisch oplossen</div>
+      <p>$\\tfrac12 x + 1 = 3$: waar heeft de grafiek van $f(x) = \\tfrac12 x + 1$ een <b>hoogte van 3</b>?</p>
+      <ol><li>Teken de grafiek van het linkerlid: $f(x) = \\tfrac12 x + 1$.</li><li>Teken de rechte van het rechterlid: de horizontale rechte $y = 3$.</li>
+      <li>Zoek het snijpunt van de twee rechten: $(4, 3)$.</li><li>De <b>x-waarde</b> van het snijpunt is de oplossing: $V = \\{4\\}$.</li></ol>
+      <p class="klein">Controle: $\\tfrac12 \\cdot 4 + 1 = 3$ ✓. &nbsp; Speciaal geval $f(x) = 0$: hoogte 0 = de $x$-as. Je zoekt het snijpunt met de $x$-as, dus de nulwaarde.</p></div>
+    <div class="kader eig"><div class="kader-titel">Een ongelijkheid grafisch oplossen</div>
+      <p>$\\tfrac12 x + 1 > 3$: waar ligt de grafiek van $f$ <b>boven</b> de rechte $y = 3$? Rechts van het snijpunt $(4, 3)$, dus voor alle $x > 4$: $V = \\,]4, +\\infty[$.</p>
+      <ul><li>$f(x) > \\ldots$: de grafiek ligt <b>boven</b>, &nbsp; $f(x) < \\ldots$: de grafiek ligt <b>onder</b>.</li>
+      <li>$\\geq$ of $\\leq$: het snijpunt hoort erbij, haakje naar binnen <b>[ ]</b>. &nbsp; $>$ of $<$: het hoort er niet bij, haakje naar buiten <b>] [</b>.</li>
+      <li>Opgelet bij een <b>dalende</b> rechte: $-x + 2 < 0$ is <b>rechts</b> van $x = 2$. Kijk dus altijd naar de grafiek!</li></ul></div>
+    <div class="kader"><div class="kader-titel">Twee rechten</div>
+      <p>$f(x) = g(x)$: waar zijn ze even hoog? De $x$-waarde van het snijpunt. &nbsp; $f(x) > g(x)$: waar ligt $f$ boven $g$?</p>
+      <p class="klein">Vergelijking → één getal: $V = \\{2\\}$. Ongelijkheid → een halfrechte: $V = \\,]2, +\\infty[$.</p></div>
+    <div class="kader"><div class="kader-titel">Zo typ je</div><p><code>{4}</code> &nbsp; · &nbsp; <code>]4, +∞[</code> &nbsp; · &nbsp; <code>]-∞, 4]</code>. Gebruik de knoppen $-\\infty$ en $+\\infty$ onder het invulvak.</p></div>`,
+  voorbeelden: [
+    { vraag: 'Los grafisch op.', html: fgraf({ x: [-6, 6], y: [-6, 6], rechten: [{ a: 0.5, b: 1, label: 'f' }, { a: 0, b: 3, label: 'y = 3', kleur: ORANJE }], punten: [{ x: 4, y: 3, label: '(4, 3)' }] }), tex: '\\tfrac12 x + 1 = 3', stappen: ['\\text{teken } y = 3', '\\text{snijpunt } (4, 3)', 'V = \\{4\\}'] },
+    { vraag: 'Los grafisch op.', html: fgraf({ x: [-6, 6], y: [-6, 6], rechten: [{ a: -1, b: 2, label: 'f' }], punten: [{ x: 2, y: 0, label: '(2, 0)', hol: true }] }), tex: '-x + 2 < 0', stappen: ['< 0: \\text{ onder de } x\\text{-as}', '\\text{de rechte daalt: onder de } x\\text{-as rechts van } x = 2', '2 \\text{ hoort er niet bij: } V = \\,]2, +\\infty['] },
+  ],
+  soorten: {
+    vgl: { naam: 'Vergelijking: f(x) = getal', gen() {
+      const x0 = rnd(-4, 4), c = kies([rnd(-5, 5), 0]), L = rechteDoor(x0, c, A_KEUZES);
+      const rechten = [{ a: L.a.v, b: L.b.v, label: 'f' }]; if (c !== 0) rechten.push({ a: 0, b: c, label: `y = ${c < 0 ? '−' + -c : c}`, kleur: ORANJE });
+      return { soort: 'vgl', opdracht: 'Los grafisch op. Gebruik de grafiek van f.', tex: `${exprTex(L)} = ${tg(c)}`, html: fgraf({ x: [-6, 6], y: [-6, 6], rechten }), sleutel: `v${x0},${c},${L.a.t}/${L.a.n}`,
+        antw: vzAntw([{ a: x0, ai: true, b: x0, bi: true }], 'V ='),
+        uitleg: [c === 0 ? '\\text{hoogte } 0 = \\text{ de } x\\text{-as}' : `\\text{teken de rechte } y = ${tg(c)}`, `\\text{snijpunt: } (${tg(x0)}, ${tg(c)})`, `V = \\{${tg(x0)}\\}`] };
+    } },
+    ongelijk: { naam: 'Ongelijkheid: f(x) < getal', gen() {
+      const x0 = rnd(-4, 4), c = kies([rnd(-5, 5), 0]), L = rechteDoor(x0, c, A_KEUZES), t = kies(['<', '>', '<=', '>=']), [tt, waar, incl] = TEKENS[t];
+      const rechten = [{ a: L.a.v, b: L.b.v, label: 'f' }]; if (c !== 0) rechten.push({ a: 0, b: c, label: `y = ${c < 0 ? '−' + -c : c}`, kleur: ORANJE });
+      const iv = ivOpl(x0, t, L.a.v), rechts = iv.b === Infinity;
+      return { soort: 'ongelijk', opdracht: 'Los grafisch op. Gebruik de grafiek van f.', tex: `${exprTex(L)} ${tt} ${tg(c)}`, html: fgraf({ x: [-6, 6], y: [-6, 6], rechten }), sleutel: `o${x0},${c},${t},${L.a.t}/${L.a.n}`,
+        antw: vzAntw([iv], 'V ='),
+        uitleg: [`\\text{waar ligt de grafiek ${waar} } ${c === 0 ? '\\text{de } x\\text{-as}' : `\\text{de rechte } y = ${tg(c)}`}?`, `\\text{snijpunt } (${tg(x0)}, ${tg(c)}) \\text{; de rechte ${L.a.v > 0 ? 'stijgt' : 'daalt'}: ${rechts ? 'rechts' : 'links'} van } x = ${tg(x0)}`,
+          `${tg(x0)} \\text{ hoort er${incl ? '' : ' niet'} bij: } V = ${vzTex([iv])}`] };
+    } },
+    twee: { naam: 'Twee rechten: f(x) = g(x)', gen() {
+      for (;;) {
+        const x0 = rnd(-3, 3), y0 = rnd(-4, 4), F = rechteDoor(x0, y0, A_KEUZES), G = rechteDoor(x0, y0, A_KEUZES);
+        if (F.a.v === G.a.v) continue;
+        return { soort: 'twee', opdracht: 'Los grafisch op met de grafieken van f en g.', tex: `${exprTex(F)} = ${exprTex(G)}`, html: fgraf({ x: [-6, 6], y: [-6, 6], rechten: [{ a: F.a.v, b: F.b.v, label: 'f' }, { a: G.a.v, b: G.b.v, label: 'g', kleur: ORANJE }] }),
+          sleutel: `t${x0},${y0},${F.a.t}/${F.a.n},${G.a.t}/${G.a.n}`, antw: vzAntw([{ a: x0, ai: true, b: x0, bi: true }], 'V ='),
+          uitleg: [`${rTex(F)} \\text{ en } ${rTex(G, 'g')}`, `\\text{even hoog in het snijpunt } (${tg(x0)}, ${tg(y0)})`, `\\text{enkel de } x\\text{-waarde: } V = \\{${tg(x0)}\\}`] };
+      }
+    } },
+    tweeOngelijk: { naam: 'Twee rechten: f(x) > g(x)', gen() {
+      for (;;) {
+        const x0 = rnd(-3, 3), y0 = rnd(-4, 4), F = rechteDoor(x0, y0, A_KEUZES), G = rechteDoor(x0, y0, A_KEUZES);
+        if (F.a.v === G.a.v) continue;
+        const t = kies(['<', '>', '<=', '>=']), [tt, waar, incl] = TEKENS[t], iv = ivOpl(x0, t, F.a.v - G.a.v);
+        return { soort: 'tweeOngelijk', opdracht: 'Los grafisch op met de grafieken van f en g.', tex: `${exprTex(F)} ${tt} ${exprTex(G)}`, html: fgraf({ x: [-6, 6], y: [-6, 6], rechten: [{ a: F.a.v, b: F.b.v, label: 'f' }, { a: G.a.v, b: G.b.v, label: 'g', kleur: ORANJE }] }),
+          sleutel: `u${x0},${y0},${t},${F.a.t}/${F.a.n},${G.a.t}/${G.a.n}`, antw: vzAntw([iv], 'V ='),
+          uitleg: [`\\text{waar ligt de grafiek van } f \\text{ ${waar} die van } g?`, `\\text{snijpunt } (${tg(x0)}, ${tg(y0)}) \\text{: ${iv.b === Infinity ? 'rechts' : 'links'} ervan}`, `${tg(x0)} \\text{ hoort er${incl ? '' : ' niet'} bij: } V = ${vzTex([iv])}`] };
+      }
+    } },
+  },
+  oefenMix: [['vgl', 1], ['ongelijk', 2], ['twee', 1], ['tweeOngelijk', 1]],
+  test: [['vgl', 2], ['ongelijk', 4], ['twee', 2], ['tweeOngelijk', 2]], testSchudden: true,
+};
+
+// ---- 9. Differentiecoëfficiënt en hellingshoek ----------------------------------------------
+const graden = (r) => r * 180 / Math.PI;
+const D9 = {
+  nr: 9, titel: 'Differentiecoëfficiënt en hellingshoek', kort: 'dq = Δy : Δx · a = tan α en α = tan⁻¹ a.', rekenmachine: true,
   theorie: `<div class="kader def"><div class="kader-titel">De differentiecoëfficiënt</div>
       <p>De differentiecoëfficiënt geeft de <b>gemiddelde verandering</b> weer in een interval $[x_A, x_B]$:</p>
       <p class="midden">$\\text{dq} = \\dfrac{y_B - y_A}{x_B - x_A}$</p>
@@ -543,7 +756,7 @@ const D8 = {
       <ol><li>Zet je rekenmachine in graden (DEG of D op het scherm).</li><li>$\\tan^{-1}$ vind je meestal met SHIFT (of 2nd) + tan.</li>
       <li>Zet breuken en negatieve getallen tussen haakjes: $\\tan^{-1}(-8/5)$.</li><li>Rond af op 2 decimalen.</li></ol></div>`,
   voorbeelden: [
-    { tex: 'B(2, 6), \\; C(3, 13): \\; \\text{dq}_{[2, 3]}', stappen: ['= \\frac{13 - 6}{3 - 2} = 7', '\\text{dq} > 0: \\text{ stijgend}'] },
+    { vraag: 'Bereken het differentiequotiënt op [2, 3]. Stijgt of daalt de functie daar?', tex: 'B(2, 6), \\; C(3, 13): \\; \\text{dq}_{[2, 3]}', stappen: ['= \\frac{13 - 6}{3 - 2} = 7', '\\text{dq} > 0: \\text{ stijgend}'] },
     { tex: 'f(x) = -6{,}5x - 7: \\; \\alpha = ?', stappen: ['\\alpha = \\tan^{-1}(-6{,}5)', '\\approx -81{,}25^\\circ'] },
     { tex: '\\alpha = 33^\\circ: \\; a = ?', stappen: ['a = \\tan(33^\\circ)', '\\approx 0{,}65'] },
   ],
@@ -552,29 +765,29 @@ const D8 = {
       const xs = schud([-5, -4, -3, -1, 0, 1, 2, 4, 5, 7, 8]).slice(0, 6).sort((a, b) => a - b), ys = xs.map(() => rnd(-10, 25));
       let i = rnd(0, 4), j = rnd(i + 1, 5);
       if (kies([true, false, false, false])) ys[j] = ys[i];
-      const dqv = (ys[j] - ys[i]) / (xs[j] - xs[i]), exact = Number.isInteger(dqv * 100);
+      const dqv = (ys[j] - ys[i]) / (xs[j] - xs[i]), exact = Math.abs(W.rond(dqv, 2) - dqv) < 1e-9;
       return { soort: 'dq', opdracht: `Bereken de differentiecoëfficiënt over [${tekst(xs[i])}, ${tekst(xs[j])}]${exact ? '' : ' (rond af op 2 decimalen)'} en zeg hoe de functie verandert.`, tex: tabelTex(xs, ys),
         antw: delen([`\\text{dq} =`, getal(dqv, exact ? {} : { dec: 2 })], ['\\text{de functie is}', keuze(kT(['stijgend', 'dalend', 'constant']), dqv > 0 ? 0 : dqv < 0 ? 1 : 2)]),
-        uitleg: [`\\text{dq} = \\frac{${tg(ys[j])} - ${h(ys[i])}}{${tg(xs[j])} - ${h(xs[i])}} = \\frac{${tg(ys[j] - ys[i])}}{${tg(xs[j] - xs[i])}} ${exact ? '=' : '\\approx'} ${tg(exact ? dqv : W.rond(dqv, 2))}`, `\\text{dq} ${dqv > 0 ? '> 0: \\text{ stijgend}' : dqv < 0 ? '< 0: \\text{ dalend}' : '= 0: \\text{ constant}'}`] };
+        uitleg: [`\\text{dq} = \\frac{${tg(ys[j])} - ${h(ys[i])}}{${tg(xs[j])} - ${h(xs[i])}} = \\frac{${tg(ys[j] - ys[i])}}{${tg(xs[j] - xs[i])}} ${exact ? '=' : '\\approx'} ${exact ? tg(dqv) : tgA(dqv, 2)}`, `\\text{dq} ${dqv > 0 ? '> 0: \\text{ stijgend}' : dqv < 0 ? '< 0: \\text{ dalend}' : '= 0: \\text{ constant}'}`] };
     } },
     hoek: { naam: 'Hellingshoek berekenen', gen() {
       const a = kies([Q(nz(-7, 7)), Q(nz(-7, 7)), Q(1, 3), Q(-8, 5), Q(3, 4), Q(-2, 3), Q(5, 2), Q(nz(-13, 13), 2)]), b = rnd(-9, 9), al = graden(Math.atan(a.v));
       if (W.grensgeval(al, 2)) return this.gen();
       return { soort: 'hoek', opdracht: 'Bereken de hellingshoek α (rond af op 2 decimalen).', tex: linTex(a, b), antw: { soort: 'hoek', waarde: al, dec: 2, voor: '\\alpha \\approx' },
-        uitleg: [`a = ${qTex(a)}`, `\\alpha = \\tan^{-1}\\left(${qTex(a)}\\right) ${Number.isInteger(al) ? '=' : '\\approx'} ${tg(W.rond(al, 2))}^\\circ`] };
+        uitleg: [`a = ${qTex(a)}`, `\\alpha = \\tan^{-1}\\left(${qTex(a)}\\right) ${Number.isInteger(al) ? '=' : '\\approx'} ${Number.isInteger(al) ? tg(al) : tgA(al, 2)}^\\circ`] };
     } },
     rico: { naam: 'Richtingscoëfficiënt berekenen', gen() {
       const al = kies([rnd(-85, 85), rnd(-8500, 8500) / 100]); if (!al) return this.gen();
       const a = Math.tan(al * Math.PI / 180); if (W.grensgeval(a, 2)) return this.gen();
       return { soort: 'rico', opdracht: 'Bereken de richtingscoëfficiënt a (rond af op 2 decimalen).', tex: `\\alpha = ${tg(al)}^\\circ`, antw: getal(a, { dec: 2, voor: 'a \\approx' }),
-        uitleg: [`a = \\tan(${tg(al)}^\\circ)`, `\\approx ${tg(W.rond(a, 2))}`, `\\alpha ${al > 0 ? '> 0 \\Rightarrow a > 0' : '< 0 \\Rightarrow a < 0'}`] };
+        uitleg: [`a = \\tan(${tg(al)}^\\circ)`, `\\approx ${tgA(a, 2)}`, `\\alpha ${al > 0 ? '> 0 \\Rightarrow a > 0' : '< 0 \\Rightarrow a < 0'}`] };
     } },
   },
   oefenMix: [['dq', 2], ['hoek', 1], ['rico', 1]],
   test: [['dq', 4], ['hoek', 3], ['rico', 3]], testSchudden: true,
 };
 
-// ---- 9. Exponentiële functies ----------------------------------------------------------
+// ---- 10. Exponentiële functies ----------------------------------------------------------
 const pTekst = (p) => `${p > 0 ? '+' : '−'} ${tekst(Math.abs(p))} %`;
 const CONTEXT = [
   () => { const b = kies([500, 200, 1000, 300]); return { tekst: `Een kolonie telt ${b} bacteriën. Het aantal verdubbelt elk uur. Hoeveel bacteriën zijn er na {t} uur?`, b, g: 2, dec: 0, t: rnd(3, 8), eenh: 'bacteriën' }; },
@@ -590,8 +803,8 @@ function groeiTabel(soort) {
   if (soort === 'exp') { const [b, g] = kies([[100, 1.2], [50, 2], [80, 0.5], [1000, 1.1], [64, 1.5], [200, 0.5], [3, 3], [625, 0.8]]); return { ts, ns: ts.map(t => W.rond(b * g ** t, 4)), b, g }; }
   const b = rnd(1, 9), p = rnd(1, 3); return { ts, ns: ts.map(t => b + p * t * (t + 1) / 2 * 1), b };
 }
-const D9 = {
-  nr: 9, titel: 'Exponentiële functies', kort: 'Lineair: telkens + hetzelfde. Exponentieel: telkens × hetzelfde.', rekenmachine: true,
+const D10 = {
+  nr: 10, titel: 'Exponentiële functies', kort: 'Lineair: telkens + hetzelfde. Exponentieel: telkens × hetzelfde.', rekenmachine: true,
   theorie: `<div class="kader def"><div class="kader-titel">Lineaire of exponentiële groei?</div>
       <p><b>Lineaire groei:</b> bij een gelijke toename van $t$ hoort telkens een gelijke toename of afname van $N(t)$: we tellen telkens hetzelfde getal op. De grafiek is een rechte.</p>
       <p><b>Exponentiële groei:</b> bij een gelijke toename van $t$ wordt $N(t)$ telkens met eenzelfde factor vermenigvuldigd. De grafiek is een kromme die steeds sneller stijgt.</p>
@@ -629,8 +842,8 @@ const D9 = {
     bereken: { naam: 'Modellen gebruiken', gen() {
       const C = kies(CONTEXT)(), w = C.b * C.g ** C.t; if (W.grensgeval(w, C.dec)) return this.gen();
       const t = C.tekst.replace('{t}', C.t);
-      return { soort: 'bereken', opdracht: 'Stel het model op en bereken.', html: opgave(t), sleutel: t, rapport: t, antw: getal(w, { dec: C.dec, na: `\\text{ ${C.eenh}}` }),
-        uitleg: [`b = ${tg(C.b)}, \\; g = ${tg(C.g)}`, `N(t) = ${tg(C.b)} \\cdot ${tg(C.g)}^t`, `N(${C.t}) = ${tg(C.b)} \\cdot ${tg(C.g)}^{${C.t}} \\approx ${tg(W.rond(w, C.dec), C.dec)}`] };
+      return { soort: 'bereken', opdracht: 'Stel het model op en bereken.', html: opgave(t), sleutel: t, rapport: t, antw: getal(w, { dec: C.dec, vast: C.eenh === 'euro', na: `\\text{ ${C.eenh}}` }),
+        uitleg: [`b = ${tg(C.b)}, \\; g = ${tg(C.g)}`, `N(t) = ${tg(C.b)} \\cdot ${tg(C.g)}^t`, `N(${C.t}) = ${tg(C.b)} \\cdot ${tg(C.g)}^{${C.t}} ${Math.abs(W.rond(w, C.dec) - w) < 1e-9 ? '=' : '\\approx'} ${C.eenh === 'euro' ? W.texGetal(w, 2, true) : tgA(w, C.dec)}`] };
     } },
     tabelmodel: { naam: 'Model uit een tabel', gen() {
       const T = groeiTabel('exp');
@@ -648,20 +861,20 @@ const D9 = {
   test: [['herken', 2], ['procent', 2], ['model', 1], ['bereken', 3], ['tabelmodel', 1], ['grafiek', 1]], testSchudden: true,
 };
 
-const D10 = {
-  nr: 10, titel: 'Eindtest functieleer', kort: 'Alles door elkaar.', rekenmachine: true,
+const D11 = {
+  nr: 11, titel: 'Eindtest functieleer', kort: 'Alles door elkaar.', rekenmachine: true,
   theorie: `<div class="kader"><div class="kader-titel">Alles samen</div><p>In deze eindtest komt alles van functieleer door elkaar. Herhaal gerust de theorie van een vorig deel. Je mag je rekenmachine gebruiken.</p></div>`,
   voorbeelden: [],
-  soorten: { gr: mix(D1, 'grafiek'), fw: mix(D2, 'bereken'), db: mix(D3, 'lees'), tk: mix(D4, 'tekentabel'), vl: mix(D4, 'verloop'), so: mix(D5, 'soort'), nw: mix(D6, 'nulwaarde'), m2: mix(D7, 'methode2'), gf: mix(D7, 'grafiek'), dq: mix(D8, 'dq'), hk: mix(D8, 'hoek'), ex: mix(D9, 'bereken'), pr: mix(D9, 'procent') },
-  oefenMix: [['gr', 1], ['fw', 1], ['db', 1], ['tk', 1], ['vl', 1], ['so', 1], ['nw', 1], ['m2', 1], ['gf', 1], ['dq', 1], ['hk', 1], ['ex', 1], ['pr', 1]],
-  test: [['gr', 1], ['fw', 1], ['db', 1], ['vl', 1], ['nw', 1], ['m2', 1], ['gf', 1], ['dq', 1], ['hk', 1], ['ex', 1]], testSchudden: false,
+  soorten: { gr: mix(D1, 'grafiek'), fw: mix(D2, 'bereken'), db: mix(D3, 'lees'), tk: mix(D4, 'tekentabel'), vl: mix(D4, 'verloop'), so: mix(D5, 'soort'), nw: mix(D6, 'nulwaarde'), m2: mix(D7, 'methode2'), gf: mix(D7, 'grafiek'), go: mix(D8, 'ongelijk'), dq: mix(D9, 'dq'), hk: mix(D9, 'hoek'), ex: mix(D10, 'bereken'), pr: mix(D10, 'procent') },
+  oefenMix: [['gr', 1], ['fw', 1], ['db', 1], ['tk', 1], ['vl', 1], ['so', 1], ['nw', 1], ['m2', 1], ['gf', 1], ['go', 1], ['dq', 1], ['hk', 1], ['ex', 1], ['pr', 1]],
+  test: [['gr', 1], ['db', 1], ['vl', 1], ['nw', 1], ['m2', 1], ['gf', 1], ['go', 1], ['dq', 1], ['hk', 1], ['ex', 1]], testSchudden: false,
 };
 
 Leerpaden.registreer({
   code: 'functieleer', titel: 'Functieleer', ondertitel: 'Functieleer · 7VJHO', klas: '7VJHO', drempel: 70,
   intro: `<p>Je leert wat een functie is, hoe je functiewaarden berekent en afleest, domein en bereik bepaalt, en een grafiek samenvat in een tekentabel en een verloopschema.
-    Daarna werk je met eerstegraadsfuncties $f(x) = ax + b$: voorschriften opstellen, differentiecoëfficiënt en hellingshoek. Tot slot vergelijk je lineaire en exponentiële groei.
+    Daarna werk je met eerstegraadsfuncties $f(x) = ax + b$: voorschriften opstellen, vergelijkingen en ongelijkheden grafisch oplossen, differentiecoëfficiënt en hellingshoek. Tot slot vergelijk je lineaire en exponentiële groei.
     Lees de theorie, oefen zoveel je wil en maak dan de test. Haal je <b>7 op 10</b>, dan gaat het volgende deel open.</p>`,
-  groepen: [{ titel: 'A · Wat is een functie?', delen: [1, 2, 3, 4] }, { titel: 'B · Eerstegraadsfuncties', delen: [5, 6, 7, 8] }, { titel: 'C · Exponentiële functies', delen: [9] }, { titel: 'D · Eindtest', delen: [10] }],
-  delen: [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10],
+  groepen: [{ titel: 'A · Wat is een functie?', delen: [1, 2, 3, 4] }, { titel: 'B · Eerstegraadsfuncties', delen: [5, 6, 7, 8, 9] }, { titel: 'C · Exponentiële functies', delen: [10] }, { titel: 'D · Eindtest', delen: [11] }],
+  delen: [D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11],
 });

@@ -511,7 +511,7 @@ const D3 = {
       <p><b>EN</b>: je maakt alle keuzes na elkaar (een broodje <b>en</b> een drankje) → vermenigvuldigen.<br><b>OF</b>: je maakt maar één keuze uit verschillende groepen (een broodje <b>of</b> een slaatje) → optellen.</p></div>`,
   voorbeelden: [
     { tex: '\\text{Je kiest één boek: een van de 8 strips of een van de 5 jeugdromans.}', stappen: ['\\text{strip OF roman, geen overlap}', '8 + 5 = 13 \\text{ keuzes}'] },
-    { tex: '\\text{Lunch: een warme schotel (4 soorten) of een broodje (3 broden en 5 soorten beleg).}', stappen: ['\\text{broodje: brood EN beleg: } 3 \\cdot 5 = 15', '\\text{schotel OF broodje: } 4 + 15 = 19'] },
+    { vraag: 'Hoeveel verschillende lunches kun je kiezen?', tex: '\\text{Lunch: een warme schotel (4 soorten) of een broodje (3 broden en 5 soorten beleg).}', stappen: ['\\text{broodje: brood EN beleg: } 3 \\cdot 5 = 15', '\\text{schotel OF broodje: } 4 + 15 = 19'] },
   ],
   soorten: {
     of: { naam: 'Eén keuze uit groepen', gen() {
@@ -593,7 +593,7 @@ const D4 = {
     <div class="kader eig"><div class="kader-titel">Drie verzamelingen: stappenplan</div>
       <ol><li>begin in het <b>midden</b> (alle drie)</li><li>dan de stukken met <b>twee</b> (trek het midden af)</li><li>dan de stukken met <b>één</b> (trek alles wat al in die cirkel staat af)</li><li>vergeet de <b>buitenkant</b> niet (totaal − alles in de cirkels)</li></ol></div>`,
   voorbeelden: [
-    { html: `${opgave('150 leerlingen: 50 hebben een laptop (L), 65 een computer (C), 60 een tablet (T). 25 hebben L en C, 20 C en T, 15 L en T. 10 hebben alle drie.')}${venn3({ a: 20, b: 30, c: 35, ab: 15, bc: 10, ac: 5, abc: 10, u: 25 }, ['L', 'C', 'T'])}`,
+    { vraag: 'Vul het venndiagram in. Hoeveel leerlingen hebben enkel een laptop?', html: `${opgave('150 leerlingen: 50 hebben een laptop (L), 65 een computer (C), 60 een tablet (T). 25 hebben L en C, 20 C en T, 15 L en T. 10 hebben alle drie.')}${venn3({ a: 20, b: 30, c: 35, ab: 15, bc: 10, ac: 5, abc: 10, u: 25 }, ['L', 'C', 'T'])}`,
       stappen: ['\\text{midden: 10}', '\\text{L en C: } 25 - 10 = 15 \\quad \\text{C en T: } 20 - 10 = 10 \\quad \\text{L en T: } 15 - 10 = 5', '\\text{enkel L: } 50 - 15 - 5 - 10 = 20 \\quad \\text{enkel C: } 30 \\quad \\text{enkel T: } 35',
         '\\text{in de cirkels: } 20 + 30 + 35 + 15 + 10 + 5 + 10 = 125', '\\text{buiten: } 150 - 125 = 25', '\\text{juist 2 toestellen: } 15 + 10 + 5 = 30'] },
     { tex: '\\text{30 leerlingen, 18 spreken Frans, 20 Engels, iedereen minstens één. Hoeveel spreken beide?}', stappen: ['18 + 20 = 38 \\text{, maar er zijn maar 30 leerlingen}', '38 - 30 = 8 \\text{ werden dubbel geteld: 8 spreken beide talen}'] },

@@ -588,8 +588,8 @@ const D13 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div>
       <p>$z = 4 + 2i$. Dan is $i \\cdot z = 4i + 2i^2 = -2 + 4i$: het punt $(4, 2)$ draait over $90^\\circ$ naar $(-2, 4)$.</p></div>${INTYPEN_GONI}`,
   voorbeelden: [
-    { tex: 'z \\cdot 2(\\cos 30^\\circ + i \\sin 30^\\circ)', stappen: ['\\text{de modulus van } z \\text{ wordt } 2 \\text{ keer zo groot}', '\\text{het argument van } z \\text{ neemt toe met } 30^\\circ', '\\text{dus: schaling met factor } 2 \\text{ en rotatie over } 30^\\circ'] },
-    { tex: 'i \\cdot (3 - i)', stappen: ['= 3i - i^2 = 3i + 1', '= 1 + 3i', '\\text{het punt } (3, -1) \\text{ draait over } 90^\\circ \\text{ naar } (1, 3)'] },
+    { vraag: 'Wat gebeurt er meetkundig met het beeldpunt van z bij deze vermenigvuldiging?', tex: 'z \\cdot 2(\\cos 30^\\circ + i \\sin 30^\\circ)', stappen: ['\\text{de modulus van } z \\text{ wordt } 2 \\text{ keer zo groot}', '\\text{het argument van } z \\text{ neemt toe met } 30^\\circ', '\\text{dus: schaling met factor } 2 \\text{ en rotatie over } 30^\\circ'] },
+    { vraag: 'Bereken. Wat gebeurt er meetkundig met het beeldpunt van 3 − i?', tex: 'i \\cdot (3 - i)', stappen: ['= 3i - i^2 = 3i + 1', '= 1 + 3i', '\\text{het punt } (3, -1) \\text{ draait over } 90^\\circ \\text{ naar } (1, 3)'] },
   ],
   soorten: {
     factor: { naam: 'Schaling en rotatie aflezen', gen() {
