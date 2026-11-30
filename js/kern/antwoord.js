@@ -22,6 +22,7 @@
 //                regel 'veelvoud': links ≡ k·L en rechts ≡ k·R met gehele coëfficiënten (noemers weggewerkt)
 //                regel 'eenterm':  m·letter = n met n/m = waarde (m ≠ ±1 tenzij m0 = ±1)
 //   combistap    {v1:{a,b,c}, v2:{a,b,c}, letter, ander}       combinatie: factoren, beide nieuwe vergelijkingen en de som
+//   schema       {xn, yn, x:[tex], y:[tekst | {juist}], opties:['+','−'] | ['↗','↘']}   teken- of verloopschema: de leerling klikt in elk open vakje een symbool aan
 const Antwoord = (() => {
   const esc = W.esc, T = (s) => W.tex(s);
   // ---------- breuken t/n (gehele teller en noemer)
@@ -206,6 +207,7 @@ const Antwoord = (() => {
   function leeg(a) {
     if (a.soort === 'keuze') return { keuze: null };
     if (a.soort === 'vakjes') return { vakjes: a.velden.map(() => '') };
+    if (a.soort === 'schema') return { cel: schemaJuist(a).map(() => null) };
     if (a.soort === 'delen') return { delen: a.delen.map(d => leeg(d.antw)) };
     if (a.soort === 'V' || a.soort === 'Vmeer') return { invoer: '', speciaal: null };
     if (a.soort === 'teken') return { punten: a.rechten.map(() => []), actief: 0 };
@@ -242,6 +244,24 @@ const Antwoord = (() => {
     return l.tex ? `<span class="klein">Gelezen als:</span> ${T(l.tex)}` : `<span class="klein fouttekst">${esc(l.fout)}</span>`;
   }
 
+  // ---------- teken-/verloopschema (soort 'schema')
+  const schemaTabel = (a, waarden, id, uit) => {
+    let open = -1;
+    const cel = (c) => {
+      if (c === '|') return `<td class="sch-streep"><span>|</span></td>`;
+      if (c && typeof c === 'object') {
+        open++;
+        const v = waarden ? waarden[open] : null;
+        if (!id) return `<td class="sch-open"><b>${v ? esc(v) : '…'}</b></td>`;
+        return `<td class="sch-open">${a.opties.map(o => `<button type="button" class="keuze sch-k ${v === o ? 'aan' : ''}" data-sid="${id}" data-i="${open}" data-k="${esc(o)}" ${uit ? 'disabled' : ''} aria-pressed="${v === o}">${esc(o)}</button>`).join('')}</td>`;
+      }
+      return `<td>${c ? esc(c) : ''}</td>`;
+    };
+    return `<table class="tabel tekenschema schema-invul"${id ? ` id="${id}"` : ''}><tr><th>${T(a.xn || 'x')}</th>${a.x.map(v => `<td>${v ? T(v) : ''}</td>`).join('')}</tr>
+      <tr><th>${T(a.yn || 'f(x)')}</th>${a.y.map(cel).join('')}</tr></table>`;
+  };
+  const schemaJuist = (a) => a.y.filter(c => c && typeof c === 'object').map(c => c.juist);
+
   // ---------- HTML
   const PLACEHOLDER = { getal: 'antwoord', expr: 'antwoord', veelterm: 'antwoord', formule: 'formule', interval: 'bv. [−2 ; 5[', ongelijkheid: 'bv. −2 ≤ x < 5', complex: 'bv. 3 − 2i', functie: 'bv. 2(x − 1)² + 5', verzameling: 'bv. ]−∞, 2[ ∪ ]3, +∞[', breuk: 'bv. 3/4', Vcomplex: 'bv. 3 + 2i ; 3 − 2i', hoek: 'graden' };
   function html(id, a, w, uit) {
@@ -250,6 +270,7 @@ const Antwoord = (() => {
       return `<div class="keuzes ${a.opties.some(o => o.html && /<svg/.test(o.l)) ? 'groot' : ''}${a.lijst ? ' lijst' : ''}" id="${id}" role="group">${a.opties.map(o =>
         `<button type="button" class="keuze ${w.keuze === o.k ? 'aan' : ''}" data-kid="${id}" data-k="${esc(o.k)}" ${dis} aria-pressed="${w.keuze === o.k}">${o.html ? o.l : T(o.l)}</button>`).join('')}</div>`;
     }
+    if (a.soort === 'schema') return `<div class="schema-wrap">${schemaTabel(a, w.cel, id, uit)}${uit ? '' : '<p class="klein midden">Klik in elk open vakje het juiste symbool aan.</p>'}</div>`;
     if (a.soort === 'vakjes') {
       const delen = a.sjabloon.map(s => {
         if (s.tex !== undefined) return `<span class="vt">${T(s.tex)}</span>`;
@@ -466,6 +487,17 @@ const Antwoord = (() => {
         return;
       }
       if (a.soort === 'delen') { a.delen.forEach((d, i) => rec(`${id}-d${i}`, d.antw, w.delen[i])); return; }
+      if (a.soort === 'schema') {
+        const knoppen = document.querySelectorAll(`button.sch-k[data-sid="${id}"]`);
+        knoppen.forEach(b => {
+          b.onclick = () => {
+            const i = +b.dataset.i; w.cel[i] = b.dataset.k;
+            knoppen.forEach(x => { if (+x.dataset.i === i) { x.classList.toggle('aan', x === b); x.setAttribute('aria-pressed', x === b); } });
+            opts.bijWijziging && opts.bijWijziging();
+          };
+        });
+        return;
+      }
       if (a.soort === 'teken') {
         const box = document.getElementById(`${id}-svg`); if (!box) return;
         const teken = () => { box.innerHTML = tekenSVG(a, w, false); };
@@ -546,7 +578,7 @@ const Antwoord = (() => {
   }
 
   function lees(id, a, w) {
-    if (a.soort === 'keuze') return;
+    if (a.soort === 'keuze' || a.soort === 'schema') return;
     if (a.soort === 'delen') return a.delen.forEach((d, i) => lees(`${id}-d${i}`, d.antw, w.delen[i]));
     if (a.soort === 'vakjes') return a.velden.forEach((_, i) => { const el = document.getElementById(`${id}-${i}`); if (el) w.vakjes[i] = el.value; });
     if (a.soort === 'teken' || a.soort === 'wt' || a.soort === 'schakeling' || a.soort === 'vector') return;
@@ -564,6 +596,7 @@ const Antwoord = (() => {
   function isIngevuld(a, w) {
     if (a.soort === 'keuze') return w.keuze !== null && w.keuze !== undefined;
     if (a.soort === 'vakjes') return w.vakjes.every(x => String(x).trim());
+    if (a.soort === 'schema') return (w.cel || []).every(x => x);
     if (a.soort === 'delen') return a.delen.every((d, i) => isIngevuld(d.antw, w.delen[i]));
     if (a.soort === 'V' || a.soort === 'Vmeer') return !!w.speciaal || !!String(w.invoer || '').trim();
     if (a.soort === 'teken') return a.parabool ? w.punten[0].length >= (a.parabool.n || 5) : w.punten.every(ps => ps.length === 2);
@@ -644,6 +677,12 @@ const Antwoord = (() => {
         if (w.keuze === null || w.keuze === undefined) return { status: 'leeg', bericht: 'Kies een antwoord.' };
         return { status: String(w.keuze) === String(a.juist) ? 'juist' : 'fout' };
       case 'getal': return nakijkGetal(a, w.invoer);
+      case 'schema': {
+        const j = schemaJuist(a), c = w.cel || [];
+        if (c.filter(Boolean).length < j.length) return { status: 'leeg', bericht: 'Vul elk open vakje van het schema in.' };
+        const fout = j.filter((x, i) => c[i] !== x).length;
+        return fout ? { status: 'fout', bericht: `${fout} ${fout === 1 ? 'vakje is' : 'vakjes zijn'} niet juist.` } : { status: 'juist' };
+      }
       case 'complex': return CX.controleer(w.invoer, a);
       case 'functie': return FX.controleer(w.invoer, a);
       case 'verzameling': return VZ.controleer(w.invoer, a);
@@ -743,6 +782,7 @@ const Antwoord = (() => {
     if (a.soort === 'delen' && a.rooster) { const r = []; for (let i = 0; i < a.delen.length; i += a.rooster) r.push(a.delen.slice(i, i + a.rooster).map(d => juistTex(d.antw)).join(' & ')); return T(`${a.voor || ''} \\begin{pmatrix} ${r.join(' \\\\ ')} \\end{pmatrix}`); }
     if (a.soort === 'delen') return a.delen.map(d => `${d.html ? d.label : T(d.label)} ${juistHTML(d.antw)}`).join(' &nbsp;·&nbsp; ');
     if (a.soort === 'vector') return VEC.juistHTML(a);
+    if (a.soort === 'schema') return schemaTabel(a, schemaJuist(a));
     if (a.soort === 'rekenblad') return RB.juistHTML(a);
     if (a.soort === 'schakeling' && a.boom !== undefined) return `${T(a.tex)}<div class="lg-figuur" style="max-width:420px;margin:4px auto">${LG.vastSVG(a, a.boom)}</div>`;
     return T(juistTex(a));
@@ -752,6 +792,7 @@ const Antwoord = (() => {
     if (a.soort === 'delen' && a.rooster) { const r = []; for (let i = 0; i < a.delen.length; i += a.rooster) r.push(a.delen.slice(i, i + a.rooster).map(d => juistTekst(d.antw)).join('  ')); return '[ ' + r.join(' | ') + ' ]'; }
     if (a.soort === 'delen') return a.delen.map(d => `${W.platteTekst(d.label)} ${juistTekst(d.antw)}`).join(' · ');
     if (a.soort === 'vector') return VEC.juistTekst(a);
+    if (a.soort === 'schema') return schemaJuist(a).join(' | ');
     if (a.soort === 'rekenblad') return RB.juistTekst(a);
     return W.platteTekst(juistTex(a));
   }
@@ -777,6 +818,7 @@ const Antwoord = (() => {
     if (a.soort === 'wt') return { tekst: w.cel.map(c => c.map(x => x || '·').join('')).join(' | '), tex: LG.wtTex(a, true, w) };
     if (a.soort === 'schakeling') return { tekst: `${a.uitgang} = ${LG.functieVan(a, w)}`, tex: null };
     if (a.soort === 'vector') return VEC.gegeven(a, w);
+    if (a.soort === 'schema') return { tekst: (w.cel || []).map(x => x || '…').join(' | '), html: schemaTabel(a, w.cel || []) };
     if (a.soort === 'rekenblad') return RB.gegeven(a, w);
     if (a.soort === 'teken') return { tekst: w.punten.map((ps, i) => `${a.parabool ? 'punten' : 'rechte ' + (i + 1)}: ${ps.map(p => `(${p[0]}, ${p[1]})`).join(' ') || '—'}`).join(' · '), tex: null };
     if (a.soort === 'combi') return { tekst: `vgl. 1 · ${w.p || '…'} en vgl. 2 · ${w.q || '…'}`, tex: null };

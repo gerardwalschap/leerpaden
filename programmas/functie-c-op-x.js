@@ -47,10 +47,11 @@ if (typeof document !== 'undefined' && document.head && !document.getElementById
 const DEF = `<div class="kader def"><div class="kader-titel">Omgekeerd evenredig verband</div>
   <p>Twee grootheden $x$ en $y$ zijn <b>omgekeerd evenredig</b> als hun product constant is: $x \\cdot y = c$, ofwel $y = \\dfrac{c}{x}$, met $c \\in \\mathbb{R}_0$.</p>
   <p>De functie $f(x) = \\dfrac{c}{x}$ heet een <b>hyperbool</b>; $c$ is de <b>evenredigheidsfactor</b>.</p></div>`;
+const miniSchema = ([l, r]) => `<table class="tabel tekenschema schema-invul" style="margin:2px auto"><tr><th>$x$</th><td></td><td>$0$</td><td></td></tr><tr><th>$f(x)$</th><td>${l}</td><td class="sch-streep"><span>|</span></td><td>${r}</td></tr></table>`;
 const OVERZICHT = `<table class="tabel"><tr><th>Kenmerk</th><th>$c > 0$</th><th>$c < 0$</th></tr>
   <tr><td>domein</td><td>$\\mathbb{R}_0$</td><td>$\\mathbb{R}_0$</td></tr><tr><td>bereik</td><td>$\\mathbb{R}_0$</td><td>$\\mathbb{R}_0$</td></tr>
-  <tr><td>nulwaarden</td><td>geen</td><td>geen</td></tr><tr><td>tekenverloop</td><td>$+$ voor $x > 0$, $-$ voor $x < 0$</td><td>$-$ voor $x > 0$, $+$ voor $x < 0$</td></tr>
-  <tr><td>stijgen/dalen</td><td>dalend op $]-\\infty, 0[$ en op $]0, +\\infty[$</td><td>stijgend op $]-\\infty, 0[$ en op $]0, +\\infty[$</td></tr>
+  <tr><td>nulwaarden</td><td>geen</td><td>geen</td></tr><tr><td>tekenschema</td><td>${miniSchema(['−', '+'])}</td><td>${miniSchema(['+', '−'])}</td></tr>
+  <tr><td>verloopschema</td><td>${miniSchema(['↘', '↘'])}</td><td>${miniSchema(['↗', '↗'])}</td></tr>
   <tr><td>symmetrie</td><td colspan="2">puntsymmetrisch t.o.v. de oorsprong</td></tr><tr><td>asymptoten</td><td colspan="2">$x = 0$ (verticaal) en $y = 0$ (horizontaal)</td></tr></table>`;
 const cWaarden = [2, 3, 4, 5, 6, 8, 10, 12, 16, 18, 20, 24, 30, 36];
 const kiesC = (neg = true) => kies(cWaarden) * (neg && Math.random() < 0.45 ? -1 : 1);
@@ -191,25 +192,55 @@ const D4 = {
   test: [['domein', 3], ['bereik', 2], ['nul', 3], ['snijpunt', 2]], testSchudden: true,
 };
 
-const STIJG = { daal: 'dalend op ]−∞, 0[ en op ]0, +∞[', stijg: 'stijgend op ]−∞, 0[ en op ]0, +∞[', overal: 'dalend over heel ℝ', stijgDaal: 'stijgend op ]−∞, 0[ en dalend op ]0, +∞[' };
+// ---------- teken- en verloopschema (zoals in de klas: + / − en pijltjes, verticale streep bij x = 0)
+const MIN = '−', PLUS = '+', OP = '↗', NEER = '↘';
+const SX = ['-\\infty', '', '0', '', '+\\infty'];
+const tekens = (c) => c > 0 ? [MIN, PLUS] : [PLUS, MIN];          // links en rechts van 0
+const pijlen = (c) => c > 0 ? [NEER, NEER] : [OP, OP];
+const vastSchema = ([l, r], yn = 'f(x)') => `<table class="tabel tekenschema schema-invul"><tr><th>$x$</th>${SX.map(v => `<td>${v ? `$${v}$` : ''}</td>`).join('')}</tr>
+  <tr><th>$${yn}$</th><td></td><td>${l}</td><td class="sch-streep"><span>|</span></td><td>${r}</td><td></td></tr></table>`;
+const invulSchema = ([l, r], opties) => ({ soort: 'schema', xn: 'x', yn: 'f(x)', x: SX, y: ['', { juist: l }, '|', { juist: r }, ''], opties });
+const IV = { L: ']-\\infty, 0[', R: ']0, +\\infty[' };
+const TEKENCONCL = (c) => c > 0 ? `f(x) < 0 \\text{ als } x \\in ${IV.L} \\quad\\text{en}\\quad f(x) > 0 \\text{ als } x \\in ${IV.R}` : `f(x) > 0 \\text{ als } x \\in ${IV.L} \\quad\\text{en}\\quad f(x) < 0 \\text{ als } x \\in ${IV.R}`;
+const VERLOOPCONCL = (c) => `f \\text{ ${c > 0 ? 'daalt' : 'stijgt'} in } ${IV.L} \\text{ en in } ${IV.R}`;
+const STIJG = { daal: 'f daalt in ]−∞, 0[ en in ]0, +∞[', stijg: 'f stijgt in ]−∞, 0[ en in ]0, +∞[', overal: 'f daalt in ℝ', stijgDaal: 'f stijgt in ]−∞, 0[ en daalt in ]0, +∞[' };
 const D5 = {
-  nr: 5, titel: 'Tekenverloop, stijgen en dalen', kort: 'Teken volgens c · stijgen/dalen per deelinterval · afnemend.', rekenmachine: false,
-  theorie: `<div class="kader def"><div class="kader-titel">Tekenverloop</div>
-      <p>Bij $c > 0$ volgt het teken van $f(x)$ het teken van $x$: $f(x) > 0$ voor $x > 0$ en $f(x) < 0$ voor $x < 0$. Bij $c < 0$ is dit net omgekeerd.</p></div>
-    <div class="kader def"><div class="kader-titel">Stijgen en dalen</div>
-      <p>$c > 0$: <b>dalend</b> op $]-\\infty, 0[$ en op $]0, +\\infty[$. &nbsp; $c < 0$: <b>stijgend</b> op $]-\\infty, 0[$ en op $]0, +\\infty[$.</p>
+  nr: 5, titel: 'Tekenverloop, stijgen en dalen', kort: 'Tekenschema met + en − · verloopschema met pijltjes · afnemend.', rekenmachine: false,
+  theorie: `<div class="kader def"><div class="kader-titel">Tekenschema</div>
+      <p>Bij $x = 0$ bestaat $f$ niet: daar zet je een <b>verticale streep</b>. Links en rechts ervan zet je $+$ (grafiek boven de $x$-as) of $-$ (grafiek onder de $x$-as).</p>
+      <p><b>$c > 0$</b>, bv. $f(x) = \\dfrac{6}{x}$:</p>${vastSchema(tekens(1))}
+      <p class="midden">$${TEKENCONCL(1)}$</p>
+      <p><b>$c < 0$</b>, bv. $f(x) = -\\dfrac{6}{x}$:</p>${vastSchema(tekens(-1))}
+      <p class="midden">$${TEKENCONCL(-1)}$</p></div>
+    <div class="kader def"><div class="kader-titel">Verloopschema (stijgen en dalen)</div>
+      <p>In het verloopschema zet je een pijltje: $\\nearrow$ = stijgend, $\\searrow$ = dalend. Ook hier staat bij $x = 0$ een verticale streep.</p>
+      <p><b>$c > 0$</b>:</p>${vastSchema(pijlen(1))}
+      <p class="midden">$${VERLOOPCONCL(1)}$</p>
+      <p><b>$c < 0$</b>:</p>${vastSchema(pijlen(-1))}
+      <p class="midden">$${VERLOOPCONCL(-1)}$</p>
       <p class="klein">Let op: je spreekt over stijgen/dalen <b>per deelinterval</b>. Het domein bestaat uit twee gescheiden stukken door de onderbreking in $x = 0$.</p></div>
     <div class="kader eig"><div class="kader-titel">Afnemende stijging/daling</div>
       <p>Hoe verder $x$ van 0, hoe trager $f(x)$ verandert: de daling/stijging is <b>afnemend</b>. Bij een tweedegraadsfunctie was dat net toenemend.</p></div>`,
-  voorbeelden: [{ tex: 'f(x) = -\\dfrac{2}{x}', stappen: ['c = -2 < 0', 'f(x) > 0 \\text{ voor } x < 0 \\text{ en } f(x) < 0 \\text{ voor } x > 0', '\\text{stijgend op } ]-\\infty, 0[ \\text{ en op } ]0, +\\infty['] }],
+  voorbeelden: [
+    { html: `<p class="midden">$f(x) = -\\dfrac{2}{x}$ &nbsp; ($c = -2 < 0$)</p><p>Tekenschema:</p>${vastSchema(tekens(-2))}<p>Verloopschema:</p>${vastSchema(pijlen(-2))}`,
+      stappen: [TEKENCONCL(-2), VERLOOPCONCL(-2)] },
+  ],
   soorten: {
     teken: { naam: 'Positief of negatief?', gen() { const c = kiesC(), a = nz(-9, 9), pos = c / a > 0; return { soort: 'teken', tex: `${ftex(c)}, \\quad x = ${tg(a)}`, html: vraag(`Is f(${kg(a)}) positief of negatief?`), sleutel: `te${c}${a}`,
       antw: tekstKeuze(['positief', 'negatief'], pos ? 'positief' : 'negatief'), uitleg: [`f(${tg(a)}) = \\dfrac{${tg(c)}}{${a < 0 ? `(${tg(a)})` : tg(a)}}: \\text{ ${pos ? 'zelfde' : 'verschillend'} teken}`, tx(pos ? 'positief' : 'negatief')] }; } },
-    positief: { naam: 'Waar is f(x) > 0?', gen() { const c = kiesC(), groter = kies([true, false]), juist = (c > 0) === groter ? 'voor x > 0' : 'voor x < 0';
-      return { soort: 'positief', tex: ftex(c), html: vraag(`Voor welke x is f(x) ${groter ? '> 0' : '< 0'}?`), sleutel: `po${c}${groter}`, antw: tekstKeuze(['voor x > 0', 'voor x < 0', 'voor alle x verschillend van 0', 'voor geen enkele x'], juist),
-        uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0: \\text{ teken van } f(x) = \\text{ teken van } x' : '< 0: \\text{ teken van } f(x) \\text{ is omgekeerd}'}`, tx(juist)] }; } },
-    stijgen: { naam: 'Stijgen of dalen', gen() { const c = kiesC(), j = c > 0 ? STIJG.daal : STIJG.stijg;
-      return { soort: 'stijgen', tex: ftex(c), html: vraag('Waar stijgt of daalt f?'), sleutel: `st${c}`, antw: tekstKeuze(Object.values(STIJG), j), uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0' : '< 0'}`, tx(j)] }; } },
+    positief: { naam: 'Tekenschema en conclusie', gen() { const c = kiesC(), groter = kies([true, false]), [l, r] = tekens(c);
+      const juist = (groter ? PLUS : MIN) === r ? IV.R : IV.L;
+      return { soort: 'positief', opdracht: 'Vul het tekenschema in en schrijf daarna de conclusie.', tex: ftex(c), sleutel: `po${c}${groter}`,
+        antw: { soort: 'delen', delen: [
+          { label: '\\text{tekenschema:}', antw: invulSchema([l, r], [PLUS, MIN]) },
+          { label: `\\text{conclusie: } f(x) ${groter ? '> 0' : '< 0'} \\text{ als } x \\in`, antw: texKeuze([IV.R, IV.L, '\\mathbb{R}_0', '\\varnothing'], juist) }] },
+        uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0' : '< 0'}: \; ${l === MIN ? '-' : '+'} \\text{ links van 0}, \; ${r === MIN ? '-' : '+'} \\text{ rechts van 0}`, TEKENCONCL(c)] }; } },
+    stijgen: { naam: 'Verloopschema en conclusie', gen() { const c = kiesC(), j = c > 0 ? STIJG.daal : STIJG.stijg;
+      return { soort: 'stijgen', opdracht: 'Vul het verloopschema in en kies daarna de conclusie.', tex: ftex(c), sleutel: `st${c}`,
+        antw: { soort: 'delen', delen: [
+          { label: '\\text{verloopschema:}', antw: invulSchema(pijlen(c), [OP, NEER]) },
+          { label: '\\text{conclusie:}', antw: tekstKeuze(Object.values(STIJG), j) }] },
+        uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0: \; \\searrow \; | \; \\searrow' : '< 0: \; \\nearrow \; | \; \\nearrow'}`, VERLOOPCONCL(c)] }; } },
     afname: { naam: 'Toenemend of afnemend?', gen() { const c = kies([12, 24, 36, -12, -24]), [a, b, d] = [1, 2, 3];
       const v1 = c / b - c / a, v2 = c / d - c / b;
       return { soort: 'afname', tex: ftex(c), html: vraag(`f verandert van x = 1 naar x = 2 met ${kg(v1)}, en van x = 2 naar x = 3 met ${kg(W.rond(v2, 2))}. Is de ${c > 0 ? 'daling' : 'stijging'} toenemend of afnemend?`), sleutel: `af${c}`,
@@ -249,7 +280,7 @@ const D7 = {
   nr: 7, titel: 'Functieoverzicht opstellen', kort: 'Alle kenmerken van f(x) = c/x samen.', rekenmachine: false,
   theorie: `<div class="kader def"><div class="kader-titel">Functieoverzicht van f(x) = c/x</div>${OVERZICHT}</div>
     <div class="kader eig"><div class="kader-titel">Let op</div><p>"Dalend <b>op elk deelinterval</b>" is iets anders dan "dalend over heel het domein": vergelijk $f(-1) = -6$ en $f(1) = 6$ bij $f(x) = \\frac{6}{x}$: van $x = -1$ naar $x = 1$ <b>stijgt</b> de functiewaarde.</p></div>`,
-  voorbeelden: [{ tex: 'f(x) = -\\dfrac{4}{x}', stappen: ['\\text{dom } f = \\text{ber } f = \\mathbb{R}_0, \\text{ geen nulwaarden}', '- \\text{ voor } x > 0, \\; + \\text{ voor } x < 0', '\\text{stijgend op elk deelinterval, puntsymmetrisch, asymptoten } x = 0 \\text{ en } y = 0'] }],
+  voorbeelden: [{ tex: 'f(x) = -\\dfrac{4}{x}', stappen: ['\\text{dom } f = \\text{ber } f = \\mathbb{R}_0, \\text{ geen nulwaarden}', '\\text{tekenschema: } + \\; | \\; - \\quad\\text{verloopschema: } \\nearrow \\; | \\; \\nearrow', '\\text{puntsymmetrisch, asymptoten } x = 0 \\text{ en } y = 0'] }],
   soorten: {
     mix: { naam: 'Een kenmerk uit het overzicht', gen() {
       const s = kies(['domein', 'bereik', 'nul', 'positief', 'stijgen', 'asym', 'sym']), D = { domein: D4, bereik: D4, nul: D4, positief: D5, stijgen: D5, asym: D6, sym: D6 }[s];
