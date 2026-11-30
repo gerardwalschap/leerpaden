@@ -53,14 +53,17 @@ const Antwoord = (() => {
   function latexNaarTekst(l) {
     let s = String(l || '');
     s = s.replace(/\\left|\\right/g, '').replace(/\\placeholder(\[[^\]]*\])?\{[^}]*\}/g, '').replace(/\\[,;:! ]/g, ' ').replace(/\{,\}/g, ',');
-    s = s.replace(/\\cdot|\\times/g, '·').replace(/\\infty/g, '∞').replace(/\\leq?(?![a-z])/g, '≤').replace(/\\geq?(?![a-z])/g, '≥').replace(/\\pi(?![a-z])/g, 'π');
+    s = s.replace(/\\cdot|\\times/g, '·').replace(/\\infty/g, '∞').replace(/\\leq?(?![a-z])/g, '≤').replace(/\\geq?(?![a-z])/g, '≥').replace(/\\pi(?![a-z])/g, 'π').replace(/\\rho(?![a-z])/g, 'ρ');
     s = s.replace(/\\[dt]?frac(\d)(\d)/g, '\\frac{$1}{$2}');
-    const enk = (x) => /^-?[\w.,]+$/.test(x.trim());
+    const enk = (x) => /^-?(\d+([.,]\d+)?|[A-Za-zπρ])$/.test(x.trim());
     for (let i = 0; i < 30; i++) {
       const t = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (m, a, b, off, str) => {
         const voor = off > 0 && /[\w)]/.test(str[off - 1]) ? '·' : '';
-        return `${voor}${enk(a) ? a.trim() : '(' + a + ')'}/${enk(b) ? b.trim() : '(' + b + ')'}`;
-      }).replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\^\{([^{}]*)\}/g, (m, a) => a.length === 1 ? '^' + a : '^(' + a + ')');
+        const br = `${enk(a) ? a.trim() : '(' + a + ')'}/${enk(b) ? b.trim() : '(' + b + ')'}`;
+        // staat er na de breuk nog een factor (bv. \frac{3V}{\pi}\cdot r^2), dan blijft die buiten de noemer
+        const na = str.slice(off + m.length).trim();
+        return voor + (na && !/^[+\-)=}]/.test(na) ? `(${br})` : br);
+      }).replace(/\\sqrt\[3\]\{([^{}]*)\}/g, '∛($1)').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\^\{([^{}]*)\}/g, (m, a) => a.length === 1 ? '^' + a : '^(' + a + ')');
       if (t === s) break; s = t;
     }
     return s.replace(/\\mathrm|\\text|\\operatorname/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();

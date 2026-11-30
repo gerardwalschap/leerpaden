@@ -93,7 +93,7 @@ const Invoer = (() => {
   }
 
   // ---------- formules ------------------------------------------------
-  // grammatica: som -> term (+|- term)* ; term -> factor ((*|/|impliciet) factor)* ; factor -> -factor | macht
+  // grammatica: som -> term (+|- term)* ; term -> factor ((*|impliciet) factor | / noemer)* ; noemer -> factor ((*|impliciet) factor)* ; factor -> -factor | macht
   // macht -> primair (^ exponent | ² | ³)? ; primair -> getal | letter | (som) | √ primair | ∛ primair
   const SUP = { '²': 2, '³': 3 };
   function tokens(invoer) {
@@ -122,10 +122,17 @@ const Invoer = (() => {
       let a = factor();
       for (;;) {
         if (kijk() === '*') { neem(); a = { t: 'maal', a, b: factor(), punt: true }; }
-        else if (kijk() === '/') { neem(); a = { t: 'deel', a, b: factor() }; }
+        else if (kijk() === '/') { neem(); a = { t: 'deel', a, b: noemer() }; }
         else if (begint()) a = { t: 'maal', a, b: factor() };
         else return a;
       }
+    }
+    // noemer na een schuine streep: een product dat erop volgt hoort mee in de noemer
+    // (3V/4π = 3V/(4π), 3V/π·r² = 3V/(π·r²)) — zoals leerlingen het op één regel schrijven
+    function noemer() {
+      let b = factor();
+      while (kijk() === '*' || begint()) { const punt = kijk() === '*'; if (punt) neem(); b = { t: 'maal', a: b, b: factor(), punt }; }
+      return b;
     }
     function factor() { if (kijk() === '-') { neem(); return { t: 'neg', x: factor() }; } if (kijk() === '+') { neem(); return factor(); } return macht(); }
     function macht() {

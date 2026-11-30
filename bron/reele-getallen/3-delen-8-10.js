@@ -568,6 +568,7 @@ const DEEL10 = {
         <tr><td>$\\sqrt{\\dfrac{A}{\\pi}}$</td><td><code>√(A/π)</code></td></tr>
         <tr><td>$\\sqrt{a^2 - c^2}$</td><td><code>√(a²-c²)</code></td></tr>
         <tr><td>$\\dfrac{F - 32}{1{,}8}$</td><td><code>(F-32)/1,8</code></td></tr></table>
+      <p class="klein">Meerdere factoren in de noemer mag je ook zonder haakjes achter de schuine streep zetten: <code>V/πr²</code>, <code>V/π·r²</code> en <code>V/(πr²)</code> betekenen allemaal $\\dfrac{V}{\\pi r^2}$. Wat ná de schuine streep vermenigvuldigd wordt, hoort dus bij de noemer.</p>
       <p class="klein">Let op hoofdletters: $A$ en $a$, $V$ en $v$, $K$ en $k$ zijn verschillende grootheden. $O$ is de letter O, geen nul. Gebruik de knoppen π, ρ, √, ∛ en x².</p></div>`,
   voorbeelden: [
     { tex: 'F = m \\cdot g \\qquad g = \\,?', stappen: ['m \\cdot g = F \\quad \\text{(leden verwisselen)}', 'g = \\dfrac{F}{m} \\quad \\text{(beide leden delen door } m)'] },
