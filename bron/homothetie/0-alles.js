@@ -70,6 +70,9 @@ const beeld = (Z, k, Q) => [Z[0] + k * (Q[0] - Z[0]), Z[1] + k * (Q[1] - Z[1])];
 const inR = (v, r = 8) => v.every(c => Number.isInteger(c) && Math.abs(c) <= r);
 const CO_UITLEG = `<div class="kader"><div class="kader-titel">Zo teken je op het rooster</div>
   <p>Kies boven het rooster wat je tekent. Een <b>punt</b> zet je met één klik op een roosterpunt. Een <b>rechte</b> teken je door twee punten van die rechte aan te klikken. Klik nog eens op een punt om het weg te halen.</p></div>`;
+// assenstelsel bij een opgave met coördinaten, zodat je ook grafisch kunt werken
+const asRooster = (punten) => { const R = Math.max(6, ...punten.flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])) <= 8 ? 8 : 10;
+  return rooster({ x: [-R, R], y: [-R, R], e: R === 8 ? 16 : 14, punten: punten.map(([x, y, n]) => [x, y, n, n === 'Z' ? '#2e7d4f' : n.includes("'") ? '#e8772e' : '#1c4e8a']) }); };
 function maakPZ(kopties) {
   for (;;) { const k = kies(kopties), Z = [rnd(-3, 3), rnd(-3, 3)], P = [Z[0] + nz(-3, 3), Z[1] + nz(-3, 3)], Q = [Z[0] + k * (P[0] - Z[0]), Z[1] + k * (P[1] - Z[1])];
     if ([...P, ...Q].every(v => Math.abs(v) <= 8 && Number.isInteger(v))) return { k, Z, P, Q }; }
@@ -91,11 +94,11 @@ const D2 = {
       return { soort: 'rooster', opdracht: "Construeer het beeld P' en geef de coördinaat.", html: rooster({ x: [-8, 8], y: [-8, 8], e: 16, punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }) + vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Wat is P'?`), sleutel: `ro${k}${Z}${Pp}`,
         antw: punt(...Q), uitleg: [`Z ${P(...Z)} \\to P ${P(...Pp)}: \\; ${h(Pp[0] - Z[0])} \\text{ horizontaal}, \\; ${h(Pp[1] - Z[1])} \\text{ verticaal}`, `\\text{maal } ${h(k)}: \\; ${h(k * (Pp[0] - Z[0]))} \\text{ en } ${h(k * (Pp[1] - Z[1]))}`, `P' = ${P(...Q)}`] }; } },
     stappen: { naam: 'Met stappen vanuit Z', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, -3]); const dx = Pp[0] - Z[0], dy = Pp[1] - Z[1];
-      return { soort: 'stappen', opdracht: 'Werk met de stappen van Z naar P.', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: vraag("Bereken de coördinaat van het beeld P'."), sleutel: `st${k}${Z}${Pp}`,
+      return { soort: 'stappen', opdracht: 'Werk met de stappen van Z naar P.', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: asRooster([[...Z, 'Z'], [...Pp, 'P']]) + vraag("Bereken de coördinaat van het beeld P'."), sleutel: `st${k}${Z}${Pp}`,
         antw: punt(...Q), uitleg: [`Z \\to P: \\; (${tg(dx)}, ${tg(dy)})`, `\\text{maal } ${h(k)}: \\; (${tg(k * dx)}, ${tg(k * dy)})`, `P' = (${tg(Z[0])} + ${h(k * dx)}, \\; ${tg(Z[1])} + ${h(k * dy)}) = ${P(...Q)}`] }; } },
     welkk: { naam: 'Welk punt is het beeld?', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, -1, -2, 3]); const fout1 = [Z[0] - k * (Pp[0] - Z[0]), Z[1] - k * (Pp[1] - Z[1])], fout2 = [k * Pp[0], k * Pp[1]];
       const opts = [...new Set([P(...Q), P(...fout1), P(...fout2), P(Pp[0] + k, Pp[1] + k)])];
-      return { soort: 'welkk', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: vraag("Welk punt is het beeld P'?"), sleutel: `wk${k}${Z}${Pp}`,
+      return { soort: 'welkk', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: asRooster([[...Z, 'Z'], [...Pp, 'P']]) + vraag("Welk punt is het beeld P'?"), sleutel: `wk${k}${Z}${Pp}`,
         antw: { soort: 'keuze', opties: schud(opts.map(o => ({ k: o, l: o }))), juist: P(...Q) }, uitleg: [`P' = ${P(...Q)}`] }; } },
   },
   oefenMix: [['construeer', 3], ['rooster', 2], ['stappen', 2], ['welkk', 2]],
@@ -171,13 +174,13 @@ const D5 = {
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>$Z(2, -1)$, $k = 3$, $P(4, 1)$:</p><p class="midden">$P' = (2 + 3(4 - 2), \\; -1 + 3(1 - (-1))) = (2 + 6, \\; -1 + 6) = (8, 5)$</p></div>${INTYPEN}`,
   voorbeelden: [{ vraag: 'Bereken de coördinaat van het beeld P′.', tex: 'Z(0, 0), \\; k = -4, \\; P(2, -3)', stappen: ["P'(-4 \\cdot 2, \\; -4 \\cdot (-3)) = (-8, 12)"] }],
   soorten: {
-    oorsprong: { naam: 'Centrum in de oorsprong', gen() { const k = kies([2, 3, 4, -2, -3, 0.5, -0.5, 1.5]), x = nz(-9, 9), y = nz(-9, 9);
-      return { soort: 'oorsprong', tex: `Z(0, 0), \\; k = ${tg(k)}, \\; P${P(x, y)}`, html: vraag("Bereken P'."), sleutel: `oo${k}${x}${y}`, antw: punt(k * x, k * y), uitleg: [`P'(${tg(k)} \\cdot ${h(x)}, \\; ${tg(k)} \\cdot ${h(y)}) = ${P(k * x, k * y)}`] }; } },
-    centrum: { naam: 'Centrum Z(a, b)', gen() { const k = kies([2, 3, -2, -1, 0.5, -3]), a = nz(-4, 4), b = nz(-4, 4), x = nz(-6, 6), y = nz(-6, 6), X = a + k * (x - a), Y = b + k * (y - b);
-      return { soort: 'centrum', tex: `Z${P(a, b)}, \\; k = ${tg(k)}, \\; P${P(x, y)}`, html: vraag("Bereken P'."), sleutel: `ce${k}${a}${b}${x}${y}`, antw: punt(X, Y),
+    oorsprong: { naam: 'Centrum in de oorsprong', gen() { let k, x, y; do { k = kies([2, 3, 4, -2, -3, 0.5, -0.5, 1.5]); x = nz(-9, 9); y = nz(-9, 9); } while (!inR([x, y, k * x, k * y], 10));
+      return { soort: 'oorsprong', tex: `Z(0, 0), \\; k = ${tg(k)}, \\; P${P(x, y)}`, html: asRooster([[0, 0, 'Z'], [x, y, 'P']]) + vraag("Bereken P'."), sleutel: `oo${k}${x}${y}`, antw: punt(k * x, k * y), uitleg: [`P'(${tg(k)} \\cdot ${h(x)}, \\; ${tg(k)} \\cdot ${h(y)}) = ${P(k * x, k * y)}`] }; } },
+    centrum: { naam: 'Centrum Z(a, b)', gen() { let k, a, b, x, y, X, Y; do { k = kies([2, 3, -2, -1, 0.5, -3]); a = nz(-4, 4); b = nz(-4, 4); x = nz(-6, 6); y = nz(-6, 6); X = a + k * (x - a); Y = b + k * (y - b); } while (!inR([X, Y], 10) || (x === a && y === b));
+      return { soort: 'centrum', tex: `Z${P(a, b)}, \\; k = ${tg(k)}, \\; P${P(x, y)}`, html: asRooster([[a, b, 'Z'], [x, y, 'P']]) + vraag("Bereken P'."), sleutel: `ce${k}${a}${b}${x}${y}`, antw: punt(X, Y),
         uitleg: [`P' = (${tg(a)} + ${tg(k)} \\cdot (${tg(x)} - ${h(a)}), \\; ${tg(b)} + ${tg(k)} \\cdot (${tg(y)} - ${h(b)}))`, `= (${tg(a)} + ${h(k * (x - a))}, \\; ${tg(b)} + ${h(k * (y - b))}) = ${P(X, Y)}`] }; } },
-    terug: { naam: 'Origineel uit het beeld', gen() { const k = kies([2, 3, -2, 4, -4]), x = nz(-5, 5), y = nz(-5, 5);
-      return { soort: 'terug', tex: `Z(0, 0), \\; k = ${tg(k)}, \\; P'${P(k * x, k * y)}`, html: vraag('Wat was het originele punt P?'), sleutel: `te${k}${x}${y}`, antw: punt(x, y, 'P'), uitleg: [`P = \\left(\\dfrac{${tg(k * x)}}{${tg(k)}}, \\; \\dfrac{${tg(k * y)}}{${tg(k)}}\\right) = ${P(x, y)}`] }; } },
+    terug: { naam: 'Origineel uit het beeld', gen() { let k, x, y; do { k = kies([2, 3, -2, 4, -4]); x = nz(-5, 5); y = nz(-5, 5); } while (!inR([k * x, k * y], 10));
+      return { soort: 'terug', tex: `Z(0, 0), \\; k = ${tg(k)}, \\; P'${P(k * x, k * y)}`, html: asRooster([[0, 0, 'Z'], [k * x, k * y, "P'"]]) + vraag('Wat was het originele punt P?'), sleutel: `te${k}${x}${y}`, antw: punt(x, y, 'P'), uitleg: [`P = \\left(\\dfrac{${tg(k * x)}}{${tg(k)}}, \\; \\dfrac{${tg(k * y)}}{${tg(k)}}\\right) = ${P(x, y)}`] }; } },
   },
   oefenMix: [['oorsprong', 3], ['centrum', 3], ['terug', 2]],
   test: [['oorsprong', 4], ['centrum', 4], ['terug', 2]], testSchudden: true,
@@ -193,8 +196,8 @@ const D6 = {
     afst: { naam: 'Uit de afstanden', gen() { const d = kies([2, 3, 4, 5, 6, 8]), k = kies([1.5, 2, 2.5, 3, 0.5, 0.25]) * kies([1, -1]), zelfde = k > 0;
       return { soort: 'afst', html: vraag(`|ZP| = ${d} cm en |ZP'| = ${kg(Math.abs(k) * d)} cm. P en P' liggen ${zelfde ? 'aan dezelfde kant van Z' : 'aan weerszijden van Z'}. Bepaal k.`), sleutel: `as${d}${k}`,
         antw: getal(k, { voor: 'k =' }), uitleg: [`|k| = \\dfrac{${tg(Math.abs(k) * d)}}{${d}} = ${tg(Math.abs(k))}`, `${zelfde ? '\\text{zelfde kant: } k > 0' : '\\text{weerszijden: } k < 0'} \\Rightarrow k = ${tg(k)}`] }; } },
-    coord: { naam: 'Uit de coördinaten', gen() { const k = kies([2, 3, -2, -3, 0.5, -1.5, 2.5]), x = nz(-4, 4) * 2, y = nz(-4, 4) * 2;
-      return { soort: 'coord', opdracht: 'Het centrum is de oorsprong.', tex: `P${P(x, y)} \\to P'${P(k * x, k * y)}`, html: vraag('Bepaal de factor k.'), sleutel: `co${k}${x}${y}`, antw: getal(k, { voor: 'k =' }), uitleg: [`k = \\dfrac{${tg(k * x)}}{${tg(x)}} = ${tg(k)}`] }; } },
+    coord: { naam: 'Uit de coördinaten', gen() { let k, x, y; do { k = kies([2, 3, -2, -3, 0.5, -1.5, 2.5]); x = nz(-4, 4) * 2; y = nz(-4, 4) * 2; } while (!inR([k * x, k * y], 10));
+      return { soort: 'coord', opdracht: 'Het centrum is de oorsprong.', tex: `P${P(x, y)} \\to P'${P(k * x, k * y)}`, html: asRooster([[0, 0, 'Z'], [x, y, 'P'], [k * x, k * y, "P'"]]) + vraag('Bepaal de factor k.'), sleutel: `co${k}${x}${y}`, antw: getal(k, { voor: 'k =' }), uitleg: [`k = \\dfrac{${tg(k * x)}}{${tg(x)}} = ${tg(k)}`] }; } },
     figuur: { naam: 'Uit een figuur en haar beeld', gen() { const a = kies([2, 3, 4, 5]), k = kies([2, 3, 1.5, 0.5]) * kies([1, -1]);
       return { soort: 'figuur', html: vraag(`Een driehoek heeft een zijde van ${a} cm. In het beeld is die zijde ${kg(Math.abs(k) * a)} cm, en het beeld ligt ${k > 0 ? 'aan dezelfde kant van Z (niet omgekeerd)' : 'omgekeerd, aan de andere kant van Z'}. Bepaal k.`), sleutel: `fi${a}${k}`,
         antw: getal(k, { voor: 'k =' }), uitleg: [`|k| = \\dfrac{${tg(Math.abs(k) * a)}}{${a}} = ${tg(Math.abs(k))}`, `k = ${tg(k)}`] }; } },
