@@ -67,6 +67,11 @@ const D1 = {
 };
 
 // beeld van een punt op een rooster (Z willekeurig, kleine getallen)
+const PR = '′';
+const beeld = (Z, k, Q) => [Z[0] + k * (Q[0] - Z[0]), Z[1] + k * (Q[1] - Z[1])];
+const inR = (v, r = 8) => v.every(c => Number.isInteger(c) && Math.abs(c) <= r);
+const CO_UITLEG = `<div class="kader"><div class="kader-titel">Zo teken je op het rooster</div>
+  <p>Kies boven het rooster wat je tekent. Een <b>punt</b> zet je met één klik op een roosterpunt. Een <b>rechte</b> teken je door twee punten van die rechte aan te klikken. Klik nog eens op een punt om het weg te halen.</p></div>`;
 function maakPZ(kopties) {
   for (;;) { const k = kies(kopties), Z = [rnd(-3, 3), rnd(-3, 3)], P = [Z[0] + nz(-3, 3), Z[1] + nz(-3, 3)], Q = [Z[0] + k * (P[0] - Z[0]), Z[1] + k * (P[1] - Z[1])];
     if ([...P, ...Q].every(v => Math.abs(v) <= 8 && Number.isInteger(v))) return { k, Z, P, Q }; }
@@ -77,9 +82,13 @@ const D2 = {
       <p>Teken de rechte $ZP$ en breng op die rechte het punt $P'$ aan met $|ZP'| = |k| \\cdot |ZP|$: aan dezelfde kant als $k > 0$, aan de andere kant als $k < 0$.</p>
       <p>Op een rooster gaat dat snel: van $Z$ naar $P$ ga je bv. 2 hokjes naar rechts en 1 omhoog. Bij $k = 3$ ga je van $Z$ uit <b>3 keer</b> zo ver: 6 naar rechts en 3 omhoog.</p></div>
     ${rooster({ x: [-2, 8], y: [-2, 5], punten: [[0, 0, 'Z', '#2e7d4f'], [2, 1, 'P'], [6, 3, "P'", '#e8772e']], lijnen: [[[0, 0], [7, 3.5]]] })}
-    <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k = -2$ ga je van $Z$ uit twee keer zo ver, maar in de <b>tegengestelde</b> richting: 4 naar links en 2 omlaag.</p></div>`,
+    <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k = -2$ ga je van $Z$ uit twee keer zo ver, maar in de <b>tegengestelde</b> richting: 4 naar links en 2 omlaag.</p></div>${CO_UITLEG}`,
   voorbeelden: [{ vraag: 'Bepaal de coördinaat van het beeld P′ van P bij de homothetie met centrum Z en factor k.', tex: "Z(1, 1), \\; P(3, 2), \\; k = -2", stappen: ['\\text{van } Z \\text{ naar } P: \\; 2 \\text{ naar rechts}, \\; 1 \\text{ omhoog}', '\\text{maal } -2: \\; 4 \\text{ naar links}, \\; 2 \\text{ omlaag}', "P' = (1 - 4, 1 - 2) = (-3, -1)"] }],
   soorten: {
+    construeer: { naam: 'Het beeld construeren op het rooster', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, 0.5, 1.5, -0.5]);
+      return { soort: 'construeer', opdracht: 'Construeer op het rooster.', html: vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Teken de rechte ZP en zet het beeld P${PR}.`), sleutel: `co${k}${Z}${Pp}`,
+        antw: { soort: 'constructie', x: [-8, 8], y: [-8, 8], e: 20, gegeven: { punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }, doelen: [{ type: 'rechte', naam: 'ZP', p: Z, q: Pp }, { type: 'punt', naam: 'P' + PR, x: Q[0], y: Q[1] }] },
+        uitleg: [`Z ${P(...Z)} \\to P ${P(...Pp)}: \; (${tg(Pp[0] - Z[0])}, ${tg(Pp[1] - Z[1])})`, `\\text{maal } ${h(k)}: \; (${tg(k * (Pp[0] - Z[0]))}, ${tg(k * (Pp[1] - Z[1]))})`, `P' = ${P(...Q)} \\text{ ligt op de rechte } ZP`] }; } },
     rooster: { naam: 'Beeld aflezen op een rooster', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, 0.5, 1.5].filter(Boolean));
       return { soort: 'rooster', opdracht: "Construeer het beeld P' en geef de coördinaat.", html: rooster({ x: [-8, 8], y: [-8, 8], e: 16, punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }) + vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Wat is P'?`), sleutel: `ro${k}${Z}${Pp}`,
         antw: punt(...Q), uitleg: [`Z ${P(...Z)} \\to P ${P(...Pp)}: \\; ${h(Pp[0] - Z[0])} \\text{ horizontaal}, \\; ${h(Pp[1] - Z[1])} \\text{ verticaal}`, `\\text{maal } ${h(k)}: \\; ${h(k * (Pp[0] - Z[0]))} \\text{ en } ${h(k * (Pp[1] - Z[1]))}`, `P' = ${P(...Q)}`] }; } },
@@ -91,8 +100,8 @@ const D2 = {
       return { soort: 'welkk', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: vraag("Welk punt is het beeld P'?"), sleutel: `wk${k}${Z}${Pp}`,
         antw: { soort: 'keuze', opties: schud(opts.map(o => ({ k: o, l: o }))), juist: P(...Q) }, uitleg: [`P' = ${P(...Q)}`] }; } },
   },
-  oefenMix: [['rooster', 3], ['stappen', 3], ['welkk', 2]],
-  test: [['rooster', 4], ['stappen', 4], ['welkk', 2]], testSchudden: true,
+  oefenMix: [['construeer', 3], ['rooster', 2], ['stappen', 2], ['welkk', 2]],
+  test: [['construeer', 3], ['rooster', 2], ['stappen', 3], ['welkk', 2]], testSchudden: true,
 };
 
 const D3 = {
@@ -100,7 +109,8 @@ const D3 = {
   theorie: `<div class="kader def"><div class="kader-titel">Eigenschappen</div>${EIG}</div>
     <div class="kader werk"><div class="kader-titel">Voorbeeld</div><p>Een rechthoek van 3 cm bij 2 cm (oppervlakte 6 cm²) wordt afgebeeld met $k = -3$.</p>
       <p class="midden">$\\text{zijden: } 3 \\cdot 3 = 9 \\text{ cm en } 3 \\cdot 2 = 6 \\text{ cm} \\qquad \\text{oppervlakte: } (-3)^2 \\cdot 6 = 54 \\text{ cm}^2$</p>
-      <p class="klein">Een <b>negatieve</b> factor: $|k| = 3$ bij afstanden, maar $k^2 = 9$ bij oppervlaktes is altijd positief.</p></div>`,
+      <p class="klein">Een <b>negatieve</b> factor: $|k| = 3$ bij afstanden, maar $k^2 = 9$ bij oppervlaktes is altijd positief.</p></div>
+    <div class="kader werk"><div class="kader-titel">Het beeld van een rechte</div><p>Neem twee punten $A$ en $B$ van de rechte $a$, construeer hun beelden $A'$ en $B'$ en teken de rechte $A'B'$. Die rechte $a'$ is evenwijdig met $a$.</p></div>${CO_UITLEG}`,
   voorbeelden: [{ vraag: 'Hoe lang is het beeld [A′B′] van [AB] bij een homothetie met factor k?', tex: '|AB| = 5 \\text{ cm}, \\; k = -2', stappen: ["|A'B'| = |-2| \\cdot 5 = 10 \\text{ cm}"] }],
   soorten: {
     lengte: { naam: 'Afstanden', gen() { const k = kies(KF.concat([4, -1.5])), d = kies([2, 3, 4, 5, 6, 8, 10]); return { soort: 'lengte', tex: `|AB| = ${d} \\text{ cm}, \\; k = ${tg(k)}`, html: vraag("Bereken |A'B'|."), sleutel: `le${k}${d}`,
@@ -109,11 +119,18 @@ const D3 = {
       antw: getal(k * k * A, { na: '\\text{ cm}^2' }), uitleg: [`k^2 \\cdot ${A} = ${h(k)}^2 \\cdot ${A} = ${tg(k * k)} \\cdot ${A} = ${tg(k * k * A)} \\text{ cm}^2`] }; } },
     hoek: { naam: 'Hoeken', gen() { const a = kies([35, 48, 60, 72, 90, 110]), k = kies(KF); return { soort: 'hoek', tex: `\\hat{A} = ${a}°, \\; k = ${tg(k)}`, html: vraag("Hoe groot is hoek A' in het beeld?"), sleutel: `ho${a}${k}`,
       antw: getal(a, { na: '°' }), uitleg: ['\\text{hoeken blijven behouden: het beeld is gelijkvormig}', `\\hat{A'} = ${a}°`] }; } },
+    beeldrechte: { naam: 'Het beeld van een rechte tekenen', gen() {
+      for (;;) { const k = kies([2, -1, -2, 3, 0.5, -0.5]), Z = [rnd(-2, 2), rnd(-2, 2)], A = [rnd(-4, 4), rnd(-4, 4)], B = [A[0] + nz(-3, 3), A[1] + nz(-3, 3)];
+        if ((B[0] - A[0]) * (Z[1] - A[1]) - (B[1] - A[1]) * (Z[0] - A[0]) === 0) continue; // a gaat niet door Z
+        const A2 = beeld(Z, k, A), B2 = beeld(Z, k, B); if (!inR([...A, ...B, ...A2, ...B2], 7)) continue;
+        return { soort: 'beeldrechte', opdracht: 'Construeer op het rooster.', html: vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Teken het beeld a${PR} van de rechte a.`), sleutel: `br${k}${Z}${A}${B}`,
+          antw: { soort: 'constructie', x: [-8, 8], y: [-8, 8], e: 20, gegeven: { punten: [[...Z, 'Z', '#2e7d4f'], [...A, 'A'], [...B, 'B']], lijnen: [[A, B, 'a']] }, doelen: [{ type: 'rechte', naam: 'a' + PR, p: A2, q: B2 }] },
+          uitleg: [`A' = ${P(...A2)}, \; B' = ${P(...B2)}`, `a' = A'B' \\text{ is evenwijdig met } a`] }; } } },
     eig: { naam: 'Juist of fout?', gen() { const L = [["Het beeld van een rechte is een evenwijdige rechte (of dezelfde als ze door Z gaat).", true], ["Bij k = 2 wordt de oppervlakte 2 keer zo groot.", false], ["Bij k = −3 worden afstanden 3 keer zo groot.", true], ["Een homothetie verandert de hoeken van een figuur.", false], ["Bij k = −2 wordt de oppervlakte 4 keer zo groot.", true], ["Het centrum Z wordt op zichzelf afgebeeld.", true]];
       const [t, w] = kies(L); return { soort: 'eig', html: vraag(t), sleutel: `ei${t}`, antw: tekstKeuze(['juist', 'fout'], w ? 'juist' : 'fout'), uitleg: [tx(w ? 'juist' : 'fout'), tx('Afstanden × |k|, oppervlaktes × k², hoeken blijven gelijk, rechten blijven evenwijdig.')] }; } },
   },
-  oefenMix: [['lengte', 2], ['opp', 2], ['hoek', 1], ['eig', 2]],
-  test: [['lengte', 3], ['opp', 3], ['hoek', 1], ['eig', 3]], testSchudden: true,
+  oefenMix: [['lengte', 2], ['opp', 2], ['hoek', 1], ['eig', 2], ['beeldrechte', 2]],
+  test: [['lengte', 2], ['opp', 3], ['hoek', 1], ['eig', 2], ['beeldrechte', 2]], testSchudden: true,
 };
 
 const D4 = {
@@ -121,9 +138,18 @@ const D4 = {
   theorie: `<div class="kader def"><div class="kader-titel">Werkwijze</div><p>Construeer het beeld van <b>elk hoekpunt</b> afzonderlijk en verbind de beeldpunten in dezelfde volgorde.</p></div>
     ${rooster({ x: [-1, 9], y: [-1, 7], punten: [[0, 0, 'Z', '#2e7d4f'], [2, 1, 'A'], [4, 1, 'B'], [2, 3, 'C'], [4, 2, "A'", '#e8772e'], [8, 2, "B'", '#e8772e'], [4, 6, "C'", '#e8772e']], veelhoeken: [[[[2, 1], [4, 1], [2, 3]], '#1c4e8a'], [[[4, 2], [8, 2], [4, 6]], '#e8772e', true]] })}
     <p class="klein midden">Driehoek $ABC$ met centrum $Z$ en $k = 2$: het beeld is twee keer zo groot en gelijkvormig, met evenwijdige zijden.</p>
-    <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k < 0$ ligt het beeld "omgekeerd" ten opzichte van $Z$: elke zijde is evenwijdig met de overeenkomstige zijde, maar in tegengestelde richting.</p></div>`,
+    <div class="kader eig"><div class="kader-titel">Negatieve factor</div><p>Bij $k < 0$ ligt het beeld "omgekeerd" ten opzichte van $Z$: elke zijde is evenwijdig met de overeenkomstige zijde, maar in tegengestelde richting.</p></div>${CO_UITLEG}<p class="klein">Zet de beelden van de drie hoekpunten: de driehoek wordt dan vanzelf getekend.</p>`,
   voorbeelden: [{ vraag: 'Bepaal het beeld van driehoek ABC bij de homothetie met centrum Z en factor k. Welke transformatie is dit?', tex: 'Z(0, 0), \\; A(1, 2), B(3, 2), C(1, 4), \\; k = -1', stappen: ["A'(-1, -2), \\; B'(-3, -2), \\; C'(-1, -4)", '\\text{puntspiegeling t.o.v. } Z'] }],
   soorten: {
+    figuur: { naam: 'Het beeld van een driehoek construeren', gen() {
+      for (;;) { const k = kies([2, -1, -2, 0.5, 3, -0.5]), Z = [rnd(-2, 2), rnd(-2, 2)], A = [rnd(-4, 3), rnd(-4, 3)], B = [A[0] + nz(1, 4), A[1] + rnd(-2, 2)], C = [A[0] + rnd(-1, 2), A[1] + nz(2, 4) * kies([1, -1])];
+        if ((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]) === 0) continue;
+        const [A2, B2, C2] = [A, B, C].map(Q => beeld(Z, k, Q)); if (!inR([...A, ...B, ...C, ...A2, ...B2, ...C2])) continue;
+        if ([A, B, C].some(Q => Q[0] === Z[0] && Q[1] === Z[1])) continue;
+        return { soort: 'figuur', opdracht: 'Construeer op het rooster.', html: vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Construeer het beeld A${PR}B${PR}C${PR} van driehoek ABC.`), sleutel: `fi${k}${Z}${A}${B}${C}`,
+          antw: { soort: 'constructie', x: [-8, 8], y: [-8, 8], e: 20, verbind: true, gegeven: { punten: [[...Z, 'Z', '#2e7d4f'], [...A, 'A'], [...B, 'B'], [...C, 'C']], veelhoeken: [[A, B, C]] },
+            doelen: [['A', A2], ['B', B2], ['C', C2]].map(([n, Q]) => ({ type: 'punt', naam: n + PR, x: Q[0], y: Q[1] })) },
+          uitleg: [`A' = ${P(...A2)}, \; B' = ${P(...B2)}, \; C' = ${P(...C2)}`, `\\text{de zijden van } A'B'C' \\text{ zijn evenwijdig met die van } ABC`] }; } } },
     hoekpunt: { naam: 'Beeld van een hoekpunt', gen() {
       for (;;) { const k = kies([2, -1, -2, 0.5]), Z = [0, 0], A = [nz(-3, 3), nz(-3, 3)], B = [A[0] + nz(1, 3), A[1]], C = [A[0], A[1] + nz(1, 3)], n = kies(['A', 'B', 'C']), Q = { A, B, C }[n], R = [k * Q[0], k * Q[1]];
         if (![...A, ...B, ...C].map(v => v * k).every(v => Math.abs(v) <= 8 && Number.isInteger(v))) continue;
@@ -136,8 +162,8 @@ const D4 = {
     ligging: { naam: 'Hoe ligt het beeld?', gen() { const k = kies([2, 3, -2, -0.5, 0.5, -1]); const j = k > 0 ? 'aan dezelfde kant van Z, niet omgekeerd' : 'aan de andere kant van Z, omgekeerd';
       return { soort: 'ligging', html: vraag(`Een driehoek wordt afgebeeld met k = ${kg(k)}. Hoe ligt het beeld?`), sleutel: `li${k}`, antw: tekstKeuze(['aan dezelfde kant van Z, niet omgekeerd', 'aan de andere kant van Z, omgekeerd'], j), uitleg: [`k ${k > 0 ? '> 0' : '< 0'}`, tx(j)] }; } },
   },
-  oefenMix: [['hoekpunt', 3], ['omtrek', 2], ['ligging', 1]],
-  test: [['hoekpunt', 5], ['omtrek', 3], ['ligging', 2]], testSchudden: true,
+  oefenMix: [['figuur', 3], ['hoekpunt', 2], ['omtrek', 2], ['ligging', 1]],
+  test: [['figuur', 3], ['hoekpunt', 2], ['omtrek', 3], ['ligging', 2]], testSchudden: true,
 };
 
 const D5 = {
@@ -207,8 +233,8 @@ const D8 = {
   nr: 8, titel: 'Eindtest homothetie', kort: 'Alles door elkaar.', rekenmachine: true,
   theorie: `<div class="kader"><div class="kader-titel">Alles samen</div><p>In deze eindtest komen alle soorten vragen door elkaar. Herhaal gerust de theorie van een vorig deel.</p></div>${DEF}<div class="kader def"><div class="kader-titel">Eigenschappen</div>${EIG}</div>`,
   voorbeelden: [],
-  soorten: { e1: mix(D1, 'kant', 'Dezelfde of andere kant'), e2: mix(D1, 'afstand', 'Afstand tot Z'), e3: mix(D2, 'rooster', 'Beeld op een rooster'), e4: mix(D3, 'lengte', 'Afstanden'), e5: mix(D3, 'opp', 'Oppervlaktes'),
-    e6: mix(D4, 'hoekpunt', 'Beeld van een figuur'), e7: mix(D5, 'oorsprong', 'Coördinaten, Z = O'), e8: mix(D5, 'centrum', 'Coördinaten, Z(a, b)'), e9: mix(D6, 'coord', 'Factor bepalen'), e10: mix(D7, 'kaart', 'Schaal') },
+  soorten: { e1: mix(D1, 'kant', 'Dezelfde of andere kant'), e2: mix(D1, 'afstand', 'Afstand tot Z'), e3: mix(D2, 'construeer', 'Beeld construeren op het rooster'), e4: mix(D3, 'lengte', 'Afstanden'), e5: mix(D3, 'opp', 'Oppervlaktes'),
+    e6: mix(D4, 'figuur', 'Beeld van een driehoek construeren'), e7: mix(D5, 'oorsprong', 'Coördinaten, Z = O'), e8: mix(D5, 'centrum', 'Coördinaten, Z(a, b)'), e9: mix(D6, 'coord', 'Factor bepalen'), e10: mix(D7, 'kaart', 'Schaal') },
   oefenMix: [['e1', 1], ['e2', 1], ['e3', 1], ['e4', 1], ['e5', 1], ['e6', 1], ['e7', 1], ['e8', 1], ['e9', 1], ['e10', 1]],
   test: [['e1', 1], ['e2', 1], ['e3', 1], ['e4', 1], ['e5', 1], ['e6', 1], ['e7', 1], ['e8', 1], ['e9', 1], ['e10', 1]], testSchudden: true,
 };

@@ -23,6 +23,8 @@
 //                regel 'eenterm':  m·letter = n met n/m = waarde (m ≠ ±1 tenzij m0 = ±1)
 //   combistap    {v1:{a,b,c}, v2:{a,b,c}, letter, ander}       combinatie: factoren, beide nieuwe vergelijkingen en de som
 //   schema       {xn, yn, x:[tex], y:[tekst | {juist}], opties:['+','−'] | ['↗','↘']}   teken- of verloopschema: de leerling klikt in elk open vakje een symbool aan
+//   constructie  {x:[X0,X1], y:[Y0,Y1], gegeven:{punten,lijnen,veelhoeken}, doelen:[{type:'punt',naam,x,y} | {type:'rechte',naam,p,q}], verbind}
+//                op een rooster punten zetten en rechten tekenen (constructies, bv. homothetie)
 const Antwoord = (() => {
   const esc = W.esc, T = (s) => W.tex(s);
   // ---------- breuken t/n (gehele teller en noemer)
@@ -211,6 +213,7 @@ const Antwoord = (() => {
     if (a.soort === 'keuze') return { keuze: null };
     if (a.soort === 'vakjes') return { vakjes: a.velden.map(() => '') };
     if (a.soort === 'schema') return { cel: schemaJuist(a).map(() => null) };
+    if (a.soort === 'constructie') return { items: a.doelen.map(d => d.type === 'punt' ? null : []), actief: 0 };
     if (a.soort === 'delen') return { delen: a.delen.map(d => leeg(d.antw)) };
     if (a.soort === 'V' || a.soort === 'Vmeer') return { invoer: '', speciaal: null };
     if (a.soort === 'teken') return { punten: a.rechten.map(() => []), actief: 0 };
@@ -245,6 +248,59 @@ const Antwoord = (() => {
     const l = lezing(a, invoer);
     if (!l || l.leeg) return '<span class="klein">Je antwoord verschijnt hier.</span>';
     return l.tex ? `<span class="klein">Gelezen als:</span> ${T(l.tex)}` : `<span class="klein fouttekst">${esc(l.fout)}</span>`;
+  }
+
+  // ---------- constructierooster (soort 'constructie'): punten zetten en rechten tekenen
+  const CO_GEG = '#1c4e8a', CO_LL = '#e8772e', CO_JUIST = '#2e7d4f';
+  function coSVG(a, w, uit, toonJuist) {
+    const [X0, X1] = a.x || [-8, 8], [Y0, Y1] = a.y || [-8, 8], sc = a.e || 22, m = 18, B = (X1 - X0) * sc, H = (Y1 - Y0) * sc;
+    const X = (x) => m + (x - X0) * sc, Y = (y) => m + (Y1 - y) * sc;
+    let g = '';
+    for (let k = X0; k <= X1; k++) g += `<line x1="${X(k)}" y1="${Y(Y0)}" x2="${X(k)}" y2="${Y(Y1)}" stroke="#e3e7ee"/>`;
+    for (let k = Y0; k <= Y1; k++) g += `<line x1="${X(X0)}" y1="${Y(k)}" x2="${X(X1)}" y2="${Y(k)}" stroke="#e3e7ee"/>`;
+    if (a.assen !== false) {
+      g += `<line x1="${X(X0)}" y1="${Y(0)}" x2="${X(X1)}" y2="${Y(0)}" stroke="#1f2733" stroke-width="1.2"/><line x1="${X(0)}" y1="${Y(Y0)}" x2="${X(0)}" y2="${Y(Y1)}" stroke="#1f2733" stroke-width="1.2"/>`;
+      for (let k = X0 + 1; k < X1; k++) if (k && k % 2 === 0) g += `<text x="${X(k)}" y="${Y(0) + 12}" font-size="9" text-anchor="middle" fill="#555">${k < 0 ? '−' + (-k) : k}</text>`;
+      for (let k = Y0 + 1; k < Y1; k++) if (k && k % 2 === 0) g += `<text x="${X(0) - 4}" y="${Y(k) + 3}" font-size="9" text-anchor="end" fill="#555">${k < 0 ? '−' + (-k) : k}</text>`;
+    }
+    const rechte = (p, q, kl, extra = '') => { const dx = q[0] - p[0], dy = q[1] - p[1]; if (!dx && !dy) return ''; const t = 100;
+      return `<line x1="${X(p[0] - dx * t)}" y1="${Y(p[1] - dy * t)}" x2="${X(p[0] + dx * t)}" y2="${Y(p[1] + dy * t)}" stroke="${kl}" stroke-width="2" ${extra}/>`; };
+    const pt = (x, y, n, kl, r = 4.5) => `<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${kl}" stroke="#fff" stroke-width="1.2"/>${n ? `<text x="${X(x) + 7}" y="${Y(y) - 7}" font-size="13" font-weight="bold" font-style="italic" fill="${kl}">${esc(n)}</text>` : ''}`;
+    const G = a.gegeven || {};
+    let lagen = '';
+    for (const v of G.veelhoeken || []) lagen += `<polygon points="${v.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}" fill="${CO_GEG}1a" stroke="${CO_GEG}" stroke-width="2"/>`;
+    for (const [p, q, n] of G.lijnen || []) { lagen += rechte(p, q, '#7a8b99', 'stroke-width="1.6"'); if (n) lagen += `<text x="${X(q[0]) + 6}" y="${Y(q[1]) + 14}" font-size="13" font-style="italic" font-weight="bold" fill="#7a8b99">${esc(n)}</text>`; }
+    // juiste oplossing (enkel bij nakijken)
+    if (toonJuist) {
+      const jp = a.doelen.filter(d => d.type === 'punt');
+      if (a.verbind && jp.length > 2) lagen += `<polygon points="${jp.map(d => `${X(d.x)},${Y(d.y)}`).join(' ')}" fill="none" stroke="${CO_JUIST}" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+      a.doelen.forEach(d => { if (d.type === 'rechte') lagen += rechte(d.p, d.q, CO_JUIST, 'stroke-dasharray="6 5" stroke-width="1.6"'); });
+    }
+    // werk van de leerling
+    if (w) {
+      const gezet = a.doelen.map((d, i) => d.type === 'punt' ? w.items[i] : null);
+      if (a.verbind && gezet.filter(Boolean).length > 2 && gezet.every((p, i) => p || a.doelen[i].type !== 'punt')) lagen += `<polygon points="${gezet.filter(Boolean).map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}" fill="${CO_LL}1a" stroke="${CO_LL}" stroke-width="2" stroke-dasharray="7 4"/>`;
+      a.doelen.forEach((d, i) => { if (d.type === 'rechte' && w.items[i].length === 2) lagen += rechte(w.items[i][0], w.items[i][1], CO_LL); });
+    }
+    for (const [x, y, n, kl] of G.punten || []) lagen += pt(x, y, n, kl || CO_GEG);
+    if (toonJuist) a.doelen.forEach(d => { if (d.type === 'punt') lagen += pt(d.x, d.y, w ? '' : d.naam, CO_JUIST, w ? 3.5 : 4.5); });
+    if (w) a.doelen.forEach((d, i) => { if (d.type === 'punt' && w.items[i]) lagen += pt(...w.items[i], d.naam, CO_LL); if (d.type === 'rechte') w.items[i].forEach(p => { lagen += pt(...p, '', CO_LL, 3.5); }); });
+    const idc = 'coclip' + Math.random().toString(36).slice(2, 8);
+    return `<svg viewBox="0 0 ${B + 2 * m} ${H + 2 * m}" width="${B + 2 * m}" height="${H + 2 * m}" style="max-width:100%;height:auto;touch-action:manipulation;${uit ? '' : 'cursor:crosshair'};font-family:Verdana,sans-serif" data-x0="${X0}" data-y1="${Y1}" data-sc="${sc}" data-m="${m}" data-b="${B + 2 * m}" data-xmax="${X1}" data-ymin="${Y0}">
+      <defs><clipPath id="${idc}"><rect x="${m}" y="${m}" width="${B}" height="${H}"/></clipPath></defs><g clip-path="url(#${idc})">${g}${lagen}</g></svg>`;
+  }
+  const coLabel = (d) => d.type === 'punt' ? `punt ${d.naam}` : `rechte ${d.naam}`;
+  function nakijkCo(a, w) {
+    const leeg = a.doelen.map((d, i) => d.type === 'punt' ? !w.items[i] : w.items[i].length < 2);
+    if (leeg.some(Boolean)) return { status: 'leeg', bericht: `Teken nog: ${a.doelen.filter((d, i) => leeg[i]).map(coLabel).join(', ')}.` };
+    const fout = a.doelen.filter((d, i) => {
+      const v = w.items[i];
+      if (d.type === 'punt') return v[0] !== d.x || v[1] !== d.y;
+      const [p, q] = v; if (p[0] === q[0] && p[1] === q[1]) return true;
+      const op = (r) => (d.q[0] - d.p[0]) * (r[1] - d.p[1]) - (d.q[1] - d.p[1]) * (r[0] - d.p[0]) === 0;
+      return !(op(p) && op(q));
+    });
+    return fout.length ? { status: 'fout', bericht: `Niet juist: ${fout.map(coLabel).join(', ')}.` } : { status: 'juist' };
   }
 
   // ---------- teken-/verloopschema (soort 'schema')
@@ -309,6 +365,11 @@ const Antwoord = (() => {
       return `<div class="tekenrooster" id="${id}">${uit ? '' : `<div class="tk-legende">${a.rechten.map((r, i) => `<button type="button" class="keuze tk-r ${(w.actief || 0) === i ? 'aan' : ''}" data-tid="${id}" data-r="${i}" style="border-color:${TK_KLEUR[i]}"><span style="color:${TK_KLEUR[i]}">●</span> ${T(r.tex)}</button>`).join('')}</div>
         <p class="klein">Kies een rechte en klik twee punten aan. Klik op een punt om het weg te halen.</p>`}
         <div class="tk-svg" id="${id}-svg">${tekenSVG(a, w, uit)}</div></div>`;
+    }
+    if (a.soort === 'constructie') {
+      return `<div class="tekenrooster corooster" id="${id}">${uit ? '' : `<div class="tk-legende">${a.doelen.map((d, i) => `<button type="button" class="keuze co-d ${(w.actief || 0) === i ? 'aan' : ''}" data-cid="${id}" data-d="${i}"><span style="color:${CO_LL}">${d.type === 'punt' ? '●' : '╱'}</span> ${esc(coLabel(d))}</button>`).join('')}</div>
+        <p class="klein">Kies wat je tekent. Een punt: klik één keer op het rooster. Een rechte: klik twee punten van die rechte aan. Klik op een punt om het weg te halen.</p>`}
+        <div class="tk-svg" id="${id}-svg">${coSVG(a, w, uit, false)}</div></div>`;
     }
     if (a.soort === 'vector') return VEC.html(id, a, w, uit);
     if (a.soort === 'rekenblad') return RB.html(id, a, w, uit);
@@ -526,6 +587,32 @@ const Antwoord = (() => {
         plek.forEach(([k, i]) => { const el = document.getElementById(`${id}-${k}${i ?? ''}`); if (el) velden.push({ el, zet: (v) => { if (i === undefined) w[k] = v; else w[k][i] = v; }, a: {} }); });
         return;
       }
+      if (a.soort === 'constructie') {
+        const box = document.getElementById(`${id}-svg`); if (!box) return;
+        const knoppen = () => document.querySelectorAll(`button.co-d[data-cid="${id}"]`);
+        const kies = (i) => { w.actief = i; knoppen().forEach(x => x.classList.toggle('aan', +x.dataset.d === i)); };
+        knoppen().forEach(b => { b.onclick = () => kies(+b.dataset.d); });
+        box.onclick = (e) => {
+          const svg = box.querySelector('svg'); if (!svg) return;
+          const r = svg.getBoundingClientRect(), f = +svg.dataset.b / r.width, sc = +svg.dataset.sc, m = +svg.dataset.m;
+          const x = Math.round(((e.clientX - r.left) * f - m) / sc + +svg.dataset.x0), y = Math.round(+svg.dataset.y1 - ((e.clientY - r.top) * f - m) / sc);
+          if (x < +svg.dataset.x0 || x > +svg.dataset.xmax || y < +svg.dataset.ymin || y > +svg.dataset.y1) return;
+          let weg = false;
+          a.doelen.forEach((d, i) => {
+            if (d.type === 'punt') { if (w.items[i] && w.items[i][0] === x && w.items[i][1] === y && i === (w.actief || 0)) { w.items[i] = null; weg = true; } }
+            else { const j = w.items[i].findIndex(p => p[0] === x && p[1] === y); if (j >= 0 && i === (w.actief || 0)) { w.items[i].splice(j, 1); weg = true; } }
+          });
+          if (!weg) {
+            const i = w.actief || 0, d = a.doelen[i];
+            if (d.type === 'punt') w.items[i] = [x, y];
+            else { w.items[i].push([x, y]); if (w.items[i].length > 2) w.items[i].shift(); }
+            const klaar = d.type === 'punt' || w.items[i].length === 2;
+            if (klaar) { const v = a.doelen.findIndex((dd, j) => dd.type === 'punt' ? !w.items[j] : w.items[j].length < 2); if (v >= 0) kies(v); }
+          }
+          box.innerHTML = coSVG(a, w, false, false); opts.bijWijziging && opts.bijWijziging();
+        };
+        return;
+      }
       if (a.soort === 'vector') { VEC.koppel(id, a, w, opts); return; }
       if (a.soort === 'rekenblad') { RB.koppel(id, a, w, opts); return; }
       if (a.soort === 'wt') { LG.wtKoppel(id, a, w, opts); return; }
@@ -584,7 +671,7 @@ const Antwoord = (() => {
     if (a.soort === 'keuze' || a.soort === 'schema') return;
     if (a.soort === 'delen') return a.delen.forEach((d, i) => lees(`${id}-d${i}`, d.antw, w.delen[i]));
     if (a.soort === 'vakjes') return a.velden.forEach((_, i) => { const el = document.getElementById(`${id}-${i}`); if (el) w.vakjes[i] = el.value; });
-    if (a.soort === 'teken' || a.soort === 'wt' || a.soort === 'schakeling' || a.soort === 'vector') return;
+    if (a.soort === 'teken' || a.soort === 'wt' || a.soort === 'schakeling' || a.soort === 'vector' || a.soort === 'constructie') return;
     if (a.soort === 'rekenblad') { (a.rijen || []).forEach((_, i) => { const el = document.getElementById(`${id}-c${i}`); if (el) w.cellen[i] = el.value; }); return; }
     if (a.soort === 'combi') { ['p', 'q'].forEach(k => { const el = document.getElementById(`${id}-${k}`); if (el) w[k] = el.value; }); return; }
     if (a.soort === 'vgl') { ['L', 'R'].forEach(k => { const el = document.getElementById(`${id}-${k}`); if (el) w[k] = waarde(el); }); return; }
@@ -600,6 +687,7 @@ const Antwoord = (() => {
     if (a.soort === 'keuze') return w.keuze !== null && w.keuze !== undefined;
     if (a.soort === 'vakjes') return w.vakjes.every(x => String(x).trim());
     if (a.soort === 'schema') return (w.cel || []).every(x => x);
+    if (a.soort === 'constructie') return a.doelen.every((d, i) => d.type === 'punt' ? !!w.items[i] : w.items[i].length === 2);
     if (a.soort === 'delen') return a.delen.every((d, i) => isIngevuld(d.antw, w.delen[i]));
     if (a.soort === 'V' || a.soort === 'Vmeer') return !!w.speciaal || !!String(w.invoer || '').trim();
     if (a.soort === 'teken') return a.parabool ? w.punten[0].length >= (a.parabool.n || 5) : w.punten.every(ps => ps.length === 2);
@@ -691,6 +779,7 @@ const Antwoord = (() => {
       case 'verzameling': return VZ.controleer(w.invoer, a);
       case 'breuk': return nakijkBreuk(a, w.invoer);
       case 'teken': return nakijkTeken(a, w);
+      case 'constructie': return nakijkCo(a, w);
       case 'vector': return VEC.nakijk(a, w);
       case 'rekenblad': return RB.nakijk(a, w);
       case 'wt': return LG.wtNakijk(a, w);
@@ -786,6 +875,7 @@ const Antwoord = (() => {
     if (a.soort === 'delen') return a.delen.map(d => `${d.html ? d.label : T(d.label)} ${juistHTML(d.antw)}`).join(' &nbsp;·&nbsp; ');
     if (a.soort === 'vector') return VEC.juistHTML(a);
     if (a.soort === 'schema') return schemaTabel(a, schemaJuist(a));
+    if (a.soort === 'constructie') return `<div class="tk-svg">${coSVG(a, null, true, true)}</div>`;
     if (a.soort === 'rekenblad') return RB.juistHTML(a);
     if (a.soort === 'schakeling' && a.boom !== undefined) return `${T(a.tex)}<div class="lg-figuur" style="max-width:420px;margin:4px auto">${LG.vastSVG(a, a.boom)}</div>`;
     return T(juistTex(a));
@@ -796,6 +886,7 @@ const Antwoord = (() => {
     if (a.soort === 'delen') return a.delen.map(d => `${W.platteTekst(d.label)} ${juistTekst(d.antw)}`).join(' · ');
     if (a.soort === 'vector') return VEC.juistTekst(a);
     if (a.soort === 'schema') return schemaJuist(a).join(' | ');
+    if (a.soort === 'constructie') return a.doelen.map(d => d.type === 'punt' ? `${d.naam}(${d.x}, ${d.y})` : `rechte ${d.naam} door (${d.p[0]}, ${d.p[1]}) en (${d.q[0]}, ${d.q[1]})`).join(' · ');
     if (a.soort === 'rekenblad') return RB.juistTekst(a);
     return W.platteTekst(juistTex(a));
   }
@@ -822,6 +913,7 @@ const Antwoord = (() => {
     if (a.soort === 'schakeling') return { tekst: `${a.uitgang} = ${LG.functieVan(a, w)}`, tex: null };
     if (a.soort === 'vector') return VEC.gegeven(a, w);
     if (a.soort === 'schema') return { tekst: (w.cel || []).map(x => x || '…').join(' | '), html: schemaTabel(a, w.cel || []) };
+    if (a.soort === 'constructie') return { tekst: a.doelen.map((d, i) => d.type === 'punt' ? `${d.naam}${w.items[i] ? `(${w.items[i][0]}, ${w.items[i][1]})` : ' —'}` : `${d.naam}: ${w.items[i].map(p => `(${p[0]}, ${p[1]})`).join(' ') || '—'}`).join(' · '), html: `<div class="tk-svg">${coSVG(a, w, true, true)}</div>` };
     if (a.soort === 'rekenblad') return RB.gegeven(a, w);
     if (a.soort === 'teken') return { tekst: w.punten.map((ps, i) => `${a.parabool ? 'punten' : 'rechte ' + (i + 1)}: ${ps.map(p => `(${p[0]}, ${p[1]})`).join(' ') || '—'}`).join(' · '), tex: null };
     if (a.soort === 'combi') return { tekst: `vgl. 1 · ${w.p || '…'} en vgl. 2 · ${w.q || '…'}`, tex: null };

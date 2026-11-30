@@ -213,3 +213,6 @@ header.balk .auteur-foto { width: 38px; height: 38px; border-radius: 50%; backgr
 .tabel.schema-invul td.sch-streep { min-width: 14px; padding: 0 2px; font-weight: bold; font-size: 22px; }
 .tabel.schema-invul td.sch-open { white-space: nowrap; }
 .tabel.schema-invul .keuze.sch-k { min-width: 34px; padding: 3px 8px; margin: 2px; font-size: 18px; line-height: 1.1; }
+/* constructierooster (antwoordsoort 'constructie') */
+.corooster .tk-svg { width: 100%; display: flex; justify-content: center; }
+.corooster .tk-svg svg { max-width: 420px; width: 100%; }
