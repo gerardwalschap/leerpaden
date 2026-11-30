@@ -68,7 +68,7 @@ const D1 = {
     <div class="kader eig"><div class="kader-titel">Recht of omgekeerd evenredig?</div>
       <p>Recht evenredig ($y = ax$): het <b>quotiënt</b> $y : x$ is constant. Omgekeerd evenredig ($y = \\frac{c}{x}$): het <b>product</b> $x \\cdot y$ is constant.</p></div>`,
   voorbeelden: [
-    { tex: '\\begin{array}{c|ccc} x & 2 & 4 & 8 \\\\ \\hline y & 12 & 6 & 3 \\end{array}', stappen: ['2 \\cdot 12 = 24, \\; 4 \\cdot 6 = 24, \\; 8 \\cdot 3 = 24', '\\text{het product is constant: omgekeerd evenredig met } c = 24'] },
+    { vraag: 'Is het verband tussen x en y omgekeerd evenredig? Bepaal zo ja de evenredigheidsfactor c.', tex: '\\begin{array}{c|ccc} x & 2 & 4 & 8 \\\\ \\hline y & 12 & 6 & 3 \\end{array}', stappen: ['2 \\cdot 12 = 24, \\; 4 \\cdot 6 = 24, \\; 8 \\cdot 3 = 24', '\\text{het product is constant: omgekeerd evenredig met } c = 24'] },
   ],
   soorten: {
     herken: { naam: 'Omgekeerd evenredig of niet?', gen() {
@@ -109,8 +109,8 @@ const D2 = {
     ${hyperbool([6], { punten: [[1, 6], [2, 3], [3, 2], [6, 1], [-2, -3]] })}
     <div class="kader eig"><div class="kader-titel">De hyperbool</div><p>De grafiek bestaat uit <b>twee gescheiden takken</b>. Ze nadert de $x$-as en de $y$-as, maar raakt ze nooit.</p></div>`,
   voorbeelden: [
-    { tex: 'f(x) = \\dfrac{16}{x}, \\; f(-4) = ?', stappen: ['f(-4) = \\dfrac{16}{-4} = -4'] },
-    { tex: 'f(x) = \\dfrac{12}{x}: \\text{ voor welke } x \\text{ is } f(x) = 3?', stappen: ['\\dfrac{12}{x} = 3 \\Rightarrow x = \\dfrac{12}{3} = 4'] },
+    { vraag: 'Bereken f(−4).', tex: 'f(x) = \\dfrac{16}{x}', stappen: ['f(-4) = \\dfrac{16}{-4} = -4'] },
+    { vraag: 'Voor welke x is f(x) = 3?', tex: 'f(x) = \\dfrac{12}{x}', stappen: ['\\dfrac{12}{x} = 3 \\Rightarrow x = \\dfrac{12}{3} = 4'] },
   ],
   soorten: {
     waarde: { naam: 'Functiewaarde berekenen', gen() {
@@ -144,8 +144,8 @@ const D3 = {
       <p>Hoe <b>groter</b> $|c|$, hoe <b>verder</b> de takken van de oorsprong liggen. Hoe kleiner $|c|$, hoe dichter bij de oorsprong (en dus ook dichter bij de assen).</p></div>
     ${hyperbool([1, 4, 12], { namen: ['c = 1', 'c = 4', 'c = 12'] })}`,
   voorbeelden: [
-    { tex: 'f(x) = -\\dfrac{7}{x}', stappen: ['c = -7 < 0', '\\text{de takken liggen in kwadrant II en IV}'] },
-    { tex: 'f(x) = \\dfrac{2}{x} \\text{ en } g(x) = \\dfrac{10}{x}', stappen: ['|2| < |10|', '\\text{de takken van } f \\text{ liggen dichter bij de oorsprong}'] },
+    { vraag: 'In welke kwadranten liggen de takken van de grafiek?', tex: 'f(x) = -\\dfrac{7}{x}', stappen: ['c = -7 < 0', '\\text{de takken liggen in kwadrant II en IV}'] },
+    { vraag: 'Van welke functie liggen de takken het dichtst bij de oorsprong?', tex: 'f(x) = \\dfrac{2}{x} \\text{ en } g(x) = \\dfrac{10}{x}', stappen: ['|2| < |10|', '\\text{de takken van } f \\text{ liggen dichter bij de oorsprong}'] },
   ],
   soorten: {
     kwadrant: { naam: 'In welke kwadranten?', gen() {
@@ -180,7 +180,7 @@ const D4 = {
       <p>$f(x) = \\frac{c}{x}$ kan nooit 0 worden (een breuk met teller $c \\neq 0$ is nooit 0): het <b>bereik</b> is ook $\\mathbb{R}_0$.</p></div>
     <div class="kader def"><div class="kader-titel">Nulwaarden</div>
       <p>$f(x) = \\frac{c}{x}$ heeft <b>geen nulwaarden</b>: $\\frac{c}{x} = 0$ heeft geen oplossing, want een breuk is enkel 0 als de teller 0 is, en $c \\neq 0$.</p></div>`,
-  voorbeelden: [{ tex: 'f(x) = \\dfrac{9}{x}', stappen: ['\\text{dom } f = \\mathbb{R}_0', '\\text{ber } f = \\mathbb{R}_0', '\\text{geen nulwaarden}'] }],
+  voorbeelden: [{ vraag: 'Bepaal het domein, het bereik en de nulwaarden van f.', tex: 'f(x) = \\dfrac{9}{x}', stappen: ['\\text{dom } f = \\mathbb{R}_0', '\\text{ber } f = \\mathbb{R}_0', '\\text{geen nulwaarden}'] }],
   soorten: {
     domein: { naam: 'Domein', gen() { const c = kiesC(); return { soort: 'domein', tex: ftex(c), html: vraag('Wat is het domein van f?'), sleutel: `do${c}`, antw: texKeuze(VERZ.map(v => `\\text{dom } f = ${v}`), '\\text{dom } f = \\mathbb{R}_0'), uitleg: ['x = 0 \\text{ mag niet (delen door 0)}', '\\text{dom } f = \\mathbb{R}_0'] }; } },
     bereik: { naam: 'Bereik', gen() { const c = kiesC(); return { soort: 'bereik', tex: ftex(c), html: vraag('Wat is het bereik van f?'), sleutel: `be${c}`, antw: texKeuze(VERZ.map(v => `\\text{ber } f = ${v}`), '\\text{ber } f = \\mathbb{R}_0'), uitleg: [`\\dfrac{${tg(c)}}{x} \\text{ wordt nooit 0}`, '\\text{ber } f = \\mathbb{R}_0'] }; } },
@@ -222,8 +222,8 @@ const D5 = {
     <div class="kader eig"><div class="kader-titel">Afnemende stijging/daling</div>
       <p>Hoe verder $x$ van 0, hoe trager $f(x)$ verandert: de daling/stijging is <b>afnemend</b>. Bij een tweedegraadsfunctie was dat net toenemend.</p></div>`,
   voorbeelden: [
-    { html: `<p class="midden">$f(x) = -\\dfrac{2}{x}$ &nbsp; ($c = -2 < 0$)</p><p>Tekenschema:</p>${vastSchema(tekens(-2))}<p>Verloopschema:</p>${vastSchema(pijlen(-2))}`,
-      stappen: [TEKENCONCL(-2), VERLOOPCONCL(-2)] },
+    { vraag: 'Stel het tekenschema en het verloopschema op en schrijf telkens de conclusie.', tex: 'f(x) = -\\dfrac{2}{x}',
+      stappen: [{ html: `<p>$c = -2 < 0$. Tekenschema:</p>${vastSchema(tekens(-2))}` }, TEKENCONCL(-2), { html: `<p>Verloopschema:</p>${vastSchema(pijlen(-2))}` }, VERLOOPCONCL(-2)] },
   ],
   soorten: {
     teken: { naam: 'Positief of negatief?', gen() { const c = kiesC(), a = nz(-9, 9), pos = c / a > 0; return { soort: 'teken', tex: `${ftex(c)}, \\quad x = ${tg(a)}`, html: vraag(`Is f(${kg(a)}) positief of negatief?`), sleutel: `te${c}${a}`,
@@ -240,7 +240,7 @@ const D5 = {
         antw: { soort: 'delen', delen: [
           { label: '\\text{verloopschema:}', antw: invulSchema(pijlen(c), [OP, NEER]) },
           { label: '\\text{conclusie:}', antw: tekstKeuze(Object.values(STIJG), j) }] },
-        uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0: \; \\searrow \; | \; \\searrow' : '< 0: \; \\nearrow \; | \; \\nearrow'}`, VERLOOPCONCL(c)] }; } },
+        uitleg: [`c = ${tg(c)} ${c > 0 ? '> 0: \\; \\searrow \\; | \\; \\searrow' : '< 0: \\; \\nearrow \\; | \\; \\nearrow'}`, VERLOOPCONCL(c)] }; } },
     afname: { naam: 'Toenemend of afnemend?', gen() { const c = kies([12, 24, 36, -12, -24]), [a, b, d] = [1, 2, 3];
       const v1 = c / b - c / a, v2 = c / d - c / b;
       return { soort: 'afname', tex: ftex(c), html: vraag(`f verandert van x = 1 naar x = 2 met ${kg(v1)}, en van x = 2 naar x = 3 met ${kg(W.rond(v2, 2))}. Is de ${c > 0 ? 'daling' : 'stijging'} toenemend of afnemend?`), sleutel: `af${c}`,
@@ -258,7 +258,7 @@ const D6 = {
     <div class="kader def"><div class="kader-titel">Asymptoten</div>
       <p>Komt $x$ dichter bij 0, dan wordt $|f(x)|$ onbeperkt groot: de grafiek nadert de rechte $x = 0$ (de $y$-as). Dat is de <b>verticale asymptoot</b>.</p>
       <p>Wordt $|x|$ onbeperkt groot, dan komt $f(x)$ steeds dichter bij 0: de grafiek nadert de rechte $y = 0$ (de $x$-as). Dat is de <b>horizontale asymptoot</b>.</p></div>`,
-  voorbeelden: [{ tex: 'f(x) = \\dfrac{6}{x}: \\; f(2) = 3', stappen: ['f(-2) = -f(2) = -3', '(2, 3) \\text{ en } (-2, -3) \\text{ liggen op de grafiek}'] }],
+  voorbeelden: [{ vraag: 'Bepaal f(−2) zonder de formule in te vullen. Welke twee punten liggen dus zeker op de grafiek?', tex: 'f(x) = \\dfrac{6}{x}: \\; f(2) = 3', stappen: ['f(-2) = -f(2) = -3', '(2, 3) \\text{ en } (-2, -3) \\text{ liggen op de grafiek}'] }],
   soorten: {
     sym: { naam: 'Puntsymmetrie gebruiken', gen() { const c = kiesC(), a = kies(deler(Math.abs(c))); return { soort: 'sym', tex: `${ftex(c)}: \\; f(${a}) = ${tg(c / a)}`, html: vraag(`Bepaal f(−${a}) zonder de formule in te vullen.`), sleutel: `sy${c}${a}`,
       antw: getal(-c / a, { voor: `f(−${a}) =` }), uitleg: [`f(-${a}) = -f(${a}) = ${tg(-c / a)}`] }; } },
@@ -280,7 +280,7 @@ const D7 = {
   nr: 7, titel: 'Functieoverzicht opstellen', kort: 'Alle kenmerken van f(x) = c/x samen.', rekenmachine: false,
   theorie: `<div class="kader def"><div class="kader-titel">Functieoverzicht van f(x) = c/x</div>${OVERZICHT}</div>
     <div class="kader eig"><div class="kader-titel">Let op</div><p>"Dalend <b>op elk deelinterval</b>" is iets anders dan "dalend over heel het domein": vergelijk $f(-1) = -6$ en $f(1) = 6$ bij $f(x) = \\frac{6}{x}$: van $x = -1$ naar $x = 1$ <b>stijgt</b> de functiewaarde.</p></div>`,
-  voorbeelden: [{ tex: 'f(x) = -\\dfrac{4}{x}', stappen: ['\\text{dom } f = \\text{ber } f = \\mathbb{R}_0, \\text{ geen nulwaarden}', '\\text{tekenschema: } + \\; | \\; - \\quad\\text{verloopschema: } \\nearrow \\; | \\; \\nearrow', '\\text{puntsymmetrisch, asymptoten } x = 0 \\text{ en } y = 0'] }],
+  voorbeelden: [{ vraag: 'Stel het volledige functieoverzicht op.', tex: 'f(x) = -\\dfrac{4}{x}', stappen: ['\\text{dom } f = \\text{ber } f = \\mathbb{R}_0, \\text{ geen nulwaarden}', { html: `<p>Tekenschema:</p>${vastSchema(tekens(-4))}` }, TEKENCONCL(-4), { html: `<p>Verloopschema:</p>${vastSchema(pijlen(-4))}` }, VERLOOPCONCL(-4), '\\text{puntsymmetrisch t.o.v. de oorsprong, asymptoten } x = 0 \\text{ en } y = 0'] }],
   soorten: {
     mix: { naam: 'Een kenmerk uit het overzicht', gen() {
       const s = kies(['domein', 'bereik', 'nul', 'positief', 'stijgen', 'asym', 'sym']), D = { domein: D4, bereik: D4, nul: D4, positief: D5, stijgen: D5, asym: D6, sym: D6 }[s];
@@ -307,7 +307,7 @@ const D8 = {
       <p><b>Snelheid en tijd:</b> voor een vaste afstand van 120 km geldt $t(v) = \\dfrac{120}{v}$ ($t$ in uur, $v$ in km/u). Hoe hoger de snelheid, hoe korter de rit.</p>
       <p><b>Druk en volume (wet van Boyle):</b> bij een vaste temperatuur geldt $p \\cdot V = $ constant, dus $p(V) = \\dfrac{c}{V}$. Pers je het volume samen, dan stijgt de druk.</p>
       <p><b>Kostenverdeling:</b> verdeel je een vaste kost van $c$ euro onder $x$ personen, dan betaalt elke persoon $\\dfrac{c}{x}$ euro.</p></div>`,
-  voorbeelden: [{ tex: '\\text{zaal van 600 euro, } x \\text{ personen}', stappen: ['k(x) = \\dfrac{600}{x}', 'k(5) = 120, \\; k(10) = 60, \\; k(20) = 30 \\text{ euro}', '\\text{dalende functie: meer personen, minder kost per persoon}'] }],
+  voorbeelden: [{ vraag: 'Een zaal kost 600 euro. De kost wordt gelijk verdeeld over x personen. Stel het voorschrift op van de kost k(x) per persoon, bereken de kost bij 5, 10 en 20 personen en zeg of de functie stijgt of daalt.', tex: '\\text{zaal: 600 euro} \\qquad x = \\text{aantal personen}', stappen: ['k(x) = \\dfrac{600}{x}', 'k(5) = 120, \\; k(10) = 60, \\; k(20) = 30 \\text{ euro}', '\\text{dalende functie: meer personen, minder kost per persoon}'] }],
   soorten: {
     rit: { naam: 'Snelheid en tijd', gen() { const s = kies([60, 90, 120, 150, 180, 240]), v = kies([30, 40, 45, 60, 80, 90, 100, 120].filter(v => (s / v * 60) % 1 === 0));
       return { soort: 'rit', html: opgave(`Een afstand van ${s} km wordt afgelegd met een constante snelheid van v km/u.`) + vraag(`Hoe lang duurt de rit (in uur) bij ${v} km/u?`), sleutel: `r${s}${v}`, antw: getal(W.rond(s / v, 2), { dec: 2, na: '\\text{ uur}' }), uitleg: [`t(v) = \\dfrac{${s}}{v}`, `t(${v}) = \\dfrac{${s}}{${v}} = ${tg(W.rond(s / v, 2))} \\text{ uur}`] }; } },
