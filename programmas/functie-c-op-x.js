@@ -302,12 +302,22 @@ const D7 = {
 //  C · TOEPASSINGEN
 // ===================================================================
 const D8 = {
-  nr: 8, titel: 'Toepassingen', kort: 'Snelheid en tijd · wet van Boyle · kostenverdeling.', rekenmachine: true,
+  nr: 8, titel: 'Toepassingen', kort: 'Snelheid en tijd · wet van Boyle · kostenverdeling · werk verdelen.', rekenmachine: true,
   theorie: `<div class="kader werk"><div class="kader-titel">Omgekeerd evenredig in het dagelijks leven</div>
       <p><b>Snelheid en tijd:</b> voor een vaste afstand van 120 km geldt $t(v) = \\dfrac{120}{v}$ ($t$ in uur, $v$ in km/u). Hoe hoger de snelheid, hoe korter de rit.</p>
       <p><b>Druk en volume (wet van Boyle):</b> bij een vaste temperatuur geldt $p \\cdot V = $ constant, dus $p(V) = \\dfrac{c}{V}$. Pers je het volume samen, dan stijgt de druk.</p>
-      <p><b>Kostenverdeling:</b> verdeel je een vaste kost van $c$ euro onder $x$ personen, dan betaalt elke persoon $\\dfrac{c}{x}$ euro.</p></div>`,
-  voorbeelden: [{ vraag: 'Een zaal kost 600 euro. De kost wordt gelijk verdeeld over x personen. Stel het voorschrift op van de kost k(x) per persoon, bereken de kost bij 5, 10 en 20 personen en zeg of de functie stijgt of daalt.', tex: '\\text{zaal: 600 euro} \\qquad x = \\text{aantal personen}', stappen: ['k(x) = \\dfrac{600}{x}', 'k(5) = 120, \\; k(10) = 60, \\; k(20) = 30 \\text{ euro}', '\\text{dalende functie: meer personen, minder kost per persoon}'] }],
+      <p><b>Kostenverdeling:</b> verdeel je een vaste kost van $c$ euro onder $x$ personen, dan betaalt elke persoon $\\dfrac{c}{x}$ euro.</p></div>
+    <div class="kader werk"><div class="kader-titel">Zo pak je een toepassing aan</div>
+      <ol><li>Zoek de constante: $c = x \\cdot y$ (bv. afstand $=$ snelheid $\\cdot$ tijd, $p \\cdot V$, totale kost).</li>
+        <li>Schrijf het voorschrift: $y = \\dfrac{c}{x}$.</li>
+        <li>Is $x$ gegeven, dan bereken je $y = \\dfrac{c}{x}$. Is $y$ gegeven, dan bereken je $x = \\dfrac{c}{y}$.</li>
+        <li>Let op de eenheden: 1 uur $= 60$ minuten, dus 45 minuten $= \\dfrac{45}{60} = 0{,}75$ uur.</li></ol>
+      <p class="klein">Wordt $x$ 2, 3, … keer zo groot, dan wordt $y$ 2, 3, … keer zo klein (en omgekeerd), want $x \\cdot y$ blijft gelijk.</p></div>`,
+  voorbeelden: [
+    { vraag: 'Een zaal kost 600 euro. De kost wordt gelijk verdeeld over x personen. Stel het voorschrift op van de kost k(x) per persoon, bereken de kost bij 5, 10 en 20 personen en zeg of de functie stijgt of daalt.', tex: '\\text{zaal: 600 euro} \\qquad x = \\text{aantal personen}', stappen: ['k(x) = \\dfrac{600}{x}', 'k(5) = 120, \; k(10) = 60, \; k(20) = 30 \\text{ euro}', '\\text{dalende functie: meer personen, minder kost per persoon}'] },
+    { vraag: 'Je wilt 90 km afleggen in 45 minuten. Met welke constante snelheid moet je rijden?', tex: 's = 90 \\text{ km} \\qquad t = 45 \\text{ min}', stappen: ['t = \\dfrac{45}{60} = 0{,}75 \\text{ uur}', 'v = \\dfrac{c}{t} = \\dfrac{90}{0{,}75} = 120 \\text{ km/u}'] },
+    { vraag: 'Een feestzaal kost 1000 euro. Hoeveel personen moeten minstens meedoen, zodat elke persoon hoogstens 75 euro betaalt?', tex: 'c = 1000 \\text{ euro} \\qquad k \\leq 75 \\text{ euro}', stappen: ['x = \\dfrac{1000}{75} \\approx 13{,}3', '\\text{met 13 personen betaalt elk } \\dfrac{1000}{13} \\approx 76{,}92 \\text{ euro: te veel}', '\\text{minstens 14 personen}'] },
+  ],
   soorten: {
     rit: { naam: 'Snelheid en tijd', gen() { const s = kies([60, 90, 120, 150, 180, 240]), v = kies([30, 40, 45, 60, 80, 90, 100, 120].filter(v => (s / v * 60) % 1 === 0));
       return { soort: 'rit', html: opgave(`Een afstand van ${s} km wordt afgelegd met een constante snelheid van v km/u.`) + vraag(`Hoe lang duurt de rit (in uur) bij ${v} km/u?`), sleutel: `r${s}${v}`, antw: getal(W.rond(s / v, 2), { dec: 2, na: '\\text{ uur}' }), uitleg: [`t(v) = \\dfrac{${s}}{v}`, `t(${v}) = \\dfrac{${s}}{${v}} = ${tg(W.rond(s / v, 2))} \\text{ uur}`] }; } },
@@ -317,9 +327,61 @@ const D8 = {
       return { soort: 'kost', html: opgave(`Een groep vrienden huurt samen een vakantiehuis van ${c} euro en verdeelt de kost eerlijk.`) + vraag(`Hoeveel betaalt elke persoon met ${x} personen?`), sleutel: `k${c}${x}`, antw: getal(c / x, { na: '\\text{ euro}' }), uitleg: [`k(x) = \\dfrac{${c}}{x}`, `k(${x}) = ${tg(c / x)} \\text{ euro}`] }; } },
     verband: { naam: 'Stijgend of dalend?', gen() { const L = [['de reistijd als functie van de snelheid (vaste afstand)', 'dalend'], ['de druk van een gas als functie van het volume (wet van Boyle)', 'dalend'], ['de kost per persoon als functie van het aantal personen', 'dalend']], [t, w] = kies(L);
       return { soort: 'verband', html: vraag(`Is ${t} een stijgende of een dalende functie?`), sleutel: `v${t}`, antw: tekstKeuze(['stijgend', 'dalend'], w), uitleg: [tx('Omgekeerd evenredig met c > 0: als x groter wordt, wordt y kleiner.'), tx(w)] }; } },
+    ritMin: { naam: 'Reistijd in minuten', gen() {
+      const s = kies([45, 75, 90, 105, 135, 150, 165, 210]), v = kies([60, 90, 100, 120].filter(v => (s / v * 60) % 1 === 0 && (s / v * 60) % 60 !== 0)), m = s / v * 60;
+      return { soort: 'ritMin', html: opgave(`Een bus rijdt ${s} km met een constante snelheid van ${v} km/u.`) + vraag('Hoeveel minuten duurt de rit?'), sleutel: `rm${s}${v}`, antw: getal(m, { na: '\\text{ min}' }),
+        uitleg: [`t = \\dfrac{${s}}{${v}} = ${tg(W.rond(s / v, 4))} \\text{ uur}`, `${tg(W.rond(s / v, 4))} \\cdot 60 = ${m} \\text{ minuten}`] }; } },
+    ritTerug: { naam: 'Welke snelheid?', gen() {
+      const v = kies([48, 50, 60, 72, 75, 80, 90, 100, 120]), m = kies([20, 30, 40, 45, 50, 75, 80, 90, 100].filter(m => (v * m / 60) % 1 === 0)), s = v * m / 60;
+      return { soort: 'ritTerug', html: opgave(`Je wilt ${s} km afleggen in ${m} minuten.`) + vraag('Met welke constante snelheid (in km/u) moet je rijden?'), sleutel: `rt${s}${m}`, antw: getal(v, { na: '\\text{ km/u}' }),
+        uitleg: [`t = \\dfrac{${m}}{60} = ${tg(W.rond(m / 60, 4))} \\text{ uur}`, `v = \\dfrac{${s}}{${tg(W.rond(m / 60, 4))}} = ${v} \\text{ km/u}`] }; } },
+    ritWinst: { naam: 'Hoeveel tijd win je?', gen() {
+      const [s, v1, v2] = kies([[60, 40, 60], [60, 45, 60], [90, 60, 90], [120, 80, 120], [120, 90, 120], [150, 100, 120], [180, 90, 120], [180, 120, 135], [240, 80, 120], [100, 50, 60]]);
+      const t1 = s / v1 * 60, t2 = s / v2 * 60;
+      return { soort: 'ritWinst', html: opgave(`Een rit is ${s} km lang. Je kunt rijden aan ${v1} km/u of aan ${v2} km/u.`) + vraag(`Hoeveel minuten win je als je ${v2} km/u rijdt in plaats van ${v1} km/u?`), sleutel: `rw${s}${v1}${v2}`, antw: getal(t1 - t2, { na: '\\text{ min}' }),
+        uitleg: [`t = \\dfrac{${s}}{${v1}} \\text{ uur} = ${t1} \\text{ min}`, `t = \\dfrac{${s}}{${v2}} \\text{ uur} = ${t2} \\text{ min}`, `${t1} - ${t2} = ${t1 - t2} \\text{ minuten}`] }; } },
+    boyleV: { naam: 'Boyle: welk volume?', gen() {
+      const p = kies([1, 2, 3, 4, 5]), V = kies([6, 8, 10, 12, 15, 24]), c = p * V, p2 = kies(deler(c).filter(k => k !== p && k > 1 && c / k >= 1 && k <= 20));
+      return { soort: 'boyleV', html: opgave(`Een gas heeft bij een vaste temperatuur een volume van ${V} liter bij een druk van ${p} bar.`) + vraag(`Hoe groot is het volume als de druk ${p2} bar wordt?`), sleutel: `bv${p}${V}${p2}`, antw: getal(c / p2, { na: '\\text{ liter}' }),
+        uitleg: [`c = p \\cdot V = ${p} \\cdot ${V} = ${c}`, `V = \\dfrac{${c}}{${p2}} = ${tg(c / p2)} \\text{ liter}`] }; } },
+    voorschrift: { naam: 'Welk voorschrift?', gen() {
+      const t = kies(['rit', 'boyle', 'kost']);
+      let zin, c, f, g;
+      if (t === 'rit') { c = kies([90, 120, 150, 180, 240]); zin = `Een afstand van ${c} km wordt afgelegd met snelheid v (km/u). De reistijd in uur is t(v).`; f = 't(v)'; g = 'v'; }
+      else if (t === 'boyle') { const p = kies([2, 3, 4, 5]), V = kies([6, 8, 10, 12]); c = p * V; zin = `Een gas heeft een druk van ${p} bar bij een volume van ${V} liter (vaste temperatuur). De druk bij volume V is p(V).`; f = 'p(V)'; g = 'V'; }
+      else { c = kies([450, 600, 840, 960, 1200]); zin = `Een groep huurt een bus voor ${c} euro en verdeelt de kost over x personen. De kost per persoon is k(x).`; f = 'k(x)'; g = 'x'; }
+      const opt = [`${f} = \\dfrac{${c}}{${g}}`, `${f} = \\dfrac{${g}}{${c}}`, `${f} = ${c} \\cdot ${g}`, `${f} = ${c} - ${g}`];
+      return { soort: 'voorschrift', html: opgave(zin) + vraag('Welk voorschrift hoort bij deze situatie?'), sleutel: `vs${t}${c}`, antw: texKeuze(opt, opt[0]),
+        uitleg: [t === 'boyle' ? `c = p \\cdot V = ${c}` : `c = ${c}`, opt[0]] }; } },
+    factor: { naam: 'k keer zo groot of zo klein', gen() {
+      const k = kies([2, 3, 4]), kw = { 2: 'twee', 3: 'drie', 4: 'vier' }[k];
+      const L = [
+        [`Het aantal personen dat de huur van een zaal deelt, wordt ${kw} keer zo groot.`, 'Wat gebeurt er met de kost per persoon?', 'klein'],
+        [`Bij een vaste afstand wordt de snelheid ${kw} keer zo groot.`, 'Wat gebeurt er met de reistijd?', 'klein'],
+        [`Bij een vaste temperatuur wordt het volume van een gas ${kw} keer zo klein.`, 'Wat gebeurt er met de druk?', 'groot'],
+        [`Bij een vaste afstand wordt de snelheid ${kw} keer zo klein.`, 'Wat gebeurt er met de reistijd?', 'groot'],
+        [`Om een gebouw te schilderen worden ${kw} keer zo weinig schilders ingezet.`, 'Wat gebeurt er met het aantal dagen?', 'groot'],
+      ];
+      const [zin, vr, j] = kies(L), o = { groot: `${kw} keer zo groot`, klein: `${kw} keer zo klein` };
+      return { soort: 'factor', html: opgave(zin) + vraag(vr), sleutel: `fa${zin}`, antw: tekstKeuze([o.groot, o.klein, 'blijft gelijk', `${k} eenheden kleiner`], o[j]),
+        uitleg: [tx('x · y blijft constant: wordt de ene grootheid k keer zo groot, dan wordt de andere k keer zo klein.'), tx(o[j])] }; } },
+    kostMax: { naam: 'Hoeveel personen minstens?', gen() {
+      let c, b; do { c = kies([700, 850, 1000, 1250, 1400, 1600, 1800, 2300]); b = kies([45, 60, 70, 75, 80, 90, 120]); } while (c % b === 0 || c / b < 6 || c / b > 40);
+      const n = Math.ceil(c / b);
+      return { soort: 'kostMax', html: opgave(`Een jeugdbeweging huurt een zaal voor ${c} euro. De kost wordt eerlijk verdeeld over alle deelnemers.`) + vraag(`Hoeveel deelnemers zijn er minstens nodig, zodat elke deelnemer hoogstens ${b} euro betaalt?`), sleutel: `km${c}${b}`, antw: getal(n, { na: '\\text{ deelnemers}' }),
+        uitleg: [`x = \\dfrac{${c}}{${b}} \\approx ${tg(W.rond(c / b, 2))}`, `\\text{met ${n - 1} deelnemers: } \\dfrac{${c}}{${n - 1}} \\approx ${tg(W.rond(c / (n - 1), 2))} \\text{ euro (te veel)}`, `\\text{minstens ${n} deelnemers}`] }; } },
+    kostExtra: { naam: 'Er komen er bij', gen() {
+      const [c, x, e] = kies([[600, 10, 2], [600, 12, 3], [720, 8, 4], [720, 9, 3], [900, 9, 3], [900, 10, 5], [960, 12, 4], [1200, 10, 2], [1200, 12, 3], [1500, 10, 5], [840, 12, 2], [480, 6, 2]]);
+      const k1 = c / x, k2 = c / (x + e);
+      return { soort: 'kostExtra', html: opgave(`${x} vrienden huren samen een vakantiehuis van ${c} euro en verdelen de kost eerlijk. Op het laatste moment komen er nog ${e} vrienden bij.`) + vraag('Hoeveel euro minder betaalt nu elke persoon?'), sleutel: `ke${c}${x}${e}`, antw: getal(k1 - k2, { na: '\\text{ euro}' }),
+        uitleg: [`\\dfrac{${c}}{${x}} = ${tg(k1)} \\text{ euro}`, `\\dfrac{${c}}{${x + e}} = ${tg(k2)} \\text{ euro}`, `${tg(k1)} - ${tg(k2)} = ${tg(k1 - k2)} \\text{ euro minder}`] }; } },
+    werkTerug: { naam: 'Hoeveel werkers nodig?', gen() {
+      const p = kies([2, 3, 4, 5, 6]), d = kies([6, 8, 10, 12, 15, 18]), c = p * d, d2 = kies(deler(c).filter(k => k < d && c / k > p && c / k <= 20));
+      return { soort: 'werkTerug', html: opgave(`${p} schilders hebben samen ${d} dagen nodig om een school te schilderen. Ze werken allemaal even snel.`) + vraag(`Hoeveel schilders zijn er nodig om de school in ${d2} dagen te schilderen?`), sleutel: `wt${p}${d}${d2}`, antw: getal(c / d2, { na: '\\text{ schilders}' }),
+        uitleg: [`c = ${p} \\cdot ${d} = ${c} \\text{ (schilderdagen)}`, `\\dfrac{${c}}{${d2}} = ${c / d2} \\text{ schilders}`] }; } },
   },
-  oefenMix: [['rit', 2], ['boyle', 2], ['kost', 2], ['verband', 1]],
-  test: [['rit', 3], ['boyle', 3], ['kost', 2], ['verband', 2]], testSchudden: true,
+  oefenMix: [['rit', 1], ['ritMin', 1], ['ritTerug', 1], ['ritWinst', 1], ['boyle', 1], ['boyleV', 1], ['kost', 1], ['kostMax', 1], ['kostExtra', 1], ['werkTerug', 1], ['voorschrift', 1], ['factor', 1]],
+  test: [['ritMin', 1], ['ritTerug', 1], ['ritWinst', 1], ['boyle', 1], ['boyleV', 1], ['voorschrift', 1], ['factor', 1], ['kostMax', 1], ['kostExtra', 1], ['werkTerug', 1]], testSchudden: true,
 };
 
 const mix = (D, s, naam) => ({ naam, gen() { const v = D.soorten[s].gen(); return { ...v, soort: 'D' + D.nr + s, opdracht: v.opdracht || D.soorten[s].opdracht || D.opdracht }; } });
