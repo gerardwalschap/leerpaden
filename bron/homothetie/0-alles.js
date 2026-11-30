@@ -72,14 +72,14 @@ const CO_UITLEG = `<div class="kader"><div class="kader-titel">Zo teken je op he
   <p>Kies boven het rooster wat je tekent. Een <b>punt</b> zet je met één klik op een roosterpunt. Een <b>rechte</b> teken je door twee punten van die rechte aan te klikken. Klik nog eens op een punt om het weg te halen.</p></div>`;
 // assenstelsel bij een opgave met coördinaten: een KLADROOSTER waarop de leerling zelf punten zet en rechten tekent
 // (enkel als hulp om grafisch te werken; het antwoord vul je nog altijd in onder de vraag)
-const asRooster = (punten) => {
+const asRooster = (punten, veelhoeken = []) => {
   const R = Math.max(6, ...punten.flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])) <= 8 ? 8 : 10, e = R === 8 ? 18 : 15, m = 16, X0 = -R, Y1 = R;
   const X = (x) => m + (x - X0) * e, Y = (y) => m + (Y1 - y) * e, Wd = 2 * R * e + 2 * m;
   let g = '';
   for (let k = -R; k <= R; k++) g += `<line x1="${X(k)}" y1="${Y(-R)}" x2="${X(k)}" y2="${Y(R)}" stroke="#e3e7ee"/><line x1="${X(-R)}" y1="${Y(k)}" x2="${X(R)}" y2="${Y(k)}" stroke="#e3e7ee"/>`;
   g += `<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="#1f2733" stroke-width="1.2"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="#1f2733" stroke-width="1.2"/>`;
   for (let k = -R + 2; k < R; k += 2) if (k) g += `<text x="${X(k)}" y="${Y(0) + 12}" font-size="9" text-anchor="middle" fill="#555">${k < 0 ? '−' + -k : k}</text><text x="${X(0) - 4}" y="${Y(k) + 3}" font-size="9" text-anchor="end" fill="#555">${k < 0 ? '−' + -k : k}</text>`;
-  let pts = '';
+  let pts = veelhoeken.map(v => `<polygon points="${v.map(([x, y]) => `${X(x)},${Y(y)}`).join(' ')}" fill="#1c4e8a1a" stroke="#1c4e8a" stroke-width="2"/>`).join('');
   for (const [x, y, n] of punten) { const kl = n === 'Z' ? '#2e7d4f' : n.includes("'") ? '#e8772e' : '#1c4e8a';
     pts += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${kl}" stroke="#fff" stroke-width="1.2"/><text x="${X(x) + 7}" y="${Y(y) - 7}" font-size="13" font-weight="bold" font-style="italic" fill="${kl}">${n}</text>`; }
   const id = 'kl' + Math.random().toString(36).slice(2, 9);
@@ -135,7 +135,7 @@ const D2 = {
         antw: { soort: 'constructie', x: [-8, 8], y: [-8, 8], e: 20, gegeven: { punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }, doelen: [{ type: 'rechte', naam: 'ZP', p: Z, q: Pp }, { type: 'punt', naam: 'P' + PR, x: Q[0], y: Q[1] }] },
         uitleg: [`Z ${P(...Z)} \\to P ${P(...Pp)}: \; (${tg(Pp[0] - Z[0])}, ${tg(Pp[1] - Z[1])})`, `\\text{maal } ${h(k)}: \; (${tg(k * (Pp[0] - Z[0]))}, ${tg(k * (Pp[1] - Z[1]))})`, `P' = ${P(...Q)} \\text{ ligt op de rechte } ZP`] }; } },
     rooster: { naam: 'Beeld aflezen op een rooster', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, 0.5, 1.5].filter(Boolean));
-      return { soort: 'rooster', opdracht: "Construeer het beeld P' en geef de coördinaat.", html: rooster({ x: [-8, 8], y: [-8, 8], e: 16, punten: [[...Z, 'Z', '#2e7d4f'], [...Pp, 'P']] }) + vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Wat is P'?`), sleutel: `ro${k}${Z}${Pp}`,
+      return { soort: 'rooster', opdracht: "Construeer het beeld P' en geef de coördinaat.", html: asRooster([[...Z, 'Z'], [...Pp, 'P']]) + vraag(`Homothetie met centrum Z en factor k = ${kg(k)}. Wat is P'?`), sleutel: `ro${k}${Z}${Pp}`,
         antw: punt(...Q), uitleg: [`Z ${P(...Z)} \\to P ${P(...Pp)}: \\; ${h(Pp[0] - Z[0])} \\text{ horizontaal}, \\; ${h(Pp[1] - Z[1])} \\text{ verticaal}`, `\\text{maal } ${h(k)}: \\; ${h(k * (Pp[0] - Z[0]))} \\text{ en } ${h(k * (Pp[1] - Z[1]))}`, `P' = ${P(...Q)}`] }; } },
     stappen: { naam: 'Met stappen vanuit Z', gen() { const { k, Z, P: Pp, Q } = maakPZ([2, 3, -1, -2, -3]); const dx = Pp[0] - Z[0], dy = Pp[1] - Z[1];
       return { soort: 'stappen', opdracht: 'Werk met de stappen van Z naar P.', tex: `Z${P(...Z)}, \\; P${P(...Pp)}, \\; k = ${tg(k)}`, html: asRooster([[...Z, 'Z'], [...Pp, 'P']]) + vraag("Bereken de coördinaat van het beeld P'."), sleutel: `st${k}${Z}${Pp}`,
@@ -198,7 +198,7 @@ const D4 = {
     hoekpunt: { naam: 'Beeld van een hoekpunt', gen() {
       for (;;) { const k = kies([2, -1, -2, 0.5]), Z = [0, 0], A = [nz(-3, 3), nz(-3, 3)], B = [A[0] + nz(1, 3), A[1]], C = [A[0], A[1] + nz(1, 3)], n = kies(['A', 'B', 'C']), Q = { A, B, C }[n], R = [k * Q[0], k * Q[1]];
         if (![...A, ...B, ...C].map(v => v * k).every(v => Math.abs(v) <= 8 && Number.isInteger(v))) continue;
-        return { soort: 'hoekpunt', opdracht: 'Centrum Z is de oorsprong.', html: rooster({ x: [-8, 8], y: [-8, 8], e: 16, punten: [[0, 0, 'Z', '#2e7d4f'], [...A, 'A'], [...B, 'B'], [...C, 'C']], veelhoeken: [[[A, B, C], '#1c4e8a']] }) + vraag(`Homothetie met centrum Z en k = ${kg(k)}. Geef het beeld ${n}'.`), sleutel: `hp${k}${A}${B}${C}${n}`,
+        return { soort: 'hoekpunt', opdracht: 'Centrum Z is de oorsprong.', html: asRooster([[0, 0, 'Z'], [...A, 'A'], [...B, 'B'], [...C, 'C']], [[A, B, C]]) + vraag(`Homothetie met centrum Z en k = ${kg(k)}. Geef het beeld ${n}'.`), sleutel: `hp${k}${A}${B}${C}${n}`,
           antw: punt(R[0], R[1], `${n}'`), uitleg: [`${n}${P(...Q)} \\to ${n}'(${tg(k)} \\cdot ${h(Q[0])}, \\; ${tg(k)} \\cdot ${h(Q[1])}) = ${P(...R)}`] }; } } },
     omtrek: { naam: 'Omtrek en oppervlakte van het beeld', gen() { const a = kies([3, 4, 5, 6]), b = kies([2, 3, 4]), k = kies([2, 3, -2, 0.5, -0.5]), wat = kies(['omtrek', 'oppervlakte']);
       const o = 2 * (a + b), A = a * b, w = wat === 'omtrek' ? Math.abs(k) * o : k * k * A;
