@@ -27,7 +27,7 @@ function rooster(opt) {
   for (const [x, y, n, kl] of opt.punten || []) g += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${kl || '#1c4e8a'}"/><text x="${X(x) + 7}" y="${Y(y) - 7}" font-size="13" font-weight="bold" fill="${kl || '#1c4e8a'}" font-style="italic">${n}</text>`;
   return `<div class="figuur"><svg viewBox="0 0 ${W_} ${H}" width="${W_}" height="${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rooster" style="font-family:Verdana,sans-serif;max-width:100%">${g}</svg></div>`;
 }
-const STIJL = `.vraagzin{margin-top:12px;font-size:16px}`;
+const STIJL = `.vraagzin{margin-top:12px;font-size:16px}.klad-knoppen{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}.klad-knoppen .keuze,.klad-knoppen .licht{padding:4px 12px;font-size:14px}.klad .figuur svg{max-width:400px}`;
 if (typeof document !== 'undefined' && document.head && !document.getElementById('hom-stijl')) { const st = document.createElement('style'); st.id = 'hom-stijl'; st.textContent = STIJL; document.head.appendChild(st); }
 const DEF = `<div class="kader def"><div class="kader-titel">Homothetie</div>
   <p>Een <b>homothetie</b> met centrum $Z$ en factor $k$ ($k \\in \\mathbb{R}_0$) beeldt elk punt $P$ af op het punt $P'$ op de rechte $ZP$ waarvoor $\\overrightarrow{ZP'} = k \\cdot \\overrightarrow{ZP}$.</p>
@@ -70,9 +70,53 @@ const beeld = (Z, k, Q) => [Z[0] + k * (Q[0] - Z[0]), Z[1] + k * (Q[1] - Z[1])];
 const inR = (v, r = 8) => v.every(c => Number.isInteger(c) && Math.abs(c) <= r);
 const CO_UITLEG = `<div class="kader"><div class="kader-titel">Zo teken je op het rooster</div>
   <p>Kies boven het rooster wat je tekent. Een <b>punt</b> zet je met één klik op een roosterpunt. Een <b>rechte</b> teken je door twee punten van die rechte aan te klikken. Klik nog eens op een punt om het weg te halen.</p></div>`;
-// assenstelsel bij een opgave met coördinaten, zodat je ook grafisch kunt werken
-const asRooster = (punten) => { const R = Math.max(6, ...punten.flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])) <= 8 ? 8 : 10;
-  return rooster({ x: [-R, R], y: [-R, R], e: R === 8 ? 16 : 14, punten: punten.map(([x, y, n]) => [x, y, n, n === 'Z' ? '#2e7d4f' : n.includes("'") ? '#e8772e' : '#1c4e8a']) }); };
+// assenstelsel bij een opgave met coördinaten: een KLADROOSTER waarop de leerling zelf punten zet en rechten tekent
+// (enkel als hulp om grafisch te werken; het antwoord vul je nog altijd in onder de vraag)
+const asRooster = (punten) => {
+  const R = Math.max(6, ...punten.flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])) <= 8 ? 8 : 10, e = R === 8 ? 18 : 15, m = 16, X0 = -R, Y1 = R;
+  const X = (x) => m + (x - X0) * e, Y = (y) => m + (Y1 - y) * e, Wd = 2 * R * e + 2 * m;
+  let g = '';
+  for (let k = -R; k <= R; k++) g += `<line x1="${X(k)}" y1="${Y(-R)}" x2="${X(k)}" y2="${Y(R)}" stroke="#e3e7ee"/><line x1="${X(-R)}" y1="${Y(k)}" x2="${X(R)}" y2="${Y(k)}" stroke="#e3e7ee"/>`;
+  g += `<line x1="${X(-R)}" y1="${Y(0)}" x2="${X(R)}" y2="${Y(0)}" stroke="#1f2733" stroke-width="1.2"/><line x1="${X(0)}" y1="${Y(-R)}" x2="${X(0)}" y2="${Y(R)}" stroke="#1f2733" stroke-width="1.2"/>`;
+  for (let k = -R + 2; k < R; k += 2) if (k) g += `<text x="${X(k)}" y="${Y(0) + 12}" font-size="9" text-anchor="middle" fill="#555">${k < 0 ? '−' + -k : k}</text><text x="${X(0) - 4}" y="${Y(k) + 3}" font-size="9" text-anchor="end" fill="#555">${k < 0 ? '−' + -k : k}</text>`;
+  let pts = '';
+  for (const [x, y, n] of punten) { const kl = n === 'Z' ? '#2e7d4f' : n.includes("'") ? '#e8772e' : '#1c4e8a';
+    pts += `<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${kl}" stroke="#fff" stroke-width="1.2"/><text x="${X(x) + 7}" y="${Y(y) - 7}" font-size="13" font-weight="bold" font-style="italic" fill="${kl}">${n}</text>`; }
+  const id = 'kl' + Math.random().toString(36).slice(2, 9);
+  return `<div class="klad" id="${id}">
+    <div class="klad-knoppen"><button type="button" class="keuze klad-m aan" data-m="punt">● punt zetten</button><button type="button" class="keuze klad-m" data-m="rechte">╱ rechte tekenen</button><button type="button" class="licht klad-wis">wissen</button></div>
+    <div class="figuur"><svg viewBox="0 0 ${Wd} ${Wd}" width="${Wd}" height="${Wd}" style="max-width:100%;height:auto;cursor:crosshair;touch-action:manipulation;font-family:Verdana,sans-serif" data-x0="${X0}" data-y1="${Y1}" data-e="${e}" data-m="${m}" data-w="${Wd}" data-r="${R}">
+      <defs><clipPath id="${id}c"><rect x="${m}" y="${m}" width="${2 * R * e}" height="${2 * R * e}"/></clipPath></defs>
+      <g>${g}</g><g class="klad-laag" clip-path="url(#${id}c)"></g><g>${pts}</g><g class="klad-pt"></g></svg></div>
+    <p class="klein midden">Kladrooster: zet punten en teken rechten om het beeld te zoeken. Vul daarna je antwoord in.</p></div>`;
+};
+// één gedeelde klikverwerking voor alle kladroosters (punten en rechten worden niet nagekeken)
+if (typeof document !== 'undefined' && !window.__hmKlad) {
+  window.__hmKlad = true;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, at) => { const el = document.createElementNS(NS, tag); for (const k in at) el.setAttribute(k, at[k]); return el; };
+  document.addEventListener('click', (ev) => {
+    const kl = ev.target.closest && ev.target.closest('.klad'); if (!kl) return;
+    const knop = ev.target.closest('button');
+    if (knop && knop.classList.contains('klad-m')) { kl.dataset.m = knop.dataset.m; kl.dataset.p1 = ''; kl.querySelectorAll('.klad-m').forEach(b => b.classList.toggle('aan', b === knop)); kl.querySelectorAll('.klad-tmp').forEach(x => x.remove()); return; }
+    if (knop && knop.classList.contains('klad-wis')) { kl.querySelector('.klad-laag').innerHTML = ''; kl.querySelector('.klad-pt').innerHTML = ''; kl.dataset.p1 = ''; return; }
+    const svg = ev.target.closest('svg'); if (!svg || !kl.contains(svg)) return;
+    const r = svg.getBoundingClientRect(), f = +svg.dataset.w / r.width, e = +svg.dataset.e, m = +svg.dataset.m, R = +svg.dataset.r;
+    const x = Math.round(((ev.clientX - r.left) * f - m) / e + +svg.dataset.x0), y = Math.round(+svg.dataset.y1 - ((ev.clientY - r.top) * f - m) / e);
+    if (Math.abs(x) > R || Math.abs(y) > R) return;
+    const X = (v) => m + (v + R) * e, Y = (v) => m + (R - v) * e, laagP = svg.querySelector('.klad-pt'), laagL = svg.querySelector('.klad-laag');
+    if ((kl.dataset.m || 'punt') === 'punt') {
+      const bestaand = [...laagP.querySelectorAll('circle.klad-punt')].find(c => +c.dataset.x === x && +c.dataset.y === y);
+      if (bestaand) bestaand.remove(); else laagP.appendChild(mk('circle', { class: 'klad-punt', cx: X(x), cy: Y(y), r: 4.5, fill: '#e8772e', stroke: '#fff', 'stroke-width': 1.2, 'data-x': x, 'data-y': y }));
+      return;
+    }
+    if (!kl.dataset.p1) { kl.dataset.p1 = `${x},${y}`; laagP.appendChild(mk('circle', { class: 'klad-tmp', cx: X(x), cy: Y(y), r: 4, fill: 'none', stroke: '#e8772e', 'stroke-width': 2 })); return; }
+    const [a, b] = kl.dataset.p1.split(',').map(Number); kl.dataset.p1 = ''; kl.querySelectorAll('.klad-tmp').forEach(t => t.remove());
+    if (a === x && b === y) return;
+    const dx = x - a, dy = y - b, t = 100;
+    laagL.appendChild(mk('line', { x1: X(a - dx * t), y1: Y(b - dy * t), x2: X(a + dx * t), y2: Y(b + dy * t), stroke: '#e8772e', 'stroke-width': 1.8 }));
+  });
+}
 function maakPZ(kopties) {
   for (;;) { const k = kies(kopties), Z = [rnd(-3, 3), rnd(-3, 3)], P = [Z[0] + nz(-3, 3), Z[1] + nz(-3, 3)], Q = [Z[0] + k * (P[0] - Z[0]), Z[1] + k * (P[1] - Z[1])];
     if ([...P, ...Q].every(v => Math.abs(v) <= 8 && Number.isInteger(v))) return { k, Z, P, Q }; }
