@@ -1,5 +1,5 @@
 // ===================================================================
-//  REKENEN IN ℕ (7VJHO) — slaagdrempel 90%
+//  REKENEN IN ℕ (7VJHO) — slaagdrempel 80%
 // ===================================================================
 
 // ---- 1. bewerkingen en volgorde
@@ -307,10 +307,73 @@ const N6 = {
   test: [['b', 1], ['w', 1], ['l', 1], ['v', 1], ['g', 1], ['o', 1], ['p', 1], ['pv', 1], ['r', 1], ['om', 1]], testSchudden: false,
 };
 
+// ===================================================================
+//  ★ DENKVRAGEN ℕ (dec 2026) — ±20 % van elke test (2 op 10), ook in de oefenreeks
+// ===================================================================
+const DN1 = [
+  () => { const a = rnd(4, 9), b = rnd(2, 6), x = rnd(2, 9), w = a * a - x * b; if (w < 0) return null;
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `${a}^2 - \\square \\cdot ${b} = ${w}`, antw: getal(x, { voor: '\\square =' }),
+      uitleg: [`${a}^2 = ${a * a}`, `${a * a} - \\square \\cdot ${b} = ${w} \\;\\Rightarrow\\; \\square \\cdot ${b} = ${a * a} - ${w} = ${a * a - w}`, `\\square = ${a * a - w} : ${b} = ${x}`] }; },
+  () => { const a = rnd(2, 7), b = rnd(2, 7), p = (a + b) ** 2, q = a * a + b * b;
+    return { opdracht: 'Reken beide uit. Hoeveel is het verschil tussen de twee uitkomsten?', tex: `(${a} + ${b})^2 \\quad \\text{en} \\quad ${a}^2 + ${b}^2`, antw: getal(p - q, { voor: '\\text{verschil} =' }),
+      uitleg: [`(${a} + ${b})^2 = ${a + b}^2 = ${p}`, `${a}^2 + ${b}^2 = ${a * a} + ${b * b} = ${q}`, `${p} - ${q} = ${p - q}`, `\\text{Let op: } (${a} + ${b})^2 \\neq ${a}^2 + ${b}^2`] }; },
+  () => { const [a, b] = kies([[2, 5], [2, 6], [3, 4], [2, 7], [3, 5], [4, 5], [2, 3], [3, 6]]), p = a ** b, q = b ** a; if (p === q) return null;
+    return { opdracht: 'Welke macht is het grootst? Typ de uitkomst van de grootste macht.', tex: `${a}^${b} \\quad \\text{of} \\quad ${b}^${a}`, antw: getal(Math.max(p, q)),
+      uitleg: [`${a}^${b} = ${p}`, `${b}^${a} = ${q}`, `\\text{de grootste uitkomst is } ${Math.max(p, q)}`] }; },
+  () => { const b = kies([2, 3, 5, 10]), e = b === 2 ? rnd(3, 6) : b === 3 ? rnd(2, 4) : rnd(2, 3);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\log_{${b}} \\square = ${e}`, antw: getal(b ** e, { voor: '\\square =' }),
+      uitleg: [`\\log_{${b}} \\square = ${e} \\text{ betekent: } ${b}^{${e}} = \\square`, `\\square = ${b ** e}`] }; },
+];
+const DN2 = [
+  () => { const p = rnd(2, 6), q = rnd(p + 2, 12), r = rnd(1, 9), l = kies(['a', 'x']);
+    return { opdracht: 'Welke veelterm moet op de plaats van het vakje staan?', tex: `\\square + ${p}${l} = ${q}${l} + ${r}`, antw: vt(`${q - p}${l}+${r}`, `${q - p}${l} + ${r}`, { voor: '\\square =' }),
+      uitleg: [`\\text{er moet nog } ${q}${l} - ${p}${l} = ${q - p}${l} \\text{ bij, en ook } ${r}`, `\\square = ${q - p}${l} + ${r}`] }; },
+  () => { const c = rnd(1, 9), k = rnd(2, 4), l = kies(['a', 'x']);
+    return { opdracht: 'Een rechthoek heeft deze lengte en breedte. Schrijf de omtrek zo eenvoudig mogelijk.', tex: `\\text{lengte} = ${l} + ${c} \\qquad \\text{breedte} = ${k}${l}`,
+      antw: vt(`${2 + 2 * k}${l}+${2 * c}`, `${2 + 2 * k}${l} + ${2 * c}`, { voor: '\\text{omtrek} =' }),
+      uitleg: [`\\text{omtrek} = 2 \\cdot \\text{lengte} + 2 \\cdot \\text{breedte}`, `= 2 \\cdot (${l} + ${c}) + 2 \\cdot ${k}${l}`, `= 2${l} + ${2 * c} + ${2 * k}${l}`, `= ${2 + 2 * k}${l} + ${2 * c}`] }; },
+  () => { const p = rnd(2, 9), x = rnd(2, 12), q = rnd(1, 20);
+    return { opdracht: 'Voor welk natuurlijk getal a klopt dit?', tex: `${p}a + ${q} = ${p * x + q}`, antw: getal(x, { voor: 'a =' }),
+      uitleg: [`${p}a = ${p * x + q} - ${q} = ${p * x}`, `a = ${p * x} : ${p} = ${x}`, `\\text{controle: } ${p} \\cdot ${x} + ${q} = ${p * x + q}`] }; },
+];
+const DN3 = [
+  () => { const L = rnd(2, 15), R = L + rnd(3, 12), li = kies([true, false]), ri = kies([true, false]), lo = li ? L : L + 1, hi = ri ? R : R - 1;
+    return { opdracht: 'Hoeveel natuurlijke getallen x voldoen hieraan?', tex: `${L} ${li ? '\\leq' : '<'} x ${ri ? '\\leq' : '<'} ${R}`, antw: getal(hi - lo + 1, { voor: '\\text{aantal} =' }),
+      uitleg: [`\\text{van } ${lo} \\text{ tot en met } ${hi}`, `${hi} - ${lo} + 1 = ${hi - lo + 1} \\text{ getallen}`] }; },
+  () => { const a = rnd(3, 9), b = rnd(20, 70); if (b % a === 0) return null; const x = Math.floor(b / a);
+    return { opdracht: 'Wat is het grootste natuurlijke getal x dat hieraan voldoet?', tex: `${a} \\cdot x < ${b}`, antw: getal(x, { voor: 'x =' }),
+      uitleg: [`${a} \\cdot ${x} = ${a * x} < ${b} \\quad \\checkmark`, `${a} \\cdot ${x + 1} = ${a * (x + 1)} > ${b}`, `x = ${x}`] }; },
+  () => { const p = rnd(0, 6), q = p + 2 * rnd(2, 3);
+    return { opdracht: 'Welk getal ligt precies in het midden tussen A en B?', html: getallenas([{ x: p, label: 'A' }, { x: q, label: 'B' }], 0, 12), sleutel: `dmid${p}-${q}`, antw: getal((p + q) / 2),
+      uitleg: [`A = ${p}, \\; B = ${q}`, `\\text{afstand: } ${q} - ${p} = ${q - p}, \\text{ de helft is } ${(q - p) / 2}`, `${p} + ${(q - p) / 2} = ${(p + q) / 2}`] }; },
+];
+const DN4 = [
+  () => { const p = kies([5, 10, 20, 25, 50]), T = 20 * rnd(2, 20), y = p * T / 100, f = 100 / p;
+    return { opdracht: 'Los op met een verhoudingstabel.', html: tekst(`${p}% van een getal is ${y}. Welk getal is dat?`), sleutel: `dpv${p}-${y}`, antw: getal(T, { voor: '' }),
+      uitleg: [vtTex(['getal', '%'], [[y, p], [T, 100]]), `${p}\\% \\xrightarrow{\\cdot ${f}} 100\\% \\quad \\text{dus } ${y} \\cdot ${f} = ${T}`] }; },
+  () => { const p = kies([10, 20, 25, 50]), O = 20 * rnd(2, 25), Y = O * (100 - p) / 100;
+    return { opdracht: 'Los op met een verhoudingstabel.', html: tekst(`Na ${p}% korting betaal je € ${Y}. Wat was de prijs vóór de korting (in euro)?`), sleutel: `dko${p}-${Y}`, antw: getal(O, { voor: '' }),
+      uitleg: [`\\text{je betaalt } 100\\% - ${p}\\% = ${100 - p}\\% \\text{ van de prijs}`, vtTex(['euro', '%'], [[Y, 100 - p], [O, 100]]), `\\text{prijs vóór de korting: € } ${O}`] }; },
+  () => { const T = 20 * rnd(5, 20), p1 = 5 * rnd(2, 9), p2 = 5 * rnd(2, 8); if (p1 + p2 >= 95) return null; const r = 100 - p1 - p2, w = T * r / 100;
+    return { opdracht: 'Los op met een verhoudingstabel.', html: tekst(`Van de ${T} leerlingen komt ${p1}% met de fiets en ${p2}% met de bus. De anderen komen te voet. Hoeveel leerlingen komen te voet?`), sleutel: `dlv${T}-${p1}-${p2}`, antw: getal(w, { voor: '' }),
+      uitleg: [`\\text{te voet: } 100\\% - ${p1}\\% - ${p2}\\% = ${r}\\%`, vtTex(['leerlingen', '%'], [[T, 100], [w, r]]), `${w} \\text{ leerlingen}`] }; },
+];
+const DN5 = [
+  () => { for (;;) { const a = rnd(2, 8), t = rnd(3, 15), P = a * t, del = []; for (let d = 2; d < P; d++) if (P % d === 0 && d !== t && P / d !== a && P / d <= 30) del.push(d); if (!del.length) continue; const t2 = kies(del), a2 = P / t2;
+    return { opdracht: 'Los op met een verhoudingstabel. Denk eerst na: recht of omgekeerd evenredig?', html: tekst(`${a} pompen vullen een zwembad in ${t} uur. Hoeveel pompen zijn er nodig om het zwembad in ${t2} uur te vullen?`), sleutel: `dpo${a}-${t}-${t2}`, antw: getal(a2, { voor: '' }),
+      uitleg: [`\\text{omgekeerd evenredig: minder uren} \\Rightarrow \\text{meer pompen}`, `1 \\text{ pomp doet er } ${a} \\cdot ${t} = ${P} \\text{ uur over}`, `${P} : ${t2} = ${a2} \\text{ pompen}`] }; } },
+  () => { const q = rnd(2, 9), a = rnd(2, 9), k = rnd(2, 15); if (k === a) return null;
+    return { opdracht: 'Los op met een verhoudingstabel. Denk eerst na: recht of omgekeerd evenredig?', html: tekst(`${a} kg appelen kost € ${a * q}. Hoeveel kg appelen krijg je voor € ${k * q}?`), sleutel: `dap${a}-${q}-${k}`, antw: getal(k, { voor: '', na: '\\text{kg}' }),
+      uitleg: [`\\text{recht evenredig}`, `1 \\text{ kg kost } ${a * q} : ${a} = ${q} \\text{ euro}`, `${k * q} : ${q} = ${k} \\text{ kg}`] }; },
+];
+metDenk(N1, DN1, 2); metDenk(N2, DN2, 2); metDenk(N3, DN3, 2); metDenk(N4, DN4, 2); metDenk(N5, DN5, 2);
+denkEindtest(N6, [N1, N2, N3, N4, N5], 2);
+
+
 Leerpaden.registreer({
-  code: 'getallenleer-n', titel: 'Rekenen in ℕ', ondertitel: 'Getallenleer · 7VJHO', klas: '7VJHO', drempel: 90,
+  code: 'getallenleer-n', titel: 'Rekenen in ℕ', ondertitel: 'Getallenleer · 7VJHO', klas: '7VJHO', drempel: 80,
   intro: `<p>Je herhaalt het rekenen met natuurlijke getallen: de volgorde van de bewerkingen, eentermen en veeltermen, de getallenas, procenten en evenredigheden.
-    Lees de theorie, bekijk de voorbeelden, oefen zoveel je wil en maak dan de test. Haal je <b>9 op 10</b>, dan gaat het volgende deel open.</p>`,
+    Lees de theorie, bekijk de voorbeelden, oefen zoveel je wil en maak dan de test. Haal je <b>8 op 10</b>, dan gaat het volgende deel open.</p>`,
   groepen: [{ titel: 'A · Rekenen', delen: [1, 2, 3] }, { titel: 'B · Procenten en evenredigheden', delen: [4, 5] }, { titel: 'C · Eindtest', delen: [6] }],
   delen: [N1, N2, N3, N4, N5, N6],
 });

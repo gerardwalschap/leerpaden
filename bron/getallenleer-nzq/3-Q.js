@@ -358,6 +358,133 @@ const Q13 = {
   test: [['vo', 1], ['ve', 1], ['pc', 1], ['as', 1], ['so', 1], ['de', 1], ['mc', 1], ['rg', 1], ['vg', 1], ['db', 1]], testSchudden: false,
 };
 
+// ===================================================================
+//  ★ DENKVRAGEN ℚ (dec 2026) — ±30 % van elke test (3 op 10), ook in de oefenreeks
+// ===================================================================
+const qd = (t, n) => R(t, n); // korte schrijfwijze
+const DQ1 = [
+  () => { const n = kies([7, 13, 27, 37, 11, 33, 3, 9]), t = Rteller(n), v = decimaleVorm(t, n), L = v.per.length, k = rnd(L + 4, 40), r = ((k - 1) % L) + 1, c = Number(v.per[r - 1]);
+    return { opdracht: 'Welk cijfer staat op deze plaats na de komma?', html: tekst(`$${fr(t, n)} = ${v.tex}$. Welk cijfer staat op de ${k}ste plaats na de komma?`), sleutel: `dcijfer${t}/${n}-${k}`, rapport: `${t}/${n}: ${k}ste cijfer na de komma`,
+      antw: getal(c, { voor: '\\text{cijfer} =' }),
+      uitleg: [`\\text{de periode } ${v.per} \\text{ heeft } ${L} \\text{ cijfer${L > 1 ? 's' : ''}}`, `${k} = ${Math.floor((k - 1) / L)} \\cdot ${L} + ${r} \\quad \\text{(na de volle periodes nog ${r} plaats${r > 1 ? 'en' : ''})}`, `\\text{het ${r}de cijfer van de periode: } ${c}`] }; },
+  () => { const n = kies([6, 12, 14, 15, 18, 24, 30, 35, 21]), ts = []; for (let t = 1; t < n; t++) { const m = n / ggd(t, n); let q = m; while (q % 2 === 0) q /= 2; while (q % 5 === 0) q /= 5; if (q === 1) ts.push(t); }
+    return { opdracht: 'Denk na over de noemer.', html: tekst(`Neem de breuken $\\frac{1}{${n}}, \\frac{2}{${n}}, \\frac{3}{${n}}, \\ldots, \\frac{${n - 1}}{${n}}$. Hoeveel daarvan hebben een <b>begrensde</b> decimale vorm?`), sleutel: `dbegr${n}`, rapport: `begrensde breuken met noemer ${n}`,
+      antw: getal(ts.length, { voor: '\\text{aantal} =' }),
+      uitleg: [`${n} = ${factorTex(n)}`, `\\text{begrensd als na vereenvoudigen enkel 2 en/of 5 in de noemer overblijven}`, ts.length ? `\\text{dat lukt voor } t = ${ts.join(', ')}` : `\\text{dat lukt voor geen enkele teller}`, `\\text{aantal: } ${ts.length}`] }; },
+  () => { const n = kies([7, 13, 27, 37, 41, 11, 33, 3, 9, 99, 101]), t = Rteller(n), v = decimaleVorm(t, n);
+    return { opdracht: 'Hoeveel cijfers heeft de periode?', tex: fr(t, n), antw: getal(v.per.length, { voor: '\\text{aantal cijfers} =' }),
+      uitleg: [`${fr(t, n)} = ${v.tex}`, `\\text{periode: } ${v.per} \\quad (${v.per.length} \\text{ cijfer${v.per.length > 1 ? 's' : ''}})`] }; },
+];
+const DQ2 = [
+  () => { const d = kies([0, 1]), klein = kies([true, false]), X = d === 1 ? rnd(12, 99) : rnd(2, 99); // d=1: X in tienden
+    const w = d === 1 ? (X * 10 + (klein ? -5 : 4)) / 100 : (X * 10 + (klein ? -5 : 4)) / 10, Xtex = d === 1 ? W.texGetal(X / 10, 1, true) : tg(X), plaats = d === 1 ? 'tweede' : 'eerste';
+    return { opdracht: 'Denk na over het afronden.', html: tekst(`Een getal met ${d === 1 ? '2 decimalen' : '1 decimaal'} wordt afgerond op ${d === 1 ? '1 decimaal' : 'een geheel getal'}. De uitkomst is $${Xtex}$. Wat is het <b>${klein ? 'kleinste' : 'grootste'}</b> getal dat het kan zijn?`), sleutel: `dafr${d}-${X}-${klein}`, rapport: `${klein ? 'kleinste' : 'grootste'} getal met ${d + 1} decimalen dat afrondt op ${d === 1 ? X / 10 : X}`,
+      antw: getal(w, { voor: '' }),
+      uitleg: [klein ? `\\text{is de ${plaats} decimaal 5 of meer, dan rond je naar boven af}` : `\\text{is de ${plaats} decimaal 4 of minder, dan rond je naar beneden af}`, `\\text{het ${klein ? 'kleinste' : 'grootste'} getal is } ${tg(w)} \\approx ${Xtex}`] }; },
+];
+const DQ3 = [
+  () => { for (;;) { const n = kies([12, 18, 20, 24, 30, 36]), dl = []; for (let b = 2; b < n; b++) if (n % b === 0) dl.push(b);
+    const b = kies(dl), d = kies(dl), a = Rteller(b), c = Rteller(d), lo = a * n / b, hi = c * n / d, aantal = hi - lo - 1; if (aantal < 1 || aantal > 12) continue;
+    return { opdracht: 'Maak gelijknamig en tel.', html: tekst(`Hoeveel breuken met noemer ${n} liggen tussen $${fr(a, b)}$ en $${fr(c, d)}$? (Deze twee grenzen tellen niet mee.)`), sleutel: `dtussen${a}/${b}-${c}/${d}-${n}`, rapport: `breuken met noemer ${n} tussen ${a}/${b} en ${c}/${d}`,
+      antw: getal(aantal, { voor: '\\text{aantal} =' }),
+      uitleg: [`${fr(a, b)} = \\dfrac{${lo}}{${n}} \\qquad ${fr(c, d)} = \\dfrac{${hi}}{${n}}`, `\\text{tellers van } ${lo + 1} \\text{ tot en met } ${hi - 1}`, `${hi - 1} - ${lo + 1} + 1 = ${aantal}`] }; } },
+  () => { for (;;) { const x = Rwil(8, false), y = Rwil(8, false); if (x[0] * y[1] >= y[0] * x[1]) continue; const m = Rdeel(Rplus(x, y), [2, 1]);
+    return { opdracht: 'Welke breuk ligt precies in het midden?', tex: `${Rtex(x)} \\quad \\text{en} \\quad ${Rtex(y)}`, antw: Rbr(m, { voor: '\\text{midden} =' }),
+      uitleg: [`\\text{midden} = (${Rtex(x)} + ${Rtex(y)}) : 2`, `= ${Rtex(Rplus(x, y))} : 2`, `= ${Rtex(m)}`] }; } },
+  () => { for (;;) { const b = rnd(3, 9), a = Rteller(b), n = kies([10, 12, 15, 20, 7, 11]), t = Math.ceil(a * n / b) - 1; if (t < 1 || n % b === 0 || b % n === 0) continue;
+    return { opdracht: 'Welke teller moet op de plaats van het vakje staan?', html: tekst(`$\\dfrac{\\square}{${n}}$ is de <b>grootste</b> breuk met noemer ${n} die nog <b>kleiner</b> is dan $${fr(a, b)}$.`), sleutel: `dgrootst${a}/${b}-${n}`, rapport: `grootste breuk met noemer ${n} kleiner dan ${a}/${b}`,
+      antw: getal(t, { voor: '\\square =' }),
+      uitleg: [`${fr(a, b)} = \\dfrac{${a * n}}{${b * n}} \\qquad \\dfrac{\\square}{${n}} = \\dfrac{\\square \\cdot ${b}}{${b * n}}`, `\\square \\cdot ${b} < ${a * n}`, `\\square = ${t} \\quad (${t} \\cdot ${b} = ${t * b} < ${a * n}, \\; ${t + 1} \\cdot ${b} = ${(t + 1) * b} > ${a * n})`] }; } },
+];
+const DQ4 = [
+  () => { for (;;) { const p1 = kies([20, 40, 50, 60, 80, 30, 70]), p2 = kies([10, 20, 25, 50, 75]), w = p1 * p2 / 100; if (!Number.isInteger(w)) continue;
+    const ctx = kies([['van de leerlingen zijn meisjes', 'van die meisjes draagt een bril', 'een meisje met een bril'], ['van de auto\'s op de parking is wit', 'van die witte auto\'s is elektrisch', 'een witte elektrische auto'], ['van de inwoners fietst naar het werk', 'van die fietsers heeft een e-bike', 'een fietser met een e-bike']]);
+    return { opdracht: 'Denk na: procent van een procent.', html: tekst(`${p1} % ${ctx[0]}. ${p2} % ${ctx[1]}. Hoeveel procent van het geheel is ${ctx[2]}?`), sleutel: `dpp${p1}-${p2}-${ctx[2]}`, rapport: `${p2}% van ${p1}%`,
+      antw: getal(w, { voor: '', na: '\\%' }),
+      uitleg: [`${p2}\\% \\text{ van } ${p1}\\%`, `= \\dfrac{${p2}}{100} \\cdot ${p1}\\%`, `= ${w}\\%`] }; } },
+  () => { for (;;) { const b = kies([2, 4, 5, 10, 20, 25]), d = kies([4, 5, 10, 20, 25, 50]), a = Rteller(b), c = Rteller(d), s = Rplus(R(a, b), R(c, d)), p = s[0] * 100 / s[1]; if (b === d || s[0] >= s[1] || !Number.isInteger(p)) continue;
+    return { opdracht: 'Tel op en schrijf als percentage.', tex: `${fr(a, b)} + ${fr(c, d)}`, antw: getal(p, { voor: '=', na: '\\%' }),
+      uitleg: [`= ${Rtex(s)}`, `= \\dfrac{${p}}{100}`, `= ${p}\\%`] }; } },
+  () => { const p = kies([10, 20, 25, 50, 75]), a = Rwil(9, false), w = Rmaal(R(p, 100), a);
+    return { opdracht: 'Schrijf als onvereenvoudigbare breuk.', html: tekst(`Hoeveel is ${p} % van $${Rtex(a)}$?`), sleutel: `dpvb${p}-${a}`, rapport: `${p}% van ${a[0]}/${a[1]}`,
+      antw: Rbr(w, { voor: '' }), uitleg: [`${p}\\% = ${fr(p, 100)}`, `${fr(p, 100)} \\cdot ${Rtex(a)} = ${Rtex(w)}`] }; },
+];
+const DQ5 = [
+  () => { const d = kies([2, 3, 4, 5, 6]); let k1, k2; do { k1 = rnd(-2 * d + 1, 2 * d - 1); k2 = rnd(-2 * d + 1, 2 * d - 1); } while (k1 >= k2 || (k1 + k2) % 1 !== 0 || k2 - k1 < 2);
+    return { opdracht: 'Welke breuk ligt precies in het midden tussen A en B?', html: getallenas([{ x: k1 / d, label: 'A' }, { x: k2 / d, label: 'B' }], -2, 2, { deel: d }), sleutel: `dmid${k1}-${k2}/${d}`, rapport: `midden tussen ${k1}/${d} en ${k2}/${d}`,
+      antw: br(k1 + k2, 2 * d, { voor: '\\text{midden} =' }),
+      uitleg: [`A = ${frRaw(k1, d)} \\qquad B = ${frRaw(k2, d)}`, `\\text{midden} = \\left(${frRaw(k1, d)} + ${frRaw(k2, d)}\\right) : 2 = ${frRaw(k1 + k2, d)} : 2`, `= ${fr(k1 + k2, 2 * d)}`] }; },
+  () => { const d = kies([2, 3, 4, 5, 6]); let k1, k2; do { k1 = rnd(-2 * d + 1, 2 * d - 1); k2 = rnd(-2 * d + 1, 2 * d - 1); } while (k1 >= k2);
+    return { opdracht: 'Hoe ver liggen A en B uit elkaar?', html: getallenas([{ x: k1 / d, label: 'A' }, { x: k2 / d, label: 'B' }], -2, 2, { deel: d }), sleutel: `dafst${k1}-${k2}/${d}`, rapport: `afstand tussen ${k1}/${d} en ${k2}/${d}`,
+      antw: br(k2 - k1, d, { voor: '\\text{afstand} =' }),
+      uitleg: [`\\text{tussen A en B liggen } ${k2 - k1} \\text{ stukjes van } \\dfrac{1}{${d}}`, `\\text{afstand} = ${fr(k2 - k1, d)}`] }; },
+];
+const DQ6 = [
+  () => { const a = Rwil(9), c = Rwil(9), w = Rmin(c, a); if (w[0] === 0) return null;
+    return { opdracht: 'Welke breuk moet op de plaats van het vakje staan?', tex: `${Rtex(a)} + \\square = ${Rtex(c)}`, antw: Rbr(w, { voor: '\\square =' }),
+      uitleg: [`\\square = ${Rtex(c)} - ${Rh(a)}`, `= ${Rtex(w)}`] }; },
+  () => { const a = Rwil(9), c = Rwil(9), w = Rplus(c, a); if (w[0] === 0) return null;
+    return { opdracht: 'Welke breuk moet op de plaats van het vakje staan?', tex: `\\square - ${Rh(a)} = ${Rtex(c)}`, antw: Rbr(w, { voor: '\\square =' }),
+      uitleg: [`\\square = ${Rtex(c)} + ${Rh(a)}`, `= ${Rtex(w)}`] }; },
+  () => { for (;;) { const a = Rwil(8, false), b = Rwil(8, false), s = Rplus(a, b); if (a[1] === b[1] || s[0] >= s[1]) continue; const w = Rmin([1, 1], s);
+    const [p1, p2] = kies([['Lien', 'Tom'], ['Sara', 'Yassin'], ['Ilias', 'Emma']]);
+    return { opdracht: 'Los op met breuken.', html: tekst(`${p1} eet $${Rtex(a)}$ van een taart en ${p2} eet $${Rtex(b)}$ van dezelfde taart. Welk deel van de taart blijft er over?`), sleutel: `dtaart${a}-${b}`, rapport: `taart: 1 - ${a[0]}/${a[1]} - ${b[0]}/${b[1]}`,
+      antw: Rbr(w, { voor: '' }), uitleg: [`${Rtex(a)} + ${Rtex(b)} = ${Rtex(s)} \\text{ is opgegeten}`, `1 - ${Rtex(s)} = ${Rtex(w)}`] }; } },
+];
+const DQ7 = [
+  () => { for (;;) { const a = Rwil(5, false), c = Rwil(5, false), N = a[1] * c[1] * rnd(1, 4), w = Rmaal(Rmaal(a, c), [N, 1]); if (w[1] !== 1) continue;
+    return { opdracht: 'Reken uit.', html: tekst(`Hoeveel is $${Rtex(a)}$ van $${Rtex(c)}$ van $${N}$?`), sleutel: `dvanvan${a}-${c}-${N}`, rapport: `${a[0]}/${a[1]} van ${c[0]}/${c[1]} van ${N}`,
+      antw: getal(w[0], { voor: '' }), uitleg: [`${Rtex(c)} \\text{ van } ${N} = ${Rtex(c)} \\cdot ${N} = ${Rtex(Rmaal(c, [N, 1]))}`, `${Rtex(a)} \\text{ van } ${Rtex(Rmaal(c, [N, 1]))} = ${w[0]}`] }; } },
+  () => { for (;;) { const b = kies([2, 4, 3, 5]), a = Rteller(b) + b * rnd(0, 2), m = b * kies([2, 3, 4]), w = Rdeel(R(a, b), R(1, m)); if (w[1] !== 1) continue;
+    return { opdracht: 'Los op met breuken.', html: tekst(`Een plank is $${fr(a, b)}$ m lang. Je zaagt ze in stukken van $\\frac{1}{${m}}$ m. Hoeveel stukken krijg je?`), sleutel: `dplank${a}/${b}-${m}`, rapport: `plank ${a}/${b} m in stukken van 1/${m} m`,
+      antw: getal(w[0], { voor: '', na: '\\text{ stukken}' }), uitleg: [`${fr(a, b)} : \\dfrac{1}{${m}} = ${fr(a, b)} \\cdot ${m}`, `= ${w[0]} \\text{ stukken}`] }; } },
+  () => { const a = Rwil(8), c = Rwil(8), w = Rdeel(c, a);
+    return { opdracht: 'Welke breuk moet op de plaats van het vakje staan?', tex: `\\square \\cdot ${Rh(a)} = ${Rtex(c)}`, antw: Rbr(w, { voor: '\\square =' }),
+      uitleg: [`\\square = ${Rtex(c)} : ${Rh(a)}`, `= ${Rtex(c)} \\cdot ${Rh(R(a[1], a[0]))}`, `= ${Rtex(w)}`] }; },
+];
+const DQ8 = [
+  () => { const [t, n] = kies([[2, 3], [3, 4], [2, 5], [3, 5], [1, 2], [1, 3], [4, 5], [3, 2], [5, 2]]), e = t === 1 ? rnd(2, 4) : rnd(2, 3), neg = kies([true, false]);
+    const rt = neg ? n ** e : t ** e, rn = neg ? t ** e : n ** e;
+    return { opdracht: 'Welke exponent moet op de plaats van het vakje staan?', tex: `\\left(${fr(t, n)}\\right)^{\\square} = ${rn === 1 ? rt : frRaw(rt, rn)}`, antw: getal(neg ? -e : e, { voor: '\\square =' }),
+      uitleg: neg ? [`${rt} = ${n}^{${e}} \\text{ en } ${rn} = ${t}^{${e}}`, `\\text{teller en noemer zijn omgewisseld: negatieve exponent}`, `\\square = -${e}`] : [`${rt} = ${t}^{${e}} \\text{ en } ${rn} = ${n}^{${e}}`, `\\square = ${e}`] }; },
+  () => { const a = Rwil(7, false), derde = kies([true, false]), neg = derde && kies([true, false]), x = neg ? R(-a[0], a[1]) : a, p = derde ? 3 : 2, v = Rmacht(x, p);
+    return { opdracht: derde ? 'Welke breuk x voldoet?' : 'Welke positieve breuk x voldoet?', tex: `x^{${p}} = ${Rtex(v)}`, antw: Rbr(x, { voor: 'x =' }),
+      uitleg: [`${Rh(x)}^{${p}} = ${Rtex(v)}`, `x = ${derde ? '\\sqrt[3]' : '\\sqrt'}{${Rtex(v)}} = ${Rtex(x)}`] }; },
+];
+const DQ9 = [
+  () => { const a = Rwil(6, false), k = rnd(2, 12) * kies([1, -1]), c = Rwil(6), w = Rplus(Rmaal(a, [k, 1]), c);
+    return { opdracht: 'Welk geheel getal moet op de plaats van het vakje staan?', tex: `${Rtex(a)} \\cdot \\square + ${Rh(c)} = ${Rtex(w)}`, antw: getal(k, { voor: '\\square =' }),
+      uitleg: [`${Rtex(a)} \\cdot \\square = ${Rtex(w)} - ${Rh(c)} = ${Rtex(Rmaal(a, [k, 1]))}`, `\\square = ${Rtex(Rmaal(a, [k, 1]))} : ${Rtex(a)} = ${tg(k)}`] }; },
+  () => { const x = Rwil(6), y = Rwil(6), u = Rwil(6), s = Rplus(Rplus(x, y), u), m = Rdeel(s, [3, 1]); if (Math.abs(m[0]) > 60 || m[1] > 60) return null;
+    return { opdracht: 'Bereken het gemiddelde van deze drie getallen.', tex: `${Rtex(x)} \\quad ; \\quad ${Rtex(y)} \\quad ; \\quad ${Rtex(u)}`, antw: Rbr(m, { voor: '\\text{gemiddelde} =' }),
+      uitleg: [`\\text{som: } ${Rtex(x)} + ${Rh(y)} + ${Rh(u)} = ${Rtex(s)}`, `\\text{gemiddelde} = ${Rtex(s)} : 3 = ${Rtex(m)}`] }; },
+];
+const DQ10 = [
+  () => { const p = rnd(1, 8), q = rnd(1, 9 - p), w = R(p + q, 9);
+    return { opdracht: 'Schrijf de som als onvereenvoudigbare breuk.', tex: `0{,}\\overline{${p}} + 0{,}\\overline{${q}}`, antw: Rbr(w, { voor: '=' }),
+      uitleg: [`0{,}\\overline{${p}} = \\dfrac{${p}}{9} \\qquad 0{,}\\overline{${q}} = \\dfrac{${q}}{9}`, `\\dfrac{${p}}{9} + \\dfrac{${q}}{9} = \\dfrac{${p + q}}{9}${ggd(p + q, 9) > 1 || p + q === 9 ? ` = ${Rtex(w)}` : ''}`] }; },
+  () => { const two = kies([true, false]), ab = two ? rnd(10, 98) : rnd(1, 8), ps = String(ab), f = two ? 99 : 9; if (two && ab % 11 === 0) return null;
+    return { opdracht: 'Reken uit zonder rekentoestel. Zet het decimaal getal eerst om naar een breuk.', tex: `0{,}\\overline{${ps}} \\cdot ${f}`, antw: getal(ab, { voor: '=' }),
+      uitleg: [`0{,}\\overline{${ps}} = \\dfrac{${ab}}{${f}}`, `\\dfrac{${ab}}{${f}} \\cdot ${f} = ${ab}`] }; },
+  () => { const p = rnd(1, 8), w = R(9 - p, 9);
+    return { opdracht: 'Schrijf als onvereenvoudigbare breuk.', tex: `1 - 0{,}\\overline{${p}}`, antw: Rbr(w, { voor: '=' }),
+      uitleg: [`0{,}\\overline{${p}} = \\dfrac{${p}}{9}`, `1 - \\dfrac{${p}}{9} = \\dfrac{9}{9} - \\dfrac{${p}}{9} = ${Rtex(w)}`] }; },
+];
+const DQ11 = [
+  () => { const p = kies([6, 21]), E = rnd(4, 60) * 5, P = Math.round(E * (100 + p)) / 100, dw = { voor: '', na: '\\text{ euro}' };
+    return { opdracht: 'Los op met een verhoudingstabel. Je mag je rekentoestel gebruiken.', html: tekst(`Een artikel kost € $${W.texGetal(P, 2, true)}$ <b>met</b> ${p} % btw. Wat is de prijs <b>zonder</b> btw?`), sleutel: `dbtw${p}-${E}`, rapport: `€ ${P} met ${p}% btw: prijs zonder btw`,
+      antw: getal(E, dw), uitleg: [`\\text{met btw} = ${100 + p}\\% \\text{ van de prijs zonder btw}`, vtTex(['euro', '%'], [[tg(P, 2), 100 + p], [`${tg(P, 2)} : ${tg((100 + p) / 100, 2)}`, 100]]), `= ${E} \\text{ euro}`] }; },
+  () => { const p = kies([10, 20, 25, 30, 50]), q = kies([10, 20, 25, 30, 50]), op1 = kies([true, false]), op2 = kies([true, false]); if (op1 === op2 && !op1) return null;
+    const f = (1 + (op1 ? p : -p) / 100) * (1 + (op2 ? q : -q) / 100), w = Math.round((f - 1) * 10000) / 100; if (w === 0) return null;
+    return { opdracht: 'Denk na: procenten na elkaar. Je mag je rekentoestel gebruiken.', html: tekst(`Een prijs ${op1 ? 'stijgt' : 'daalt'} eerst met ${p} % en ${op2 ? 'stijgt' : 'daalt'} daarna nog eens met ${q} %. Met hoeveel procent is de prijs in totaal ${w > 0 ? 'gestegen' : 'gedaald'}?`), sleutel: `dna${op1}${p}-${op2}${q}`, rapport: `${op1 ? '+' : '-'}${p}% en daarna ${op2 ? '+' : '-'}${q}%`,
+      antw: getal(Math.abs(w), { voor: '', na: '\\%' }),
+      uitleg: [`${op1 ? '+' : '-'}${p}\\%: \\; \\cdot ${tg(1 + (op1 ? p : -p) / 100, 2)} \\qquad ${op2 ? '+' : '-'}${q}\\%: \\; \\cdot ${tg(1 + (op2 ? q : -q) / 100, 2)}`, `${tg(1 + (op1 ? p : -p) / 100, 2)} \\cdot ${tg(1 + (op2 ? q : -q) / 100, 2)} = ${tg(Math.round(f * 10000) / 10000)}`, `\\text{in totaal } ${w > 0 ? '+' : '-'}${tg(Math.abs(w))}\\% \\quad \\text{(niet } ${op1 ? '+' : '-'}${p}\\% ${op2 ? '+' : '-'} ${q}\\% \\text{!)}`] }; },
+];
+metDenk(Q1, DQ1, 3); metDenk(Q2, DQ2, 3); metDenk(Q3, DQ3, 3); metDenk(Q4, DQ4, 3); metDenk(Q5, DQ5, 3);
+metDenk(Q6, DQ6, 3); metDenk(Q7, DQ7, 3); metDenk(Q8, DQ8, 3); metDenk(Q9, DQ9, 3); metDenk(Q10, DQ10, 3);
+metDenk(Q11, DQ11, 3); metDenk(Q12, DN5, 3);
+denkEindtest(Q13, [Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q12], 3);
+
 Leerpaden.registreer({
   code: 'getallenleer-q', titel: 'Rekenen in ℚ', ondertitel: 'Getallenleer · 7VJHO', klas: '7VJHO', drempel: 70,
   intro: `<p>Je leert rekenen met rationale getallen (breuken): decimale vormen, afronden, vereenvoudigen en ordenen, percentages, breuken op de getallenas,

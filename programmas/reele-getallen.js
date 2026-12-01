@@ -1545,6 +1545,119 @@ const DEEL10 = {
 // ===================================================================
 //  Registratie
 // ===================================================================
+// ===================================================================
+//  ★ DENKVRAGEN ℝ (dec 2026) — 3 op 10 in de tests van deel 1 t.e.m. 8, ook in de oefenreeks
+//  (deel 9 en 10 hebben al veel uitdagende vragen)
+// ===================================================================
+const tekst = (s) => `<p class="opgave-tekst">${s}</p>`;
+function metDenk(D, gens, nTest) {
+  D.soorten.denk = { naam: '★ Denkvraag', denkGens: gens, gen() {
+    for (let i = 0; i < 200; i++) { const v = kies(gens)(); if (v) return { ...v, soort: 'denk', opdracht: v.opdracht || 'Denk na en reken uit.' }; }
+    throw new Error('denkvraag: geen geldige vraag');
+  } };
+  const L = D.test.reduce((s, x) => s + x[1], 0), T = D.oefenMix.reduce((s, x) => s + x[1], 0);
+  D.oefenMix = [...D.oefenMix, ['denk', T * nTest / (L - nTest)]];
+  const t = D.test.map(x => [...x]);
+  for (let r = nTest; r > 0; r--) { let i = -1; t.forEach((x, j) => { if (x[1] > 1 && (i < 0 || x[1] > t[i][1])) i = j; }); if (i < 0) break; t[i][1]--; }
+  D.test = [...t, ['denk', nTest]];
+}
+const geenKw = (lo, hi) => { let n; do { n = rnd(lo, hi); } while (isKwadraat(n)); return n; };
+const DR1 = [
+  () => { const a = geenKw(3, 60), b = geenKw(3, 60), lo = -Math.floor(Math.sqrt(a)), hi = Math.floor(Math.sqrt(b)), n = hi - lo + 1;
+    return { opdracht: 'Hoeveel gehele getallen liggen tussen deze twee getallen?', tex: `-\\sqrt{${a}} \\quad \\text{en} \\quad \\sqrt{${b}}`, antw: getal(n, null, { voor: '\\text{aantal} =' }),
+      uitleg: [`${Math.floor(Math.sqrt(a))} < \\sqrt{${a}} < ${Math.floor(Math.sqrt(a)) + 1} \\;\\Rightarrow\\; -\\sqrt{${a}} \\text{ ligt tussen } ${-Math.floor(Math.sqrt(a)) - 1} \\text{ en } ${lo}`, `${hi} < \\sqrt{${b}} < ${hi + 1}`, `\\text{van } ${lo} \\text{ tot en met } ${hi}: \\; ${hi} - (${lo}) + 1 = ${n}`] }; },
+  () => { for (;;) { const p = geenKw(2, 40), q = geenKw(p + 10, 150), lo = Math.floor(Math.sqrt(p)) + 1, hi = Math.floor(Math.sqrt(q)), n = hi - lo + 1; if (n < 2) continue;
+    return { opdracht: 'Hoeveel natuurlijke getallen liggen tussen deze twee getallen?', tex: `\\sqrt{${p}} \\quad \\text{en} \\quad \\sqrt{${q}}`, antw: getal(n, null, { voor: '\\text{aantal} =' }),
+      uitleg: [`${lo - 1} < \\sqrt{${p}} < ${lo} \\qquad ${hi} < \\sqrt{${q}} < ${hi + 1}`, `\\text{van } ${lo} \\text{ tot en met } ${hi}: \\; ${n} \\text{ getallen}`] }; } },
+  () => { const m = kies([2, 3, 5, 6, 7]), rat = kies([true, false]); let a, b;
+    if (rat) { const [p, q] = kies([[1, 2], [1, 3], [2, 3], [1, 4], [2, 5]]); a = m * p * p; b = m * q * q; } else { a = m; b = kies([2, 3, 5, 6, 7].filter(x => x !== m)) * rnd(1, 2) ** 2; }
+    const pr = a * b;
+    return { opdracht: 'Is de uitkomst rationaal of irrationaal?', tex: `\\sqrt{${a}} \\cdot \\sqrt{${b}}`, antw: keuze(QR, isKwadraat(pr) ? 'Q' : 'RQ'),
+      uitleg: [`\\sqrt{${a}} \\cdot \\sqrt{${b}} = \\sqrt{${pr}}`, isKwadraat(pr) ? `= ${Math.sqrt(pr)} \\in \\mathbb{Q}` : `${pr} \\text{ is geen kwadraat, dus } \\sqrt{${pr}} \\in \\mathbb{R}\\setminus\\mathbb{Q}`, `\\text{twee irrationale getallen kunnen samen een rationaal getal geven!}`] }; },
+];
+const DR2 = [
+  () => { const k = rnd(2, 15), g = (k + 0.5) ** 2, n = Math.floor(g) + 1;
+    return { opdracht: 'Denk na. Controleer met je rekenmachine.', html: tekst(`Wat is het <b>kleinste</b> natuurlijke getal $n$ waarvoor $\\sqrt{n} > ${tg(k + 0.5)}$?`), sleutel: `dkl${k}`, rapport: `kleinste n met √n > ${k},5`,
+      antw: getal(n, null, { voor: 'n =' }), uitleg: [`\\sqrt{n} > ${tg(k + 0.5)} \\;\\Leftrightarrow\\; n > ${tg(k + 0.5)}^2 = ${tg(g)}`, `n = ${n} \\quad (\\sqrt{${n}} \\approx ${tg(Math.sqrt(n), 3)})`] }; },
+  () => { for (;;) { const V = rnd(10, 999); if (isDerde(V)) continue; const w = Math.cbrt(V); if (!zekerRond(w, 2)) continue;
+    return { opdracht: 'Los op met je rekenmachine. Rond af op 2 decimalen.', html: tekst(`Een kubus heeft een inhoud van ${V} cm³. Hoe lang is een ribbe?`), sleutel: `dkub${V}`, rapport: `kubus met inhoud ${V} cm³: ribbe`,
+      antw: getal(w, 2, { voor: '\\text{ribbe} \\approx', na: '\\text{ cm}' }), uitleg: [`\\text{inhoud} = \\text{ribbe}^3 = ${V}`, `\\text{ribbe} = \\sqrt[3]{${V}} \\approx ${tg(w, 2)} \\text{ cm}`] }; } },
+  () => { for (;;) { const s = rnd(5, 400); if (isKwadraat(s)) continue; const w = Math.sqrt(s); if (!zekerRond(w, 2)) continue;
+    return { opdracht: 'Los op met je rekenmachine. Rond af op 2 decimalen.', html: tekst(`Een vierkant heeft een oppervlakte van ${s} m². Hoe lang is een zijde?`), sleutel: `dvk${s}`, rapport: `vierkant met oppervlakte ${s} m²: zijde`,
+      antw: getal(w, 2, { voor: '\\text{zijde} \\approx', na: '\\text{ m}' }), uitleg: [`\\text{oppervlakte} = \\text{zijde}^2 = ${s}`, `\\text{zijde} = \\sqrt{${s}} \\approx ${tg(w, 2)} \\text{ m}`] }; } },
+];
+const DR3 = [
+  () => { const k = rnd(2, 7), m = kies(KW);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\sqrt{\\square} = ${k}\\sqrt{${m}}`, antw: getal(k * k * m, null, { voor: '\\square =' }),
+      uitleg: [`${k}\\sqrt{${m}} = \\sqrt{${k * k}} \\cdot \\sqrt{${m}} = \\sqrt{${k * k} \\cdot ${m}}`, `\\square = ${k * k * m}`] }; },
+  () => { const m = kies([2, 3, 5]), p0 = rnd(1, 4), q0 = rnd(2, 5); if (p0 === q0) return null; const p = Math.max(p0, q0), q = Math.min(p0, q0); const a = p * p * m, b = q * q * m, o = 2 * (p + q);
+    return { opdracht: 'Bereken zonder rekenmachine. Vereenvoudig zo ver mogelijk.', html: tekst(`Een rechthoek is $\\sqrt{${a}}$ cm lang en $\\sqrt{${b}}$ cm breed. Hoe groot is de omtrek?`), sleutel: `domtr${a}-${b}`, rapport: `rechthoek √${a} bij √${b}: omtrek`,
+      antw: expr(wE(o, m), ['vereenvoudigd'], { voor: '\\text{omtrek} =' }),
+      uitleg: [`\\sqrt{${a}} = ${wTex(p, m)} \\qquad \\sqrt{${b}} = ${wTex(q, m)}`, `\\text{omtrek} = 2 \\cdot (${wTex(p, m)} + ${wTex(q, m)}) = 2 \\cdot ${wTex(p + q, m)}`, `= ${wTex(o, m)} \\text{ cm}`] }; },
+  () => { const m = kies([2, 3, 5, 6, 7]), p0 = rnd(1, 4), q0 = rnd(2, 5); if (p0 === q0) return null; const p = Math.max(p0, q0), q = Math.min(p0, q0); const a = p * p * m, b = q * q * m;
+    return { opdracht: 'Bereken zonder rekenmachine.', html: tekst(`Een rechthoek is $\\sqrt{${a}}$ cm lang en $\\sqrt{${b}}$ cm breed. Hoe groot is de oppervlakte?`), sleutel: `dopp${a}-${b}`, rapport: `rechthoek √${a} bij √${b}: oppervlakte`,
+      antw: getal(p * q * m, null, { voor: '\\text{oppervlakte} =', na: '\\text{ cm}^2' }),
+      uitleg: [`\\sqrt{${a}} \\cdot \\sqrt{${b}} = \\sqrt{${a * b}}`, `= ${p * q * m} \\text{ cm}^2 \\quad (${p * q * m}^2 = ${a * b})`] }; },
+];
+const DR4 = [
+  () => { const a = rnd(-9, 3), b = a + rnd(3, 10), ai = kies([true, false]), bi = kies([true, false]), lo = ai ? a : a + 1, hi = bi ? b : b - 1, n = hi - lo + 1, r = { a, ai, b, bi };
+    return { opdracht: 'Hoeveel gehele getallen horen bij dit interval?', tex: ivTex(r), antw: getal(n, null, { voor: '\\text{aantal} =' }),
+      uitleg: [`${tg(a)} ${ai ? '\\text{ hoort erbij}' : '\\text{ hoort er niet bij}'}, \\quad ${tg(b)} ${bi ? '\\text{ hoort erbij}' : '\\text{ hoort er niet bij}'}`, `\\text{van } ${tg(lo)} \\text{ tot en met } ${tg(hi)}: \\; ${tg(hi)} - ${h(lo)} + 1 = ${n}`] }; },
+  () => { const a = rnd(-80, 20) / 10, b = a + rnd(15, 80) / 10, ai = kies([true, false]), bi = kies([true, false]), groot = kies([true, false]), r = { a, ai, b, bi };
+    let w = groot ? Math.floor(b) : Math.ceil(a); if (groot && w === b && !bi) w--; if (!groot && w === a && !ai) w++;
+    return { opdracht: `Wat is het ${groot ? 'grootste' : 'kleinste'} geheel getal in dit interval?`, tex: ivTex(r), antw: getal(w, null, { voor: '' }),
+      uitleg: [groot ? `\\text{rechtergrens } ${tg(b)} ${bi ? '\\text{ hoort erbij}' : '\\text{ hoort er niet bij}'}` : `\\text{linkergrens } ${tg(a)} ${ai ? '\\text{ hoort erbij}' : '\\text{ hoort er niet bij}'}`, `\\text{het ${groot ? 'grootste' : 'kleinste'} gehele getal is } ${tg(w)}`] }; },
+];
+const DR5 = [
+  () => { const [k, p, q] = kies([[2, 3, 2], [3, 3, 2], [4, 3, 2], [5, 3, 2], [2, 2, 3], [3, 2, 3], [2, 1, 3], [3, 1, 3], [4, 1, 3], [2, 3, 4], [2, 1, 4], [3, 1, 4], [2, 5, 2]]), x = k ** q, v = k ** p;
+    return { opdracht: 'Welk natuurlijk getal x voldoet? Werk zonder rekenmachine.', tex: `x^{${fr(p, q)}} = ${v}`, antw: getal(x, null, { voor: 'x =' }),
+      uitleg: [`x^{${fr(p, q)}} = ${wortelT(q, `x^{${p}}`)} = ${v}`, `${v} = ${k}^{${p}}, \\text{ dus } ${wortelT(q, 'x')} = ${k}`, `x = ${k}^{${q}} = ${x}`] }; },
+  () => { const t1 = kies([[8, 2, 3], [27, 2, 3], [64, 2, 3], [16, 3, 4], [81, 3, 4], [4, 3, 2], [9, 3, 2], [25, 3, 2], [32, 2, 5], [16, 1, 2], [100, 3, 2]]), t2 = kies([[8, 2, 3], [27, 1, 3], [16, 3, 4], [4, 5, 2], [9, 1, 2], [36, 1, 2], [125, 2, 3]]);
+    const w = (t) => Math.round(t[0] ** (t[1] / t[2])), s = w(t1) + w(t2);
+    return { opdracht: 'Reken uit zonder rekenmachine.', tex: `${machtT(t1[0], t1[1], t1[2])} + ${machtT(t2[0], t2[1], t2[2])}`, antw: getal(s, null, { voor: '=' }),
+      uitleg: [`${machtT(t1[0], t1[1], t1[2])} = ${wortelT(t1[2], t1[0])}^{${t1[1]}} = ${Math.round(t1[0] ** (1 / t1[2]))}^{${t1[1]}} = ${w(t1)}`, `${machtT(t2[0], t2[1], t2[2])} = ${wortelT(t2[2], t2[0])}^{${t2[1]}} = ${Math.round(t2[0] ** (1 / t2[2]))}^{${t2[1]}} = ${w(t2)}`, `${w(t1)} + ${w(t2)} = ${s}`] }; },
+];
+const DR6 = [
+  () => { const [b, e] = kies([[2, 3], [2, 4], [2, 5], [3, 2], [3, 3], [3, 4], [4, 3], [5, 2], [5, 3], [6, 2], [7, 2], [10, 3]]);
+    return { opdracht: 'Welk grondtal x voldoet?', tex: `\\log_x ${b ** e} = ${e}`, antw: getal(b, null, { voor: 'x =' }),
+      uitleg: [`\\log_x ${b ** e} = ${e} \\text{ betekent: } x^{${e}} = ${b ** e}`, `x = ${b} \\quad (${b}^{${e}} = ${b ** e})`] }; },
+  () => { const [b, e] = kies([[2, -1], [2, -2], [2, -3], [2, -4], [4, -1], [4, -2], [5, -1], [5, -2], [10, -1], [10, -2], [10, -3]]), x = b ** e;
+    return { opdracht: 'Welk getal x voldoet? Schrijf als kommagetal.', tex: `${logT(b, 'x')} = ${e}`, antw: getal(Math.round(x * 1e6) / 1e6, null, { voor: 'x =' }),
+      uitleg: [`${logT(b, 'x')} = ${e} \\text{ betekent: } x = ${b}^{${e}}`, `x = \\dfrac{1}{${b}^{${-e}}} = \\dfrac{1}{${b ** -e}} = ${tg(x)}`] }; },
+  () => { const [a, k] = kies([[2, 2], [2, 3], [3, 2], [2, 4], [4, 2], [3, 3]]), b = kies([2, 3]), n = b ** (a ** k); if (n > 1e7) return null;
+    return { opdracht: 'Reken uit. Begin binnenin.', tex: `${logT(a, `\\left(${logT(b, W.duizend(n))}\\right)`)}`, antw: getal(k, null, { voor: '=' }),
+      uitleg: [`${logT(b, W.duizend(n))} = ${a ** k} \\quad (${b}^{${a ** k}} = ${W.duizend(n)})`, `${logT(a, a ** k)} = ${k}`] }; },
+];
+const DR7 = [
+  () => { const [a, k] = kies([[2, 2], [4, 2], [5, 2], [20, 2], [25, 2], [2, 3], [4, 3], [5, 3], [8, 3], [25, 3], [40, 3], [50, 3], [125, 3]]), x = 10 ** k / a;
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\log ${a} + \\log \\square = ${k}`, antw: getal(x, null, { voor: '\\square =' }),
+      uitleg: [`\\log(${a} \\cdot \\square) = ${k}`, `${a} \\cdot \\square = 10^{${k}} = ${W.duizend(10 ** k)}`, `\\square = ${W.duizend(10 ** k)} : ${a} = ${W.duizend(x)}`] }; },
+  () => { const c = rnd(1, 9) / 10, s = kies(['maal100', 'maal1000', 'deel10', 'kwadraat']), w = s === 'maal100' ? 2 + c : s === 'maal1000' ? 3 + c : s === 'deel10' ? c - 1 : 2 * c;
+    const t = { maal100: '\\log(100a)', maal1000: '\\log(1000a)', deel10: '\\log\\left(\\frac{a}{10}\\right)', kwadraat: '\\log\\left(a^2\\right)' }[s];
+    const u = { maal100: `\\log 100 + \\log a = 2 + ${tg(c)}`, maal1000: `\\log 1000 + \\log a = 3 + ${tg(c)}`, deel10: `\\log a - \\log 10 = ${tg(c)} - 1`, kwadraat: `2 \\cdot \\log a = 2 \\cdot ${tg(c)}` }[s];
+    return { opdracht: 'Gebruik de rekenregels.', html: tekst(`Gegeven: $\\log a = ${tg(c)}$. Bereken $${t}$.`), sleutel: `dloga${c}-${s}`, rapport: `log a = ${c}: bereken ${s}`,
+      antw: getal(Math.round(w * 10) / 10, null, { voor: `${t} =` }), uitleg: [`${t} = ${u}`, `= ${tg(Math.round(w * 10) / 10)}`] }; },
+  () => { const a = kies([2, 3]), m = rnd(3, 7), k = a === 2 ? rnd(1, 4) : rnd(1, 3), x = m * a ** k;
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\log_{${a}} \\square - \\log_{${a}} ${m} = ${k}`, antw: getal(x, null, { voor: '\\square =' }),
+      uitleg: [`\\log_{${a}} \\dfrac{\\square}{${m}} = ${k}`, `\\dfrac{\\square}{${m}} = ${a}^{${k}} = ${a ** k}`, `\\square = ${a ** k} \\cdot ${m} = ${x}`] }; },
+];
+const DR8 = [
+  () => { const [p, q, r] = kies([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [6, 8, 10], [9, 12, 15], [20, 21, 29]]), f = rnd(1, 3), z = p * f, d = r * f, b = q * f;
+    return { opdracht: 'Los op met de stelling van Pythagoras.', html: tekst(`Een rechthoek heeft een diagonaal van ${d} cm. Eén zijde is ${z} cm. Hoe groot is de omtrek van de rechthoek?`), sleutel: `drh${d}-${z}`, rapport: `rechthoek diagonaal ${d}, zijde ${z}: omtrek`,
+      antw: getal(2 * (z + b), null, { voor: '\\text{omtrek} =', na: '\\text{ cm}' }),
+      uitleg: [`\\text{diagonaal}^2 = \\text{lengte}^2 + \\text{breedte}^2`, `${d}^2 = ${z}^2 + x^2 \\;\\Rightarrow\\; x^2 = ${d * d} - ${z * z} = ${b * b} \\;\\Rightarrow\\; x = ${b} \\text{ cm}`, `\\text{omtrek} = 2 \\cdot (${z} + ${b}) = ${2 * (z + b)} \\text{ cm}`] }; },
+  () => { for (;;) { const d = rnd(4, 30), w = d / Math.SQRT2; if (!zekerRond(w, 2)) continue;
+    return { opdracht: 'Los op met de stelling van Pythagoras. Rond af op 2 decimalen.', html: tekst(`De diagonaal van een vierkant is ${d} cm. Hoe lang is een zijde?`), sleutel: `dvkd${d}`, rapport: `vierkant met diagonaal ${d}: zijde`,
+      antw: getal(w, 2, { voor: '\\text{zijde} \\approx', na: '\\text{ cm}' }),
+      uitleg: [`${d}^2 = z^2 + z^2 = 2z^2`, `z^2 = ${d * d} : 2 = ${tg(d * d / 2)}`, `z = \\sqrt{${tg(d * d / 2)}} \\approx ${tg(w, 2)} \\text{ cm}`] }; } },
+  () => { for (;;) { const s = rnd(5, 20), b = 2 * rnd(2, s - 1), hh = Math.sqrt(s * s - (b / 2) ** 2); if (!zekerRond(hh, 2) || Number.isInteger(hh)) continue;
+    return { opdracht: 'Los op met de stelling van Pythagoras. Rond af op 2 decimalen.', html: tekst(`Een gelijkbenige driehoek heeft een basis van ${b} cm. De twee opstaande zijden zijn elk ${s} cm. Hoe groot is de hoogte op de basis?`), sleutel: `dgb${b}-${s}`, rapport: `gelijkbenige driehoek basis ${b}, benen ${s}: hoogte`,
+      antw: getal(hh, 2, { voor: 'h \\approx', na: '\\text{ cm}' }),
+      uitleg: [`\\text{de hoogte deelt de basis in twee: } ${b} : 2 = ${b / 2} \\text{ cm}`, `${s}^2 = ${b / 2}^2 + h^2 \\;\\Rightarrow\\; h^2 = ${s * s} - ${(b / 2) ** 2} = ${s * s - (b / 2) ** 2}`, `h = \\sqrt{${s * s - (b / 2) ** 2}} \\approx ${tg(hh, 2)} \\text{ cm}`] }; } },
+];
+metDenk(DEEL1, DR1, 3); metDenk(DEEL2, DR2, 3); metDenk(DEEL3, DR3, 3); metDenk(DEEL4, DR4, 3);
+metDenk(DEEL5, DR5, 3); metDenk(DEEL6, DR6, 3); metDenk(DEEL7, DR7, 3); metDenk(DEEL8, DR8, 3);
+
 Leerpaden.registreer({
   code: 'reele-getallen',
   titel: 'Rekenen in ℝ',

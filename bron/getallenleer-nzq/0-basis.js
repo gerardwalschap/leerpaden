@@ -58,3 +58,31 @@ function rooster(punten, n = 6) {
 
 // ---- mix-deel voor een eindtest
 const mix = (D, s, naam) => ({ naam: naam || D.soorten[s].naam, gen() { const v = D.soorten[s].gen(); return { ...v, soort: 'D' + D.nr + s, opdracht: v.opdracht || D.soorten[s].opdracht || D.opdracht }; } });
+
+// ---- ★ Denkvragen (dec 2026): per deel een extra vraagsoort 'denk' met redeneervragen binnen dezelfde leerstof.
+// metDenk(D, gens, nTest): voegt de soort toe aan de oefenreeks (1 per ronde) en aan de test (nTest vragen);
+// de test blijft even lang: de grootste bestaande soorten leveren elk een vraag in.
+function metDenk(D, gens, nTest, nOefen = 1) {
+  D.soorten.denk = { naam: '★ Denkvraag', denkGens: gens, gen() {
+    for (let i = 0; i < 200; i++) { const v = kies(gens)(); if (v) return { ...v, soort: 'denk', opdracht: v.opdracht || 'Denk na en reken uit.' }; }
+    throw new Error('denkvraag: geen geldige vraag');
+  } };
+  // gewicht zo dat de denkvragen in de oefenreeks even vaak voorkomen als in de test (aandeel nTest/testlengte)
+  const L = D.test.reduce((s, x) => s + x[1], 0), T = D.oefenMix.reduce((s, x) => s + x[1], 0);
+  D.oefenMix = [...D.oefenMix, ['denk', nOefen === 1 ? T * nTest / (L - nTest) : nOefen]];
+  const t = D.test.map(x => [...x]);
+  for (let r = nTest; r > 0; r--) { let i = -1; t.forEach((x, j) => { if (x[1] > 1 && (i < 0 || x[1] > t[i][1])) i = j; }); if (i < 0) break; t[i][1]--; }
+  D.test = [...t, ['denk', nTest]];
+}
+// eindtest: een denkvraag uit één van de gegeven delen; de eindtest krijgt er nTest vragen bij
+function denkEindtest(E, delen, nTest) {
+  const gens = delen.flatMap(D => D.soorten.denk ? D.soorten.denk.denkGens : []);
+  E.soorten.denk = { naam: '★ Denkvraag', gen() {
+    for (let i = 0; i < 200; i++) { const v = kies(gens)(); if (v) return { ...v, soort: 'denk', opdracht: v.opdracht || 'Denk na en reken uit.' }; }
+    throw new Error('denkvraag: geen geldige vraag');
+  } };
+  const T = E.oefenMix.reduce((s, x) => s + x[1], 0), L = E.test.reduce((s, x) => s + x[1], 0);
+  E.oefenMix = [...E.oefenMix, ['denk', T * nTest / L]];
+  E.test = [...E.test, ['denk', nTest]];
+}
+const tekst = (s) => `<p class="opgave-tekst">${s}</p>`;

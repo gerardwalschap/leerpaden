@@ -1,5 +1,5 @@
 // ===================================================================
-//  REKENEN IN ℤ (7VJHO) — slaagdrempel 80%
+//  REKENEN IN ℤ (7VJHO) — slaagdrempel 75%
 // ===================================================================
 const REGELS_PLUS = `<div class="kader def"><div class="kader-titel">Optellen en aftrekken in ℤ</div>
   <ul><li><b>Zelfde teken:</b> tel de getallen op en behoud het teken: $-9 + (-11) = -20$.</li>
@@ -328,10 +328,120 @@ const Z10 = {
   test: [['p', 1], ['m', 1], ['ma', 1], ['w', 1], ['v', 1], ['c', 1], ['ve', 1], ['r', 1], ['u', 1], ['vb', 1]], testSchudden: false,
 };
 
+// ===================================================================
+//  ★ DENKVRAGEN ℤ (dec 2026) — ±20 % van elke test (2 op 10), ook in de oefenreeks
+// ===================================================================
+const lijstTex = (xs) => xs.map(x => tg(x)).join(' \\;;\\; ');
+const DZ1 = [
+  () => { const a = rnd(2, 12), b = rnd(3, 15), c = rnd(3, 15), w = -a + b - c;
+    return { opdracht: 'Reken uit.', html: tekst(`Het is −${a} °C. De temperatuur stijgt ${b} °C en daalt daarna ${c} °C. Hoeveel graden is het dan?`), sleutel: `dtemp${a}-${b}-${c}`, antw: getal(w, { voor: '', na: '^\\circ\\text{C}' }),
+      uitleg: [`-${a} + ${b} - ${c}`, `= ${tg(-a + b)} - ${c}`, `= ${tg(w)} \\; ^\\circ\\text{C}`] }; },
+  () => { const a = rnd(2, 15), b = z(-15, 15);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `${tg(-a)} + \\square = ${tg(b)}`, antw: getal(b + a, { voor: '\\square =' }),
+      uitleg: [`\\square = ${tg(b)} - (${tg(-a)})`, `= ${tg(b)} + ${a} = ${tg(b + a)}`] }; },
+  () => { const xs = []; while (xs.length < 5) { const x = z(-20, 20); if (!xs.includes(x)) xs.push(x); } const mx = Math.max(...xs), mn = Math.min(...xs);
+    return { opdracht: 'Hoeveel is het verschil tussen het grootste en het kleinste getal?', tex: lijstTex(xs), antw: getal(mx - mn, { voor: '\\text{verschil} =' }),
+      uitleg: [`\\text{grootste: } ${tg(mx)}, \\quad \\text{kleinste: } ${tg(mn)}`, `${tg(mx)} - ${h(mn)} = ${tg(mx)} + ${-mn} = ${mx - mn}`] }; },
+];
+const DZ2 = [
+  () => { const a = z(-9, 9), x = z(-9, 9);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `${tg(a)} \\cdot \\square = ${tg(a * x)}`, antw: getal(x, { voor: '\\square =' }),
+      uitleg: [`\\square = ${tg(a * x)} : ${h(a)}`, `= ${tg(x)} \\quad \\text{(${(a * x < 0) !== (a < 0) ? 'verschillend teken: negatief' : 'zelfde teken: positief'})}`] }; },
+  () => { const n = rnd(3, 5); let p = 1; const f = []; for (let k = 1; k <= n; k++) { p *= -k; f.push(`(-${k})`); }
+    return { opdracht: 'Reken uit. Denk eerst na over het teken.', html: tekst(`Vermenigvuldig alle gehele getallen van −${n} tot en met −1 met elkaar.`), sleutel: `dprod${n}`, antw: getal(p, { voor: '' }),
+      uitleg: [f.join(' \\cdot '), `\\text{${n} mintekens: ${n % 2 ? 'oneven, dus negatief' : 'even, dus positief'}}`, `= ${tg(p)}`] }; },
+  () => { const a = z(-8, 8), b = z(-8, 8), q = z(-6, 6), c = a * b * q;
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `${h(a)} \\cdot ${h(b)} \\cdot \\square = ${tg(c)}`, antw: getal(q, { voor: '\\square =' }),
+      uitleg: [`${h(a)} \\cdot ${h(b)} = ${tg(a * b)}`, `\\square = ${tg(c)} : ${h(a * b)} = ${tg(q)}`] }; },
+];
+const DZ3 = [
+  () => { const k = rnd(2, 5), s = kies([1, -1]);
+    return { opdracht: 'Welk geheel getal x voldoet?', tex: `x^3 = ${tg(s * k ** 3)}`, antw: getal(s * k, { voor: 'x =' }),
+      uitleg: [`${h(s * k)}^3 = ${tg(s * k ** 3)}`, `x = ${tg(s * k)}`] }; },
+  () => { const [b, n] = kies([[-2, 3], [-2, 4], [-2, 5], [-2, 6], [-2, 7], [-3, 2], [-3, 3], [-3, 4], [-5, 3]]);
+    return { opdracht: 'Welke exponent moet op de plaats van het vakje staan?', tex: `(${tg(b)})^{\\square} = ${tg(b ** n)}`, antw: getal(n, { voor: '\\square =' }),
+      uitleg: [`${-b}^{${n}} = ${(-b) ** n}`, `\\text{de uitkomst is ${b ** n < 0 ? 'negatief, dus de exponent is oneven' : 'positief, dus de exponent is even'}}`, `\\square = ${n}`] }; },
+  () => { const a = rnd(2, 5), n = kies([2, 4]), p = (-a) ** n, q = -(a ** n);
+    return { opdracht: 'Reken beide uit. Hoeveel is de eerste uitkomst groter dan de tweede?', tex: `(-${a})^{${n}} \\quad \\text{en} \\quad -${a}^{${n}}`, antw: getal(p - q, { voor: '\\text{verschil} =' }),
+      uitleg: [`(-${a})^{${n}} = ${p}`, `-${a}^{${n}} = ${q}`, `${p} - (${q}) = ${p - q}`] }; },
+];
+const DZ4 = [
+  () => { const b = kies([2, 3, 5, 10]), e = b === 2 ? rnd(2, 6) : b === 3 ? rnd(2, 4) : rnd(1, 3);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\log_{${b}} \\square = ${e}`, antw: getal(b ** e, { voor: '\\square =' }),
+      uitleg: [`\\log_{${b}} \\square = ${e} \\text{ betekent: } ${b}^{${e}} = \\square`, `\\square = ${b ** e}`] }; },
+  () => { const a = rnd(2, 5);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `\\sqrt[3]{\\square} = -${a}`, antw: getal(-(a ** 3), { voor: '\\square =' }),
+      uitleg: [`\\sqrt[3]{\\square} = -${a} \\text{ betekent: } (-${a})^3 = \\square`, `\\square = ${-(a ** 3)}`] }; },
+  () => { let n; do { n = rnd(5, 90); } while (Number.isInteger(Math.sqrt(n))); const lo = Math.floor(Math.sqrt(n));
+    return { opdracht: 'Tussen welke twee opeenvolgende gehele getallen ligt dit getal? Typ het kleinste van de twee.', tex: `-\\sqrt{${n}}`, antw: getal(-lo - 1, { voor: '\\text{kleinste} =' }),
+      uitleg: [`${lo * lo} < ${n} < ${(lo + 1) ** 2}`, `${lo} < \\sqrt{${n}} < ${lo + 1}`, `-${lo + 1} < -\\sqrt{${n}} < -${lo}`, `\\text{het kleinste is } -${lo + 1}`] }; },
+];
+const DZ5 = [
+  () => { const p = z(-6, 6), x = z(-8, 8), q = z(-12, 12);
+    return { opdracht: 'Welk getal moet op de plaats van het vakje staan?', tex: `${tg(p)} \\cdot \\square ${q < 0 ? '-' : '+'} ${Math.abs(q)} = ${tg(p * x + q)}`, antw: getal(x, { voor: '\\square =' }),
+      uitleg: [`${tg(p)} \\cdot \\square = ${tg(p * x + q)} ${q < 0 ? '+' : '-'} ${Math.abs(q)} = ${tg(p * x)}`, `\\square = ${tg(p * x)} : ${h(p)} = ${tg(x)}`] }; },
+  () => { const a = rnd(2, 7), b = z(-10, 10), p = a * a + b, q = -a * a + b;
+    return { opdracht: 'Reken beide uit. Hoeveel is de eerste uitkomst groter dan de tweede?', tex: `(-${a})^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)} \\quad \\text{en} \\quad -${a}^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}`, antw: getal(p - q, { voor: '\\text{verschil} =' }),
+      uitleg: [`(-${a})^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${a * a} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${tg(p)}`, `-${a}^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${-a * a} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${tg(q)}`, `${tg(p)} - ${h(q)} = ${p - q}`] }; },
+];
+const DZ6 = [
+  () => { const p = rnd(-12, 4), q = p + 2 * rnd(2, 8);
+    return { opdracht: 'Welk getal ligt op de getallenas precies in het midden tussen deze twee getallen?', tex: `${tg(p)} \\quad \\text{en} \\quad ${tg(q)}`, antw: getal((p + q) / 2, { voor: '' }),
+      uitleg: [`\\text{afstand: } ${tg(q)} - ${h(p)} = ${q - p}`, `\\text{de helft: } ${(q - p) / 2}`, `${tg(p)} + ${(q - p) / 2} = ${tg((p + q) / 2)}`] }; },
+  () => { const p = rnd(-15, -1), q = rnd(1, 15);
+    return { opdracht: 'Hoeveel eenheden liggen deze getallen op de getallenas uit elkaar?', tex: `${tg(p)} \\quad \\text{en} \\quad ${tg(q)}`, antw: getal(q - p, { voor: '\\text{afstand} =' }),
+      uitleg: [`${tg(q)} - ${h(p)} = ${q} + ${-p} = ${q - p}`] }; },
+  () => { const x = z(-5, 5), y = z(-5, 5), a = rnd(1, 6), b = rnd(1, 6), li = kies([true, false]), on = kies([true, false]), nx = x + (li ? -a : a), ny = y + (on ? -b : b);
+    return { opdracht: 'Welke coördinaat heeft het nieuwe punt Q?', html: tekst(`Het punt P(${String(x).replace('-', '−')}, ${String(y).replace('-', '−')}) schuift ${a} eenheden naar ${li ? 'links' : 'rechts'} en ${b} eenheden naar ${on ? 'beneden' : 'boven'}. Zo krijg je het punt Q.`), sleutel: `dsch${x},${y},${a},${b},${li},${on}`,
+      antw: { soort: 'delen', delen: [{ label: 'x =', antw: getal(nx, { voor: '' }) }, { label: 'y =', antw: getal(ny, { voor: '' }) }] },
+      uitleg: [`x: ${tg(x)} ${li ? '-' : '+'} ${a} = ${tg(nx)} \\quad \\text{(${li ? 'links' : 'rechts'})}`, `y: ${tg(y)} ${on ? '-' : '+'} ${b} = ${tg(ny)} \\quad \\text{(${on ? 'beneden' : 'boven'})}`, `Q(${tg(nx)}, ${tg(ny)})`] }; },
+];
+const plusTerm = (c, s) => c === 0 ? '' : `${c < 0 ? '-' : '+'}${Math.abs(c) === 1 && s ? '' : Math.abs(c)}${s}`;
+const plusTermTex = (c, s) => c === 0 ? '' : ` ${c < 0 ? '-' : '+'} ${Math.abs(c) === 1 && s ? '' : Math.abs(c)}${s}`;
+const eersteTex = (c, s) => `${c < 0 ? '-' : ''}${Math.abs(c) === 1 && s ? '' : Math.abs(c)}${s}`;
+const DZ7 = [
+  () => { const p = rnd(2, 7), q = rnd(2, 9), r = z(-9, 9), c = p - q; if (c === 0) return null;
+    return { opdracht: 'Welke veelterm moet op de plaats van het vakje staan?', tex: `\\square - ${p}a = ${tg(-q)}a${plusTermTex(r, '')}`,
+      antw: vt(`${eersteTex(c, 'a')}${plusTerm(r, '')}`, `${eersteTex(c, 'a')}${plusTermTex(r, '')}`, { voor: '\\square =' }),
+      uitleg: [`\\square = ${tg(-q)}a${plusTermTex(r, '')} + ${p}a`, `= ${eersteTex(c, 'a')}${plusTermTex(r, '')}`] }; },
+  () => { const p = z(-6, 6), x = z(-9, 9), q = z(-12, 12); if (Math.abs(p) === 1) return null;
+    return { opdracht: 'Voor welk geheel getal a klopt dit?', tex: `${p}a${plusTermTex(q, '')} = ${tg(p * x + q)}`, antw: getal(x, { voor: 'a =' }),
+      uitleg: [`${p}a = ${tg(p * x + q)} ${q < 0 ? '+' : '-'} ${Math.abs(q)} = ${tg(p * x)}`, `a = ${tg(p * x)} : ${h(p)} = ${tg(x)}`] }; },
+  () => { const p = z(-6, 6), q = z(-6, 6), r = z(-6, 6), s = z(-6, 6), A = p - r, B = q - s; if (A === 0 || B === 0) return null;
+    return { opdracht: 'Hoeveel is de eerste veelterm groter dan de tweede? Schrijf zo eenvoudig mogelijk.', tex: `${eersteTex(p, 'a')}${plusTermTex(q, 'b')} \\quad \\text{en} \\quad ${eersteTex(r, 'a')}${plusTermTex(s, 'b')}`,
+      antw: vt(`${eersteTex(A, 'a')}${plusTerm(B, 'b')}`, `${eersteTex(A, 'a')}${plusTermTex(B, 'b')}`, { voor: '\\text{verschil} =' }),
+      uitleg: [`(${eersteTex(p, 'a')}${plusTermTex(q, 'b')}) - (${eersteTex(r, 'a')}${plusTermTex(s, 'b')})`, `= ${eersteTex(p, 'a')}${plusTermTex(q, 'b')}${plusTermTex(-r, 'a')}${plusTermTex(-s, 'b')}`, `= ${eersteTex(A, 'a')}${plusTermTex(B, 'b')}`] }; },
+];
+const DZ8 = [
+  () => { const m = rnd(2, 6), n = m + rnd(2, 7);
+    return { opdracht: 'Welke exponent moet op de plaats van het vakje staan?', tex: `a^{\\square} \\cdot a^{${m}} = a^{${n}}`, antw: getal(n - m, { voor: '\\square =' }),
+      uitleg: [`\\text{bij vermenigvuldigen tel je de exponenten op}`, `\\square + ${m} = ${n}`, `\\square = ${n - m}`] }; },
+  () => { const m = rnd(2, 5), k = rnd(2, 5);
+    return { opdracht: 'Welke exponent moet op de plaats van het vakje staan?', tex: `\\left(a^{${m}}\\right)^{\\square} = a^{${m * k}}`, antw: getal(k, { voor: '\\square =' }),
+      uitleg: [`\\text{bij een macht van een macht vermenigvuldig je de exponenten}`, `${m} \\cdot \\square = ${m * k}`, `\\square = ${k}`] }; },
+  () => { const p = z(-5, 5), q = z(-5, 5), m = rnd(1, 4), n = rnd(1, 4); if (Math.abs(p) === 1) return null;
+    const xm = m === 1 ? 'x' : `x^{${m}}`, xn = n === 1 ? 'x' : `x^{${n}}`, xs = `x^{${m + n}}`;
+    return { opdracht: 'Welke eenterm moet op de plaats van het vakje staan?', tex: `\\square \\cdot ${tg(p)}${xm} = ${tg(p * q)}${xs}`,
+      antw: vt(`${q}x^${n}`, `${eersteTex(q, xn)}`, { voor: '\\square =' }),
+      uitleg: [`\\text{getal: } ${tg(p * q)} : ${h(p)} = ${tg(q)}`, `\\text{exponent: } ${m + n} - ${m} = ${n}`, `\\square = ${eersteTex(q, xn)}`] }; },
+];
+const DZ9 = [
+  () => { const s = rnd(2, 6), p = rnd(2, 3), k = rnd(5, 25), T = s + p * k;
+    return { opdracht: 'Los op. Denk aan het lineair verband.', html: tekst(`Een taxirit kost € ${s} instapprijs en € ${p} per km. Een rit kost € ${T}. Hoeveel km was de rit?`), sleutel: `dtaxi${s}-${p}-${k}`, antw: getal(k, { voor: '', na: '\\text{ km}' }),
+      uitleg: [`${T} - ${s} = ${T - s} \\text{ euro voor de kilometers}`, `${T - s} : ${p} = ${k} \\text{ km}`] }; },
+  () => { for (;;) { const x1 = rnd(2, 8), y1 = rnd(3, 15), P = x1 * y1, del = []; for (let d = 2; d <= 30; d++) if (P % d === 0 && d !== y1 && P / d !== x1) del.push(d); if (!del.length) continue; const y2 = kies(del), x2 = P / y2;
+    return { opdracht: 'De tabel hoort bij een omgekeerd evenredig verband. Vul de ontbrekende waarde in.', tex: `\\begin{array}{c|c|c} x & ${x1} & ? \\\\ \\hline y & ${y1} & ${y2} \\end{array}`, antw: getal(x2, { voor: '? =' }),
+      uitleg: [`\\text{omgekeerd evenredig: } x \\cdot y \\text{ is altijd } ${x1} \\cdot ${y1} = ${P}`, `? = ${P} : ${y2} = ${x2}`] }; } },
+];
+metDenk(Z1, DZ1, 2); metDenk(Z2, DZ2, 2); metDenk(Z3, DZ3, 2); metDenk(Z4, DZ4, 2); metDenk(Z5, DZ5, 2);
+metDenk(Z6, DZ6, 2); metDenk(Z7, DZ7, 2); metDenk(Z8, DZ8, 2); metDenk(Z9, DZ9, 2);
+denkEindtest(Z10, [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9], 2);
+
+
 Leerpaden.registreer({
-  code: 'getallenleer-z', titel: 'Rekenen in ℤ', ondertitel: 'Getallenleer · 7VJHO', klas: '7VJHO', drempel: 80,
+  code: 'getallenleer-z', titel: 'Rekenen in ℤ', ondertitel: 'Getallenleer · 7VJHO', klas: '7VJHO', drempel: 75,
   intro: `<p>Je leert rekenen met gehele getallen: positieve en negatieve getallen optellen, aftrekken, vermenigvuldigen en delen, machten, wortels, de getallenas en coördinaten,
-    veeltermen en rekenregels met machten, en verbanden in tabellen. Lees de theorie, oefen zoveel je wil en maak dan de test. Haal je <b>8 op 10</b>, dan gaat het volgende deel open.</p>`,
+    veeltermen en rekenregels met machten, en verbanden in tabellen. Lees de theorie, oefen zoveel je wil en maak dan de test. Haal je minstens <b>75 %</b> (8 op 10), dan gaat het volgende deel open.</p>`,
   groepen: [{ titel: 'A · Bewerkingen in ℤ', delen: [1, 2, 3, 4, 5] }, { titel: 'B · Getallenas en coördinaten', delen: [6] }, { titel: 'C · Letterrekenen en verbanden', delen: [7, 8, 9] }, { titel: 'D · Eindtest', delen: [10] }],
   delen: [Z1, Z2, Z3, Z4, Z5, Z6, Z7, Z8, Z9, Z10],
 });
