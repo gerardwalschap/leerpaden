@@ -219,6 +219,16 @@ const Demo = (() => {
       db.meldingen = db.meldingen || [];
       db.meldingen.push({ id: db.meldingen.length + 1, ll: l.id, programma: p_programma, deel: p_deel, soort: p_soort, plaats: p_plaats, vraag: p_vraag, antwoord: p_antwoord, opmerking: p_opmerking || '', status: 'nieuw', reactie: null, gemeld: nu(), behandeld: null });
     },
+    ll_meldingen(db, { p_token }) {
+      const l = leerling(db, p_token);
+      return (db.meldingen || []).filter(m => m.ll === l.id).slice(-30).reverse()
+        .map(m => ({ id: m.id, programma: m.programma, deel: m.deel, plaats: m.plaats, opmerking: m.opmerking, status: m.status,
+          reactie: m.reactie_leerling || null, gemeld: m.gemeld, behandeld: m.behandeld, gelezen: m.ll_gelezen || null, vraag: m.vraag, antwoord: m.antwoord }));
+    },
+    ll_meldingen_gelezen(db, { p_token }) {
+      const l = leerling(db, p_token);
+      (db.meldingen || []).forEach(m => { if (m.ll === l.id && !m.ll_gelezen && m.status !== 'nieuw') m.ll_gelezen = nu(); });
+    },
     lk_meldingen(db, { p_token }) {
       leerkracht(db, p_token);
       return (db.meldingen || []).slice().reverse().map(m => { const l = db.leerlingen.find(x => x.id === m.ll); return { ...m, leerling: l ? l.voornaam + ' ' + l.naam : '(verwijderd)', klas: l ? l.klas : '' }; });

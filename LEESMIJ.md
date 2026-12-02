@@ -512,3 +512,11 @@ staat er waarom niet (status *geen fout*). Gerard krijgt daarvan een melding en 
 (knop **✓ Gelezen**).
 
 Databank: `supabase/update-ping-archief-meldingen.sql` (al uitgevoerd op 28/11/2026).
+
+**Reactie voor de leerling (2 december 2026).** Bij elke behandelde melding schrijft Claude ook een korte uitleg in eenvoudige taal,
+gericht aan de leerling (kolom `reactie_leerling`; de kolom `reactie` blijft de uitleg voor de leerkracht). De leerling ziet die via de
+knop **🐞 Mijn meldingen** bovenaan (met een oranje teller zolang er een ongelezen reactie is) en via een balk op de startpagina.
+Zet de leerkracht een nieuwe melding zelf op *Zelf afgehandeld*, dan ziet de leerling "Je leerkracht heeft je melding bekeken".
+Op de leerkrachtpagina staat bij elke melding ook de uitleg die de leerling kreeg en of hij ze al gelezen heeft.
+
+Databank: `supabase/update-meldingen-leerling.sql` (al uitgevoerd op 2/12/2026).

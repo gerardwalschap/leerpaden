@@ -250,6 +250,8 @@
             ${m.opmerking ? `<div style="margin-top:6px">💬 <i>${esc(m.opmerking)}</i></div>` : '<div class="klein" style="margin-top:6px">(geen uitleg van de leerling)</div>'}
             ${vraagVoorbeeld(m)}
             ${m.reactie ? `<div class="reactie"><b>Claude:</b> ${esc(m.reactie)}</div>` : ''}
+            ${m.reactie_leerling ? `<div class="reactie" style="background:#f6faf3"><b>Voor de leerling:</b> ${esc(m.reactie_leerling)}
+              <div class="klein" style="margin-top:4px">${m.ll_gelezen ? `👁 Gelezen door de leerling op ${datum(m.ll_gelezen)}` : 'Nog niet gelezen door de leerling'}</div></div>` : ''}
             ${m.status !== 'bekeken' ? `<div class="knoppen" style="margin-top:8px"><button class="licht klein-knop" data-a="mgelezen" data-id="${m.id}" title="${m.status === 'nieuw' ? 'Zelf afgehandeld: Claude bekijkt deze melding dan niet meer' : 'Gelezen'}">✓ ${m.status === 'nieuw' ? 'Zelf afgehandeld' : 'Gelezen'}</button></div>` : ''}
           </div>`;
         }).join('') : `<div class="kaart"><p>${alle.length ? 'Alles gelezen. Kies <i>Alle meldingen</i> om oudere meldingen te zien.' : 'Nog geen meldingen.'}</p></div>`}`;

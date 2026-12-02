@@ -11,6 +11,7 @@
     status: null, view: 'login', vak: null, deel: null, tab: 'theorie',
     oef: {}, test: null, fout: '', bezig: false,
     menu: null, knop: null, ctx: null, statussen: {}, // menu: tegels → knoppen → leerpad/spellen (js/menu.js)
+    meldingen: null, terug: null, // eigen meldingen (🐞) met de reactie; terug: scherm om naar terug te keren
   };
   const DELEN = () => S.P.delen;
   const deelVan = (nr) => DELEN().find(x => x.nr === nr);
@@ -208,6 +209,67 @@
     // diepe link: open meteen het gevraagde deel, als het voor deze leerling al open staat (anders blijft het leerpadoverzicht staan)
     if (keuze && keuze.code === urlProg && urlDeel && deelVan(urlDeel) && info(urlDeel).open && !S.P.instaptoets) Object.assign(S, { view: 'deel', deel: urlDeel, tab: 'theorie' });
     laadStatussen().then(() => { if (S.view === 'kies') render(); });
+    laadMeldingen().then(() => { if (S.view === 'kies' || S.view === 'pad') render(); });
+  }
+
+  // ---------- eigen meldingen (🐞) en de reactie erop
+  async function laadMeldingen() {
+    try { S.meldingen = (await roep('ll_meldingen', {})) || []; } catch (e) { if (S.meldingen === null) S.meldingen = []; }
+  }
+  const ongelezen = () => (S.meldingen || []).filter(m => m.status !== 'nieuw' && !m.gelezen).length;
+  function meldingBalk() {
+    const n = ongelezen();
+    return n ? `<div class="melding info">🐞 Er is een reactie op ${n === 1 ? 'je melding' : `${n} van je meldingen`}.
+      <button class="link" data-a="mijnmeldingen">Bekijk de reactie →</button></div>` : '';
+  }
+  const MSTATUS = {
+    nieuw: ['oranje', '⏳ Wordt nog nagekeken'], opgelost: ['groen', '✓ Je had gelijk: de fout is verbeterd'],
+    geen_fout: ['blauw', 'ℹ Geen fout gevonden'], bekeken: ['grijs', '✓ Bekeken door je leerkracht'],
+  };
+  function meldVraag(m) {
+    const v = m.vraag || {};
+    try {
+      const P = Leerpaden.vind(m.programma), d = P && P.delen.find(x => x.nr === m.deel);
+      const opdr = v.opdracht || (d && d.opdracht) || '';
+      return `<div class="vraagvoorbeeld">${opdr ? `<div class="klein">${opdr}</div>` : ''}<div>${W.opgave(v)}</div>
+        ${m.antwoord && (m.antwoord.tekst || m.antwoord.tex || m.antwoord.html || m.antwoord.delen) ? `<div class="klein">Jouw antwoord: ${Antwoord.gegevenHTML(m.antwoord)}</div>` : ''}</div>`;
+    } catch (e) { return ''; }
+  }
+  function vMeldingen() {
+    const lijst = S.meldingen || [];
+    return `<p class="klein"><button class="link" data-a="terugmeld">← Terug</button></p>
+      <h1>🐞 Mijn meldingen</h1>
+      <p class="klein">Hier zie je de foutjes die je meldde en de reactie erop. Een nieuwe melding wordt meestal binnen een dag nagekeken.</p>
+      ${S.meldingen === null ? '<p class="klein">Laden…</p>' : lijst.length ? lijst.map(m => {
+        const [kl, tekst] = MSTATUS[m.status] || MSTATUS.nieuw;
+        const P = Leerpaden.vind(m.programma);
+        const reactie = m.reactie || (m.status === 'nieuw' ? '' : m.status === 'bekeken' ? 'Je leerkracht heeft je melding bekeken. Heb je nog een vraag? Spreek je leerkracht aan in de les.' : '');
+        return `<div class="melding-kaart ${esc(m.status)}">
+          <div class="werkbalk" style="margin:0"><span class="vul"><span class="etiket ${kl}">${tekst}</span>
+            ${m.status !== 'nieuw' && !m.gelezen ? '<span class="etiket oranje">Nieuw</span>' : ''}
+            <b>${esc(P ? P.titel : m.programma)}</b> · deel ${m.deel} · ${m.plaats === 'test' ? 'test' : 'oefenen'}</span>
+            <span class="klein">gemeld op ${datum(m.gemeld)}</span></div>
+          ${meldVraag(m)}
+          ${m.opmerking ? `<div style="margin-top:6px">💬 Jij schreef: <i>${esc(m.opmerking)}</i></div>` : ''}
+          ${reactie ? `<div class="reactie"><b>Reactie:</b> ${esc(reactie)}</div>` : m.status === 'nieuw' ? '<div class="klein" style="margin-top:6px">Je melding wordt nog nagekeken. Kom later terug voor de reactie.</div>' : ''}
+        </div>`;
+      }).join('') : '<div class="kaart"><p>Je hebt nog geen foutjes gemeld.</p></div>'}`;
+  }
+  async function openMeldingen() {
+    leesTestInvoer();
+    if (S.view !== 'meldingen') S.terug = S.view;
+    S.view = 'meldingen'; render(); window.scrollTo(0, 0);
+    await laadMeldingen(); render();
+    if (ongelezen()) {
+      try { await roep('ll_meldingen_gelezen', {}); } catch (e) { return; }
+      // "Nieuw" blijft zichtbaar tot de leerling dit scherm verlaat; de teller bovenaan verdwijnt bij het terugkeren
+      S.meldingenGelezen = true;
+    }
+  }
+  function sluitMeldingen() {
+    if (S.meldingenGelezen) { (S.meldingen || []).forEach(m => { if (m.status !== 'nieuw' && !m.gelezen) m.gelezen = new Date().toISOString(); }); S.meldingenGelezen = false; }
+    S.view = S.terug && S.terug !== 'login' && S.terug !== 'meldingen' && (S.terug === 'kies' || S.P) ? S.terug : 'kies';
+    S.terug = null; render(); window.scrollTo(0, 0);
   }
 
   // ---------- weergave
@@ -222,6 +284,8 @@
         ${S.leerling ? `<div class="rechts"><span>${naam}</span>
           ${S.view === 'deel' && !(S.P && S.P.instaptoets) ? '<button class="licht" data-a="pad">Leerpad</button>' : ''}
           ${S.P && beschikbaar().length + mijnSpellen().length > 1 ? `<button class="licht" data-a="kies">${ctxInfo() ? '🏠 Start' : mijnSpellen().length ? 'Leerpaden en spellen' : 'Andere leerpaden'}</button>` : ''}
+          ${S.meldingen && S.meldingen.length && S.view !== 'meldingen' && !(S.view === 'deel' && S.tab === 'test' && S.test && !S.test.resultaat)
+            ? `<button class="licht" data-a="mijnmeldingen" title="De foutjes die je meldde en de reactie erop">🐞 Mijn meldingen${ongelezen() ? `<span class="tabteller">${ongelezen()}</span>` : ''}</button>` : ''}
           <button class="licht" data-a="afmelden">Afmelden</button></div>` : ''}
       </header>`;
   }
@@ -229,9 +293,10 @@
   function render() {
     let inhoud = '';
     if (S.view === 'login') inhoud = vLogin();
-    else if (S.view === 'kies') inhoud = vKies();
-    else if (S.view === 'pad') inhoud = vPad();
+    else if (S.view === 'kies') inhoud = meldingBalk() + vKies();
+    else if (S.view === 'pad') inhoud = meldingBalk() + vPad();
     else if (S.view === 'deel') inhoud = vDeel();
+    else if (S.view === 'meldingen') inhoud = vMeldingen();
     app.innerHTML = kop() + `<main>${inhoud}</main>`;
     W.renderIn(app);
     koppel();
@@ -440,7 +505,8 @@
     el.disabled = true;
     try {
       await roep('ll_melden', { p_programma: S.prog, p_deel: d.nr, p_soort: v.soort || '', p_plaats: plaats, p_vraag: v, p_antwoord: antw === undefined ? null : antw, p_opmerking: String(tekst).trim() });
-      el.outerHTML = '<span class="klein ok-tekst">✓ Bedankt! Je melding is verstuurd.</span>';
+      el.outerHTML = '<span class="klein ok-tekst">✓ Bedankt! Je melding is verstuurd. De reactie zie je later bij 🐞 Mijn meldingen (bovenaan).</span>';
+      laadMeldingen(); // de knop 🐞 Mijn meldingen verschijnt bij de volgende weergave
     } catch (e) {
       el.disabled = false;
       modaal('Dat lukte niet', `<p>${esc(e.code === 'TE_VEEL_MELDINGEN' || /TE_VEEL/.test(e.message) ? 'Je hebt vandaag al veel meldingen gestuurd. Probeer morgen opnieuw of vraag het aan je leerkracht.' : e.message)}</p>`, [['OK', 1]]);
@@ -822,6 +888,8 @@
         if (a === 'terugtest') { S.test = null; render(); return window.scrollTo(0, 0); }
         if (a === 'pdf') return await downloadPDF(el);
         if (a === 'melden') return await melden(el);
+        if (a === 'mijnmeldingen') return await openMeldingen();
+        if (a === 'terugmeld') return sluitMeldingen();
       } catch (e) { if (e.code !== 'SESSIE_VERLOPEN') modaal('Dat lukte niet', `<p>${esc(e.message)}</p>`, [['OK', true]]); }
     });
   }
