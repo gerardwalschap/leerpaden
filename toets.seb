@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>sebConfigPurpose</key>
+	<integer>0</integer>
+	<key>startURL</key>
+	<string>https://gerardwalschap.github.io/leerpaden/toets.html</string>
+	<key>quitURL</key>
+	<string>https://gerardwalschap.github.io/leerpaden/toets-afsluiten.html</string>
+	<key>quitURLConfirm</key>
+	<false/>
+	<key>allowQuit</key>
+	<true/>
+	<key>browserWindowWebView</key>
+	<integer>3</integer>
+	<key>allowSpellCheck</key>
+	<false/>
+	<key>allowDictionaryLookup</key>
+	<false/>
+	<key>URLFilterEnable</key>
+	<true/>
+	<key>URLFilterEnableContentFilter</key>
+	<false/>
+	<key>URLFilterRules</key>
+	<array>
+		<dict>
+			<key>action</key>
+			<integer>1</integer>
+			<key>active</key>
+			<true/>
+			<key>expression</key>
+			<string>gerardwalschap.github.io/leerpaden/*</string>
+			<key>regex</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>action</key>
+			<integer>1</integer>
+			<key>active</key>
+			<true/>
+			<key>expression</key>
+			<string>ttrjwrzfrufohwsrmmeu.supabase.co</string>
+			<key>regex</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>action</key>
+			<integer>1</integer>
+			<key>active</key>
+			<true/>
+			<key>expression</key>
+			<string>cdnjs.cloudflare.com</string>
+			<key>regex</key>
+			<false/>
+		</dict>
+	</array>
+</dict>
+</plist>

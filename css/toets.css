@@ -1,0 +1,19 @@
+/* Toetsen in Safe Exam Browser (toets.html en toetsen.html) */
+a.knop.oranje { background: var(--oranje); border-color: var(--oranje); }
+a.knop.licht { background: transparent; color: var(--blauw); }
+.toets-deel { border: 1px solid var(--lijn); border-radius: 10px; margin: 8px 0; background: #fff; }
+.toets-deel > summary { cursor: pointer; padding: 10px 14px; font-weight: bold; list-style: none; display: flex; gap: 10px; align-items: center; }
+.toets-deel > summary::-webkit-details-marker { display: none; }
+.toets-deel > summary .teller { margin-left: auto; }
+.toets-deel .soortrij { display: grid; grid-template-columns: 1fr 90px; gap: 8px; align-items: center; padding: 4px 14px; border-top: 1px solid #f0f2f5; }
+.toets-deel .soortrij input { width: 70px; text-align: center; }
+.toets-deel .soortrij.gekozen { background: #fdf3ec; }
+.toets-deel .deelknoppen { padding: 6px 14px 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.toets-form label { font-weight: bold; display: block; margin-top: 12px; }
+.toets-form label.inline { font-weight: normal; display: inline-flex; gap: 6px; align-items: center; margin-right: 18px; }
+.toets-form label.inline input { width: auto; }
+.toets-form input[type=text], .toets-form select, .toets-form textarea { width: 100%; box-sizing: border-box; }
+.toets-kaart-kop { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.toets-kaart-kop h2 { margin: 0; }
+.toets-kaart-kop .etiket { margin-left: 4px; }
+.seb-link { font-family: monospace; background: var(--achter); padding: 6px 10px; border-radius: 6px; word-break: break-all; display: inline-block; }

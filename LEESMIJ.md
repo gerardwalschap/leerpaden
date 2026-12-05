@@ -520,3 +520,16 @@ Zet de leerkracht een nieuwe melding zelf op *Zelf afgehandeld*, dan ziet de lee
 Op de leerkrachtpagina staat bij elke melding ook de uitleg die de leerling kreeg en of hij ze al gelezen heeft.
 
 Databank: `supabase/update-meldingen-leerling.sql` (al uitgevoerd op 2/12/2026).
+
+## Toetsen in Safe Exam Browser (december 2026)
+
+Los van de leerpaden (die veranderen niet). Databank: `supabase/update-seb-toetsen.sql` (al uitgevoerd).
+
+* **Leerkracht:** https://gerardwalschap.github.io/leerpaden/toetsen.html — toets samenstellen uit de vragen van
+  één leerpad (per deel: welke soorten, hoeveel), openzetten/sluiten, resultaten, verbetering, nieuwe kans, CSV.
+  Iedereen die aan dat leerpad gekoppeld is, krijgt de toets (eventueel enkel bepaalde klassen).
+* **Leerlingen:** link `sebs://gerardwalschap.github.io/leerpaden/toets.seb` (start SEB met `toets.seb`, opent `toets.html`).
+* **SEB-sleutel (één keer):** open die link zelf in SEB, klik onderaan de aanmeldpagina op
+  *Leerkracht: Safe Exam Browser instellen* en geef je leerkrachtwachtwoord. Pas je `toets.seb` aan,
+  dan verandert de sleutel: wis hem op `toetsen.html` en stel hem opnieuw in.
+* Nieuw leerpad ook voor toetsen gebruiken? Zet zijn programmaregel ook in `toets.html` en `toetsen.html`.
