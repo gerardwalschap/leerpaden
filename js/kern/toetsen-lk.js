@@ -12,6 +12,10 @@
     token: API.sessie.get('lk-token'), view: 'login', fout: '',
     data: null, bewerk: null, toets: null, rijen: null, puntenOp: null,
   };
+  // Vanuit een leerpad op leerkracht.html: ?nieuw=<leerpad>, ?bewerk=<id> of ?resultaten=<id>. Daarna terug naar dat leerpad.
+  const URLP = new URLSearchParams(location.search);
+  const VAN = { nieuw: URLP.get('nieuw'), bewerk: +URLP.get('bewerk') || null, resultaten: +URLP.get('resultaten') || null, prog: null };
+  const terugNaarLeerpad = () => { location.href = 'leerkracht.html?prog=' + encodeURIComponent(VAN.prog); };
 
   async function roep(fn, params = {}) {
     try { return await API.call(fn, { p_token: S.token, ...params }); }
@@ -33,6 +37,7 @@
       <div class="logo">Toetsen in Safe Exam Browser<small>Leerkracht · ${esc(CONFIG.ONDERTITEL || '')}</small></div>
       <div class="auteur" title="Gerard Walschap"><span class="auteur-foto" role="img" aria-label="Gerard Walschap"></span><span class="auteur-naam">Gerard Walschap</span></div>
       ${S.token ? `<div class="rechts">
+        ${VAN.prog ? `<button class="licht" data-a="terug">← Terug naar ${esc(progTitel(VAN.prog))}</button>` : ''}
         ${S.view !== 'lijst' ? '<button class="licht" data-a="lijst">← Alle toetsen</button>' : ''}
         <a class="knop licht" href="leerkracht.html">Leerpaden</a>
         <button class="licht" data-a="afmelden">Afmelden</button></div>` : ''}
@@ -133,7 +138,7 @@
         }).join('')}` : ''}
       <div class="knoppen" style="justify-content:flex-end">
         ${b.programma ? '<button class="licht" data-a="voorbeeld">👁 Voorbeeld</button>' : ''}
-        <button class="licht" data-a="lijst">Annuleren</button><button class="oranje" data-a="bewaar">Bewaren</button></div>`;
+        <button class="licht" data-a="${VAN.prog ? 'terug' : 'lijst'}">Annuleren</button><button class="oranje" data-a="bewaar">Bewaren</button></div>`;
   }
   function leesBewerk() {
     const b = S.bewerk; if (!b || S.view !== 'bewerk') return;
@@ -202,6 +207,20 @@
     S.view = 'resultaten'; render(); window.scrollTo(0, 0);
   }
 
+  async function naarGevraagd() {
+    if (VAN.nieuw && Leerpaden.vind(VAN.nieuw)) {
+      VAN.prog = VAN.nieuw; S.bewerk = nieuweBewerk(null); S.bewerk.programma = VAN.nieuw; S.view = 'bewerk';
+    } else if (VAN.bewerk || VAN.resultaten) {
+      const t = S.data.toetsen.find(x => x.id === (VAN.bewerk || VAN.resultaten));
+      if (!t) return;
+      VAN.prog = t.programma;
+      if (VAN.bewerk) { S.bewerk = nieuweBewerk(t); S.view = 'bewerk'; }
+      else { S.toets = t; S.rijen = (await roep('lk_toets_resultaten', { p_id: t.id })).rijen; S.view = 'resultaten'; }
+    }
+    VAN.nieuw = VAN.bewerk = VAN.resultaten = null;
+    history.replaceState(null, '', location.pathname);
+  }
+
   // ---------- events
   function koppel() {
     const f = document.getElementById('loginform');
@@ -210,7 +229,7 @@
       try {
         const r = await API.call('lk_login', { p_wachtwoord: document.getElementById('pw').value });
         S.token = r.token; API.sessie.set('lk-token', r.token); S.fout = '';
-        await laad(); S.view = 'lijst';
+        await laad(); S.view = 'lijst'; await naarGevraagd();
       } catch (err) { S.fout = Toets.melding(err); }
       render();
     };
@@ -231,7 +250,8 @@
       const a = el.dataset.a, id = +el.dataset.id;
       try {
         if (a === 'afmelden') { API.call('lk_logout', { p_token: S.token }).catch(() => {}); API.sessie.del('lk-token'); S.token = null; S.view = 'login'; return render(); }
-        if (a === 'lijst') { await laad(); S.view = 'lijst'; S.bewerk = null; render(); return window.scrollTo(0, 0); }
+        if (a === 'terug') return terugNaarLeerpad();
+        if (a === 'lijst') { VAN.prog = null; await laad(); S.view = 'lijst'; S.bewerk = null; render(); return window.scrollTo(0, 0); }
         if (a === 'kopieer') { await navigator.clipboard.writeText(el.dataset.tekst).catch(() => {}); el.textContent = '✓ Gekopieerd'; return; }
         if (a === 'sleutelwis') {
           const ok = await Toets.modaal('SEB-sleutel wissen?', '<p>SEB-toetsen kunnen dan pas weer starten nadat je de sleutel opnieuw instelt in Safe Exam Browser.</p>', [['Annuleren', false, 'licht'], ['Wissen', true, 'rood']]);
@@ -260,6 +280,7 @@
           el.disabled = true;
           await roep('lk_toets_bewaar', { p_id: b.id, p_titel: b.titel, p_programma: b.programma, p_info: b.info, p_onderdelen: onderdelen(b),
             p_klassen: b.klassen, p_seb: b.seb, p_toon: b.toon, p_schudden: b.schudden });
+          if (VAN.prog) return terugNaarLeerpad();
           await laad(); S.view = 'lijst'; S.bewerk = null; render(); return window.scrollTo(0, 0);
         }
         if (a === 'open') {
@@ -295,6 +316,7 @@
 
   (async () => {
     if (S.token) { try { await laad(); S.view = 'lijst'; } catch (e) { API.sessie.del('lk-token'); S.token = null; S.view = 'login'; } }
+    if (S.view === 'lijst') await naarGevraagd();
     render();
   })();
 })();

@@ -397,7 +397,27 @@
       </table></div>
       <p class="klein legende"><span class="voortgang"><span class="g"></span></span> geslaagd
         <span class="voortgang"><span class="b"></span></span> open
-        <span class="voortgang"><span></span></span> vergrendeld</p>`}`;
+        <span class="voortgang"><span></span></span> vergrendeld</p>`}
+      ${toetsBlok()}`;
+  }
+
+  // ---------- toetsen (Safe Exam Browser) van dit leerpad, onderaan het overzicht. Bewerken en resultaten gebeuren op toetsen.html.
+  function toetsBlok() {
+    if (!S.toetsen) return '';
+    const c = encodeURIComponent(S.prog);
+    return `<div class="kaart lp-toetsen"><div class="werkbalk"><h2 class="vul" style="margin:0">🔒 Toetsen van dit leerpad</h2>
+        <a class="knop oranje" href="toetsen.html?nieuw=${c}">+ Nieuwe toets</a></div>
+      ${S.toetsen.length ? S.toetsen.map(t => `<div class="lp-toets">
+        <div><b>${esc(t.titel)}</b>
+          ${t.open ? '<span class="etiket groen">● Open</span>' : '<span class="etiket grijs">Dicht</span>'}
+          ${t.seb ? '<span class="etiket blauw">🔒 SEB</span>' : '<span class="etiket oranje">zonder SEB</span>'}
+          <div class="klein">${t.aantal} vragen · ${t.leerlingen} leerlingen${t.klassen.length ? ' (' + t.klassen.map(esc).join(', ') + ')' : ''} · <b>${t.ingediend}</b> ingediend${t.bezig ? `, <b>${t.bezig}</b> bezig` : ''}</div></div>
+        <div class="knoppen" style="justify-content:flex-start;margin-top:6px">
+          <button class="${t.open ? 'licht' : 'oranje'}" data-a="lptoetsopen" data-id="${t.id}" data-w="${t.open ? 0 : 1}">${t.open ? 'Toets sluiten' : 'Toets openzetten'}</button>
+          <a class="knop" href="toetsen.html?resultaten=${t.id}">Resultaten</a>
+          <a class="knop licht" href="toetsen.html?bewerk=${t.id}">Bewerken</a></div></div>`).join('')
+        : '<p class="klein">Nog geen toets voor dit leerpad. Leerlingen zien een toets onderaan hun leerpad zodra je hem openzet.</p>'}
+      <p class="klein"><a href="toetsen.html">Alle toetsen en de Safe Exam Browser-instellingen →</a></p></div>`;
   }
 
   // ---------- instaptoets: resultatenoverzicht (score op 100, niveau, per getallenverzameling)
@@ -1289,7 +1309,9 @@
     if (!Leerpaden.vind(S.prog)) S.prog = Leerpaden.lijst[0] && Leerpaden.lijst[0].code;
     S.P = Leerpaden.vind(S.prog);
   }
-  async function laadOverzicht() { S.data = await roep('lk_overzicht', { p_programma: S.prog }); S.instap = S.P && S.P.instaptoets ? await roep('lk_instaptoets', { p_programma: S.prog }) : null; }
+  async function laadOverzicht() { S.data = await roep('lk_overzicht', { p_programma: S.prog }); S.instap = S.P && S.P.instaptoets ? await roep('lk_instaptoets', { p_programma: S.prog }) : null;
+    S.toetsen = null; if (S.P && !S.P.instaptoets) { try { S.toetsen = (await roep('lk_toetsen', {})).toetsen.filter(t => t.programma === S.prog); } catch (e) { S.toetsen = null; } }
+  }
   async function laadDetail(id) { S.detail = await roep('lk_leerling', { p_id: id, p_programma: S.prog }); }
   async function laadAlle() { S.alle = await roep('lk_alle_leerlingen', {}); }
   async function naarOverzicht() { await laadOverzicht(); S.view = 'overzicht'; S.nieuw = null; S.detail = null; }
@@ -1382,6 +1404,7 @@
         if (a === 'overzicht') { await naarOverzicht(); return render(); }
         if (a === 'alle') { await laadAlle(); S.view = 'alle'; S.nieuw = null; return render(); }
         if (a === 'vernieuw') { await laadOverzicht(); return render(); }
+        if (a === 'lptoetsopen') { await roep('lk_toets_zet', { p_id: +el.dataset.id, p_open: el.dataset.w === '1', p_toon: null }); await laadOverzicht(); return render(); }
         if (a === 'leerling') { await laadDetail(el.dataset.id); S.view = 'leerling'; render(); return window.scrollTo(0, 0); }
         if (a === 'toevoegen') { S.terugNa = S.view === 'alle' ? 'alle' : 'overzicht'; S.view = 'toevoegen'; S.nieuw = null; return render(); }
         if (a === 'rapport') { const t = el.textContent; el.disabled = true; el.textContent = 'Bezig…'; await rapport(el.dataset.id); el.disabled = false; el.textContent = t; return; }
@@ -1530,6 +1553,12 @@
 
   (async () => {
     if (S.token) { try { await laadProgrammas(); await laadAlle(); S.view = 'boom'; Beheer.naLogin(); } catch (e) { S.token = null; S.view = 'login'; } }
+    // terug van toetsen.html: leerkracht.html?prog=<code> opent meteen het overzicht van dat leerpad
+    const urlProg = new URLSearchParams(location.search).get('prog');
+    if (S.token && urlProg && Leerpaden.vind(urlProg)) {
+      try { S.prog = urlProg; S.P = Leerpaden.vind(urlProg); API.sessie.set('lk-prog', urlProg); await naarOverzicht(); } catch (e) { }
+      history.replaceState(null, '', location.pathname);
+    }
     render();
   })();
 })();

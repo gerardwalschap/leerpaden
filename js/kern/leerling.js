@@ -11,6 +11,7 @@
     status: null, view: 'login', vak: null, deel: null, tab: 'theorie',
     oef: {}, test: null, fout: '', bezig: false,
     menu: null, knop: null, ctx: null, statussen: {}, // menu: tegels → knoppen → leerpad/spellen (js/menu.js)
+    toetsen: null, // toetsen (Safe Exam Browser) die voor deze leerling openstaan of gemaakt zijn
     meldingen: null, terug: null, // eigen meldingen (🐞) met de reactie; terug: scherm om naar terug te keren
   };
   const DELEN = () => S.P.delen;
@@ -210,9 +211,35 @@
     if (keuze && keuze.code === urlProg && urlDeel && deelVan(urlDeel) && info(urlDeel).open && !S.P.instaptoets) Object.assign(S, { view: 'deel', deel: urlDeel, tab: 'theorie' });
     laadStatussen().then(() => { if (S.view === 'kies') render(); });
     laadMeldingen().then(() => { if (S.view === 'kies' || S.view === 'pad') render(); });
+    laadToetsen().then(() => { if (S.view === 'pad') render(); });
   }
 
   // ---------- eigen meldingen (🐞) en de reactie erop
+  // ---------- toetsen in Safe Exam Browser: onderaan het leerpad waar ze bij horen
+  async function laadToetsen() {
+    try { S.toetsen = ((await roep('ll_toetsen', {})) || {}).toetsen || []; } catch (e) { S.toetsen = []; }
+  }
+  function toetsBlok() {
+    const L = (S.toetsen || []).filter(t => t.programma === S.prog);
+    if (!L.length) return '';
+    const pad = location.pathname.replace(/[^/]*$/, '');
+    const seb = (location.protocol === 'https:' ? 'sebs://' : 'seb://') + location.host + pad + 'toets.seb';
+    const datum = (iso) => iso ? new Date(iso).toLocaleString('nl-BE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '';
+    return `<div class="kaart lp-toetsen"><h2 style="margin-top:0">🔒 Toets</h2>
+      ${L.map(t => {
+        const a = t.afname, klaar = a && a.status === 'ingediend';
+        const knop = !t.open || klaar ? ''
+          : t.seb ? `<a class="knop oranje" href="${esc(seb)}">${a ? 'Verder met de toets' : 'Start de toets'} in Safe Exam Browser</a>
+              <p class="klein">Start Safe Exam Browser niet? Download dan <a href="toets.seb" download>toets.seb</a> en open dat bestand.</p>`
+          : `<a class="knop oranje" href="toets.html">${a ? 'Verder met de toets' : 'Start de toets'}</a>`;
+        return `<div class="lp-toets"><b>${esc(t.titel)}</b> <span class="klein">· ${t.aantal} vragen</span>
+          ${klaar ? `<span class="etiket groen">✓ Ingediend ${esc(datum(a.ingediend))}</span>${a.score != null ? ` <span class="etiket blauw">${a.score}/${a.max}</span>` : ''}`
+            : a ? '<span class="etiket oranje">Bezig</span>' : t.open ? '<span class="etiket oranje">Staat open</span>' : '<span class="etiket grijs">Gesloten</span>'}
+          ${t.info && !klaar ? `<p class="klein">${esc(t.info)}</p>` : ''}
+          ${knop ? `<div style="margin-top:8px">${knop}</div>` : ''}</div>`;
+      }).join('')}</div>`;
+  }
+
   async function laadMeldingen() {
     try { S.meldingen = (await roep('ll_meldingen', {})) || []; } catch (e) { if (S.meldingen === null) S.meldingen = []; }
   }
@@ -388,6 +415,7 @@
       <p class="klein">Geslaagd: ${ok} van ${nrs.length} delen${totaal < DELEN().length ? ' · nog niet alle delen zijn beschikbaar' : ''}.</p>
       ${groepen.map(g => `${g.titel ? `<div class="groep-titel">${esc(g.titel)}</div>` : ''}
         <div class="pad">${g.delen.map(nr => deelVan(nr)).filter(Boolean).map(stapKnop).join('')}</div>`).join('')}
+      ${toetsBlok()}
       ${sp}`;
   }
 
@@ -870,7 +898,7 @@
         if (a === 'vak') { S.vak = el.dataset.vak || null; S.menu = null; S.knop = null; bewaarPlek(); return render(); }
         if (a === 'spel') { el.disabled = true; return await openSpel(el.dataset.code); }
         if (a === 'pad' && S.P && S.P.instaptoets) { leesTestInvoer(); Object.assign(S, { view: 'deel', deel: 1, tab: 'test' }); if (S.test && S.test.resultaat) S.test = null; render(); return window.scrollTo(0, 0); }
-        if (a === 'pad') { leesTestInvoer(); S.view = 'pad'; if (S.test && S.test.resultaat) S.test = null; render(); return window.scrollTo(0, 0); }
+        if (a === 'pad') { laadToetsen().then(() => { if (S.view === 'pad') render(); }); leesTestInvoer(); S.view = 'pad'; if (S.test && S.test.resultaat) S.test = null; render(); return window.scrollTo(0, 0); }
         if (a === 'deel') { leesTestInvoer(); S.view = 'deel'; S.deel = +el.dataset.nr; S.tab = 'theorie'; if (S.test && (S.test.resultaat || S.test.deel !== S.deel)) S.test = null; render(); return window.scrollTo(0, 0); }
         if (a === 'tab') {
           leesTestInvoer(); S.tab = el.dataset.tab;
