@@ -404,9 +404,7 @@
   // ---------- toetsen (Safe Exam Browser) van dit leerpad, onderaan het overzicht. Bewerken en resultaten gebeuren op toetsen.html.
   function toetsBlok() {
     if (!S.toetsen) return '';
-    const c = encodeURIComponent(S.prog);
-    return `<div class="kaart lp-toetsen"><div class="werkbalk"><h2 class="vul" style="margin:0">🔒 Toetsen van dit leerpad</h2>
-        <a class="knop oranje" href="toetsen.html?nieuw=${c}">+ Nieuwe toets</a></div>
+    return `<div class="kaart lp-toetsen"><h2 style="margin-top:0">🔒 Toetsen van dit leerpad</h2>
       ${S.toetsen.length ? S.toetsen.map(t => `<div class="lp-toets">
         <div><b>${esc(t.titel)}</b>
           ${t.open ? '<span class="etiket groen">● Open</span>' : '<span class="etiket grijs">Dicht</span>'}
@@ -416,7 +414,7 @@
           <button class="${t.open ? 'licht' : 'oranje'}" data-a="lptoetsopen" data-id="${t.id}" data-w="${t.open ? 0 : 1}">${t.open ? 'Toets sluiten' : 'Toets openzetten'}</button>
           <a class="knop" href="toetsen.html?resultaten=${t.id}">Resultaten</a>
           <a class="knop licht" href="toetsen.html?bewerk=${t.id}">Bewerken</a></div></div>`).join('')
-        : '<p class="klein">Nog geen toets voor dit leerpad. Leerlingen zien een toets onderaan hun leerpad zodra je hem openzet.</p>'}
+        : '<p class="klein">Nog geen toets voor dit leerpad. Vraag Claude om er een toe te voegen. Leerlingen zien een toets onderaan hun leerpad zodra je hem openzet.</p>'}
       <p class="klein"><a href="toetsen.html">Alle toetsen en de Safe Exam Browser-instellingen →</a></p></div>`;
   }
 
