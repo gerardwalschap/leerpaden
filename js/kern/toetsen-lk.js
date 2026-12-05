@@ -15,7 +15,11 @@
   // Vanuit een leerpad op leerkracht.html: ?nieuw=<leerpad>, ?bewerk=<id> of ?resultaten=<id>. Daarna terug naar dat leerpad.
   const URLP = new URLSearchParams(location.search);
   const VAN = { nieuw: URLP.get('nieuw'), bewerk: +URLP.get('bewerk') || null, resultaten: +URLP.get('resultaten') || null, prog: null };
-  const terugNaarLeerpad = () => { location.href = 'leerkracht.html?prog=' + encodeURIComponent(VAN.prog); };
+  // Geopend in een apart venster vanuit het leerpad? Dan gewoon dit venster sluiten (het leerpad staat nog open in het andere).
+  const terugNaarLeerpad = () => {
+    if (window.opener && !window.opener.closed) { window.close(); if (!window.closed) location.href = 'leerkracht.html?prog=' + encodeURIComponent(VAN.prog); return; }
+    location.href = 'leerkracht.html?prog=' + encodeURIComponent(VAN.prog);
+  };
 
   async function roep(fn, params = {}) {
     try { return await API.call(fn, { p_token: S.token, ...params }); }
@@ -37,7 +41,7 @@
       <div class="logo">Toetsen in Safe Exam Browser<small>Leerkracht · ${esc(CONFIG.ONDERTITEL || '')}</small></div>
       <div class="auteur" title="Gerard Walschap"><span class="auteur-foto" role="img" aria-label="Gerard Walschap"></span><span class="auteur-naam">Gerard Walschap</span></div>
       ${S.token ? `<div class="rechts">
-        ${VAN.prog ? `<button class="licht" data-a="terug">← Terug naar ${esc(progTitel(VAN.prog))}</button>` : ''}
+        ${VAN.prog ? `<button class="licht" data-a="terug">${window.opener ? '✕ Sluiten' : '← Terug naar ' + esc(progTitel(VAN.prog))}</button>` : ''}
         ${S.view !== 'lijst' ? '<button class="licht" data-a="lijst">← Alle toetsen</button>' : ''}
         <a class="knop licht" href="leerkracht.html">Leerpaden</a>
         <button class="licht" data-a="afmelden">Afmelden</button></div>` : ''}
