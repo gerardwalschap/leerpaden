@@ -92,15 +92,16 @@
     const progs = Leerpaden.lijst;
     return `${API.DEMO ? '<div class="demo-band">DEMO — gegevens blijven enkel in deze browser · leerkracht-wachtwoord: demo · <a href="index.html">naar de leerlingenpagina</a></div>' : ''}
       <header class="balk"><div class="schoollogo" role="img" aria-label="De Resonant"></div>
-        <div class="logo">${esc(CONFIG.TITEL || 'Leerpaden')}<small>Leerkracht${S.P && !['alle', 'boom', 'afdruk', 'spellen', 'spel', 'beheer', 'meldingen'].includes(S.view) ? ' · ' + esc(S.P.titel) : ''}</small></div>
+        <div class="logo">${esc(CONFIG.TITEL || 'Leerpaden')}<small>Leerkracht${S.P && !['alle', 'boom', 'afdruk', 'spellen', 'spel', 'beheer', 'meldingen', 'remed'].includes(S.view) ? ' · ' + esc(S.P.titel) : ''}</small></div>
         <div class="auteur" title="Gerard Walschap"><span class="auteur-foto" role="img" aria-label="Gerard Walschap"></span><span class="auteur-naam">Gerard Walschap</span></div>
         ${S.token ? `<div class="rechts"><button class="licht" data-a="afmelden">Afmelden</button></div>` : ''}
       </header>
       ${S.token && S.view !== 'login' ? `<nav class="progtabs">
         <button class="ptab ${S.view === 'boom' ? 'actief' : ''}" data-a="boom" data-niveau="${S.boomVak ? 'vak' : S.boomKlas ? 'klas' : 'klassen'}" data-klas="${esc(S.boomKlas || '')}" data-vak="${esc(S.boomVak || '')}">🏫 Klassen en leerpaden</button>
-        ${S.P && !['boom', 'alle', 'afdruk', 'spellen', 'spel', 'beheer', 'meldingen'].includes(S.view) ? `<button class="ptab actief" data-a="overzicht">${esc(S.P.titel)}</button>` : ''}
+        ${S.P && !['boom', 'alle', 'afdruk', 'spellen', 'spel', 'beheer', 'meldingen', 'remed'].includes(S.view) ? `<button class="ptab actief" data-a="overzicht">${esc(S.P.titel)}</button>` : ''}
         ${S.view === 'spel' && spelVind(S.spel) ? `<button class="ptab actief" data-a="openspel" data-code="${esc(S.spel)}">${esc(progTitel(S.spel))}</button>` : ''}
         <button class="ptab ${S.view === 'alle' ? 'actief' : ''}" data-a="alle">👥 Alle leerlingen</button>
+        <button class="ptab ${S.view === 'remed' ? 'actief' : ''}" data-a="remed" title="Remediëringstrajecten op maat, per leerling (na de klassenraad)">🛟 Remediëringen</button>
         <button class="ptab ${S.view === 'afdruk' ? 'actief' : ''}" data-a="afdruk">🖨️ Afdrukcentrum</button>
         <button class="ptab ${S.view === 'meldingen' ? 'actief' : ''}" data-a="meldingen" title="Foutjes die leerlingen meldden, met de uitleg wat er aangepast werd">🐞 Meldingen${S.binfo && (S.binfo.nieuwe_meldingen + S.binfo.ongelezen_reacties) ? `<span class="tabteller">${S.binfo.nieuwe_meldingen + S.binfo.ongelezen_reacties}</span>` : ''}</button>
         <button class="ptab ${S.view === 'beheer' ? 'actief' : ''}" data-a="beheer" title="Back-ups, archief en het schooljaar afsluiten">🗂️ Beheer</button>
@@ -336,6 +337,7 @@
     if (S.view === 'leerling') h = vLeerling();
     if (S.view === 'toevoegen') h = vToevoegen();
     if (S.view === 'alle') h = vAlle();
+    if (S.view === 'remed') h = vRemed();
     if (S.view === 'boom') h = vBoom();
     if (S.view === 'afdruk') h = vAfdruk();
     if (S.view === 'spellen') h = vSpellen();
@@ -916,10 +918,16 @@
       for (const h of V.hoofdstukken) for (const c of (h.spellen || [])) if (!gezien.has(c) && spelVind(c)) { gezien.add(c); sp.push(c); }
       if (sp.length) groepen.push({ titel: `🎮 Spellen · ${Catalogus.klassenMetVak(vak).join(' · ')}`, eigen: !!(kl && kl.vakken.includes(vak)), codes: sp });
     }
-    const rest = [...Leerpaden.lijst, ...SPELLEN()].map(p => p.code).filter(c => !gezien.has(c));
+    // Met een klas: enkel de leerpaden van die klas (koppelen aan leerpaden van een andere klas kan niet meer).
+    if (kl) return groepen.filter(g => g.eigen);
+    const rest = [...Leerpaden.lijst, ...SPELLEN()].map(p => p.code).filter(c => !gezien.has(c) && !Catalogus.isRemediering(c));
     if (rest.length) groepen.push({ titel: 'Overige leerpaden', eigen: false, codes: rest });
     return groepen;
   }
+  // Leerlingen die (niet) aan een leerpad gekoppeld mogen worden (enkel leerpaden van hun eigen klas).
+  const magKoppelen = (l, code) => Catalogus.magKoppelen(code, l.klas);
+  const nietToegelaten = (lijst, code) => `<p>Een leerling kan enkel gekoppeld worden aan een leerpad van zijn eigen klas. <b>${esc(progTitel(code))}</b> hoort niet bij de klas van:</p>
+    <p class="klein">${lijst.map(l => `${esc(l.voornaam)} ${esc(l.naam)} (${esc(l.klas || 'geen klas')})`).join(', ')}</p>`;
   const klasnaamKlas = (k) => (k && typeof Catalogus !== 'undefined') ? Catalogus.klasVan(k) : null;
   const filterAlle = (lijst) => filter(lijst).filter(l => !S.lpFilter || (S.lpFilter === '-' ? !l.programmas.length : l.programmas.includes(S.lpFilter)));
   const lpOpties = (gekozen, metGeen) => lpGroepen(S.klas).map(g => `<optgroup label="${esc(g.titel)}">${g.codes.map(c => `<option value="${esc(c)}" ${c === gekozen ? 'selected' : ''}>${esc(progTitel(c))}</option>`).join('')}</optgroup>`).join('')
@@ -956,6 +964,38 @@
           <td><div class="lpchips">${chips(l)}<button type="button" class="lpplus" data-a="lpplus" data-id="${l.id}">+ leerpad</button></div></td>
           <td class="klein">${datum(l.laatst_actief)}</td></tr>`).join('') : `<tr><td colspan="7" class="klein">Geen leerlingen voor deze filter.</td></tr>`}
       </table></div>` : ''}`;
+  }
+
+  // ---------- 🛟 Remediëringen: trajecten op maat, per leerling (na de klassenraad)
+  function vRemed() {
+    const C = Catalogus.C, klassen = C.klassen.map(k => k.code);
+    const k = S.remKlas && klassen.includes(S.remKlas) ? S.remKlas : '';
+    const ll = k ? leerlingenVanKlas(k).slice().sort((a, b) => (a.naam + a.voornaam).localeCompare(b.naam + b.voornaam)) : [];
+    const l = ll.find(x => x.id === S.remLL) || null;
+    const trajecten = k ? Catalogus.remedieringenVoor(k).filter(c => Leerpaden.vind(c)) : [];
+    const lopend = (S.alle || []).flatMap(x => x.programmas.filter(c => Catalogus.isRemediering(c)).map(c => ({ l: x, c })))
+      .sort((a, b) => (a.l.klas + a.l.naam + a.l.voornaam).localeCompare(b.l.klas + b.l.naam + b.l.voornaam));
+    return `<h1>🛟 Remediëringen</h1>
+      <p class="klein">Een remediëringstraject maken we op maat voor één leerling, na de klassenraad, op basis van het rapportcommentaar (Skore).
+        Hier koppel je de leerling aan zijn traject. Hij ziet het dan als <b>Remediëring wiskunde</b>, apart van zijn gewone leerpaden.
+        Het rapport (PDF) krijgt de titel <i>Remediëring wiskunde</i>.</p>
+      <div class="kaart"><h2 style="margin-top:0">Leerling koppelen aan een remediëringstraject</h2>
+        <div class="filters">
+          <select id="remklas" aria-label="Klas"><option value="">1. Kies een klas</option>${klassen.map(c => `<option value="${esc(c)}" ${c === k ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+          <select id="remll" aria-label="Leerling" ${k ? '' : 'disabled'}><option value="">2. Kies een leerling</option>${ll.map(x => `<option value="${x.id}" ${l && x.id === l.id ? 'selected' : ''}>${esc(x.naam)} ${esc(x.voornaam)} (${esc(x.klas)})</option>`).join('')}</select>
+          <select id="remtraject" aria-label="Remediëringstraject" ${k && trajecten.length ? '' : 'disabled'}><option value="">3. Kies het traject</option>${trajecten.map(c => `<option value="${esc(c)}" ${c === S.remTraject ? 'selected' : ''}>${esc(progTitel(c))}</option>`).join('')}</select>
+          <button data-a="remkoppel" ${l && trajecten.length ? '' : 'disabled'}>Koppelen</button>
+        </div>
+        ${k && !trajecten.length ? `<p class="klein">Voor <b>${esc(k)}</b> is er nog geen remediëringstraject. Dat maken we samen, specifiek voor de leerling, op basis van zijn rapportcommentaar. Daarna verschijnt het hier.</p>` : ''}
+        ${k && !ll.length ? `<p class="klein">Geen actieve leerlingen in ${esc(k)}.</p>` : ''}
+      </div>
+      <div class="kaart tabelwrap"><h2 style="margin-top:0">Lopende remediëringen <span class="klein">(${lopend.length})</span></h2>
+        ${lopend.length ? `<table class="lijst"><tr><th>Leerling</th><th>Klas</th><th>Remediëringstraject</th><th>Laatst actief</th><th></th></tr>
+          ${lopend.map(({ l: x, c }) => `<tr><td><b>${esc(x.naam)} ${esc(x.voornaam)}</b></td><td>${esc(x.klas)}</td><td>${esc(progTitel(c))}</td><td class="klein">${datum(x.laatst_actief)}</td>
+            <td><button class="licht klein-knop" data-a="prog" data-code="${esc(c)}">Opvolgen en rapport</button>
+              <button class="licht klein-knop" data-a="ontkoppel" data-id="${x.id}" data-code="${esc(c)}" title="Resultaten blijven bewaard">Ontkoppelen</button></td></tr>`).join('')}</table>`
+        : '<p class="klein">Nog geen leerlingen in remediëring.</p>'}
+      </div>`;
   }
 
   function leesNamen() {
@@ -1009,7 +1049,8 @@
     const delen = DELEN().filter(d => d.klaar || info(st, d.nr).oef.aantal || info(st, d.nr).testen.length);
     const kaal = (s) => s.replace(/<[^>]+>/g, '');
     const opg = (v) => esc(v.rapport || W.platteTekst(v.tex || v.html || ''));
-    return `<div class="kopband"><div><h1>Rapport ${esc(S.P.soort || 'leerpad')}: ${esc(S.P.titel)}</h1>
+    const remed = Catalogus.isRemediering(S.prog);
+    return `<div class="kopband"><div><h1>${remed ? `Remediëring wiskunde: ${esc(S.P.titel)}` : `Rapport ${esc(S.P.soort || 'leerpad')}: ${esc(S.P.titel)}`}</h1>
         <div><b>${esc(l.voornaam)} ${esc(l.naam)}</b> · ${esc(l.klas)} · gebruikersnaam ${esc(l.gebruikersnaam)}</div></div>
         <div style="text-align:right"><img src="${LOGO}" alt="${esc(CONFIG.SCHOOL || 'De Resonant')}" style="height:28px"><br>${datum(new Date().toISOString())}</div></div>
       <table>${rij(['Delen geslaagd', 'Nu bezig met', 'Oefeningen', 'Laatst actief'], true)}
@@ -1049,7 +1090,7 @@
   async function rapport(id) {
     try {
       const det = (S.detail && S.detail.leerling.id === id) ? S.detail : await roep('lk_leerling', { p_id: id, p_programma: S.prog });
-      await maakPDF(rapportHTML(det), `Rapport_${bestandsnaam(S.P.titel)}_${bestandsnaam(det.leerling.naam + '_' + det.leerling.voornaam)}_${vandaag()}.pdf`);
+      await maakPDF(rapportHTML(det), `${Catalogus.isRemediering(S.prog) ? 'Remediering_wiskunde' : 'Rapport'}_${bestandsnaam(S.P.titel)}_${bestandsnaam(det.leerling.naam + '_' + det.leerling.voornaam)}_${vandaag()}.pdf`);
     } catch (e) { modaal('Rapport mislukt', `<p>${esc(e.message)}</p>`, [['OK', 1]]); }
   }
   async function klasrapport(knop) {
@@ -1065,7 +1106,7 @@
       for (let i = 0; i < ll.length; i++) { knop.textContent = `Bezig… ${i + 1}/${ll.length}`; dets.push(await roep('lk_leerling', { p_id: ll[i].id, p_programma: S.prog })); }
       knop.textContent = 'PDF maken…';
       const html = `<div class="rapport">${RAPPORTSTIJL}${dets.map((d, i) => `<div class="${i ? 'nieuwe-pagina' : ''}">${rapportBlok(d, volledig)}</div>`).join('')}</div>`;
-      await maakPDF(html, `Rapporten_${bestandsnaam(S.P.titel)}_${bestandsnaam(S.klas || 'alle')}_${vandaag()}.pdf`);
+      await maakPDF(html, `${Catalogus.isRemediering(S.prog) ? 'Remediering_wiskunde' : 'Rapporten'}_${bestandsnaam(S.P.titel)}_${bestandsnaam(S.klas || 'alle')}_${vandaag()}.pdf`);
     } catch (e) { modaal('Rapport mislukt', `<p>${esc(e.message)}</p>`, [['OK', 1]]); }
     knop.disabled = false; knop.textContent = `Rapporten van deze ${ll.length} (PDF)`;
   }
@@ -1347,11 +1388,19 @@
     app.querySelectorAll('input.sel').forEach(c => c.onchange = () => { c.checked ? S.selectie.add(c.dataset.id) : S.selectie.delete(c.dataset.id); render(); });
     const as = document.getElementById('allesel');
     if (as) as.onchange = () => { filterAlle(S.alle).forEach(l => as.checked ? S.selectie.add(l.id) : S.selectie.delete(l.id)); render(); };
+    const rk = document.getElementById('remklas');
+    if (rk) rk.onchange = () => { S.remKlas = rk.value; S.remLL = null; S.remTraject = null; render(); };
+    const rl = document.getElementById('remll');
+    if (rl) rl.onchange = () => { S.remLL = rl.value || null; render(); };
+    const rt = document.getElementById('remtraject');
+    if (rt) rt.onchange = () => { S.remTraject = rt.value || null; };
     const lf = document.getElementById('lpfilter');
     if (lf) lf.onchange = () => { S.lpFilter = lf.value; render(); };
     const bp = document.getElementById('bulkprog');
     if (bp) bp.onchange = () => { S.bulkProg = bp.value; }; // keuze onthouden: anders springt de lijst terug bij elk vinkje
     app.querySelectorAll('input.insch').forEach(c => c.onchange = async () => {
+      const ll = (S.alle || []).find(x => x.id === c.dataset.id);
+      if (c.checked && ll && !magKoppelen(ll, c.dataset.code)) { c.checked = false; return modaal('Koppelen kan niet', nietToegelaten([ll], c.dataset.code), [['OK', 1]]); }
       c.disabled = true;
       try {
         await roep('lk_inschrijven', { p_ids: [c.dataset.id], p_programma: c.dataset.code, p_aan: c.checked });
@@ -1401,6 +1450,15 @@
         if (a === 'prog') { S.prog = el.dataset.code; S.P = Leerpaden.vind(S.prog); API.sessie.set('lk-prog', S.prog); await naarOverzicht(); return render(); }
         if (a === 'overzicht') { await naarOverzicht(); return render(); }
         if (a === 'alle') { await laadAlle(); S.view = 'alle'; S.nieuw = null; return render(); }
+        if (a === 'remed') { await laadAlle(); S.view = 'remed'; S.nieuw = null; render(); return window.scrollTo(0, 0); }
+        if (a === 'remkoppel') {
+          const l = (S.alle || []).find(x => x.id === S.remLL), code = document.getElementById('remtraject').value;
+          if (!l || !code) return modaal('Nog niet volledig', '<p>Kies een klas, een leerling en een remediëringstraject.</p>', [['OK', 1]]);
+          if (!magKoppelen(l, code)) return modaal('Koppelen kan niet', nietToegelaten([l], code), [['OK', 1]]);
+          if (l.programmas.includes(code)) { S.melding = `${esc(l.voornaam)} ${esc(l.naam)} is al gekoppeld aan ${esc(progTitel(code))}.`; return render(); }
+          await roep('lk_inschrijven', { p_ids: [l.id], p_programma: code, p_aan: true });
+          await laadAlle(); S.melding = `${esc(l.voornaam)} ${esc(l.naam)} is gekoppeld aan de remediëring ${esc(progTitel(code))}.`; return render();
+        }
         if (a === 'vernieuw') { await laadOverzicht(); return render(); }
         if (a === 'lptoetsvenster') { window.open(el.dataset.url, '_blank'); return; }
         if (a === 'lptoetsopen') { await roep('lk_toets_zet', { p_id: +el.dataset.id, p_open: el.dataset.w === '1', p_toon: null }); await laadOverzicht(); return render(); }
@@ -1449,7 +1507,12 @@
         if (a === 'maak') {
           const lijst = leesNamen();
           if (!lijst.length) return modaal('Geen namen', '<p>Typ minstens één naam.</p>', [['OK', 1]]);
-          const koppelNu = document.getElementById('koppelnu').checked;
+          let koppelNu = document.getElementById('koppelnu').checked;
+          const fout = koppelNu ? lijst.filter(l => !magKoppelen(l, S.prog)) : [];
+          if (fout.length) {
+            if (!await modaal('Klas past niet bij dit leerpad', nietToegelaten(fout, S.prog) + '<p>De accounts worden wel gemaakt, maar <b>zonder</b> koppeling aan dit leerpad. Controleer de klasnaam.</p>', [['Annuleren', 0, 'licht'], ['Accounts maken zonder koppeling', 1]])) return;
+            koppelNu = false;
+          }
           const r = await roep('lk_leerlingen_toevoegen', { p_lijst: lijst, p_programma: koppelNu ? S.prog : null });
           S.nieuw = { lijst: r, code: koppelNu ? S.prog : null, terug: S.terugNa === 'alle' ? 'alle' : 'overzicht' };
           return render();
@@ -1464,7 +1527,8 @@
         }
         if (a === 'lpplus') {
           const l = S.alle.find(x => x.id === el.dataset.id); if (!l) return;
-          const groepen = lpGroepen(l.klas), heeft = new Set(l.programmas);
+          if (!klasnaamKlas(l.klas)) return modaal('Geen leerpaden voor deze klas', `<p>Voor klas <b>${esc(l.klas || '(leeg)')}</b> zijn er (nog) geen leerpaden. Een leerling kan enkel gekoppeld worden aan leerpaden van zijn eigen klas.</p>`, [['OK', 1]]);
+          const groepen = lpGroepen(l.klas), heeft = new Set(l.programmas), getoond = new Set(groepen.flatMap(g => g.codes));
           const blok = (g) => `<div class="lpgroep"><div class="lpgroep-titel">${esc(g.titel)}</div>${g.codes.map(c => `<label class="lpkeuze"><input type="checkbox" value="${esc(c)}" ${heeft.has(c) ? 'checked' : ''}> ${esc(progTitel(c))}</label>`).join('')}</div>`;
           const eigen = groepen.filter(g => g.eigen), andere = groepen.filter(g => !g.eigen);
           const keuze = await modaal(`Leerpaden van ${esc(l.voornaam)} ${esc(l.naam)}`, `<p class="klein">${esc(l.klas)} · vink aan om te koppelen, uit om te ontkoppelen (resultaten blijven bewaard).</p>
@@ -1472,16 +1536,20 @@
             ${andere.length ? (eigen.length ? `<details ${andere.some(g => g.codes.some(c => heeft.has(c))) ? 'open' : ''}><summary>Leerpaden van andere klassen</summary>${andere.map(blok).join('')}</details>` : andere.map(blok).join('')) : ''}</div>`,
             [['Annuleren', null, 'licht'], ['Opslaan', (m) => [...m.querySelectorAll('.lpkeuzes input')].filter(i => i.checked).map(i => i.value)]]);
           if (!keuze) return;
-          const nieuw = new Set(keuze), aan = keuze.filter(c => !heeft.has(c)), uit = l.programmas.filter(c => !nieuw.has(c));
+          const nieuw = new Set(keuze), aan = keuze.filter(c => !heeft.has(c)), uit = l.programmas.filter(c => getoond.has(c) && !nieuw.has(c)); // remediëringen e.d. (niet in de lijst) blijven staan
           for (const c of aan) await roep('lk_inschrijven', { p_ids: [l.id], p_programma: c, p_aan: true });
           for (const c of uit) await roep('lk_inschrijven', { p_ids: [l.id], p_programma: c, p_aan: false });
           if (aan.length || uit.length) { await laadAlle(); S.melding = `${esc(l.voornaam)} ${esc(l.naam)}: ${[aan.length ? `gekoppeld aan ${aan.map(c => esc(progTitel(c))).join(', ')}` : '', uit.length ? `ontkoppeld van ${uit.map(c => esc(progTitel(c))).join(', ')}` : ''].filter(Boolean).join(' · ')}.`; }
           return render();
         }
         if (a === 'bulk') {
-          const ids = [...S.selectie].filter(id => S.alle.some(l => l.id === id)), code = document.getElementById('bulkprog').value, aan = el.dataset.aan === '1';
+          const code = document.getElementById('bulkprog').value, aan = el.dataset.aan === '1';
+          const gekozen = S.alle.filter(l => S.selectie.has(l.id)), fout = aan ? gekozen.filter(l => !magKoppelen(l, code)) : [];
+          const ids = gekozen.filter(l => !fout.includes(l)).map(l => l.id);
+          if (fout.length && !ids.length) return modaal('Koppelen kan niet', nietToegelaten(fout, code), [['OK', 1]]);
+          if (fout.length && !await modaal('Niet iedereen kan gekoppeld worden', nietToegelaten(fout, code) + `<p>De andere ${ids.length} leerling(en) koppelen?</p>`, [['Annuleren', 0, 'licht'], ['Koppelen', 1]])) return;
           await roep('lk_inschrijven', { p_ids: ids, p_programma: code, p_aan: aan });
-          await laadAlle(); S.melding = `${ids.length} leerling(en) ${aan ? 'gekoppeld aan' : 'ontkoppeld van'} ${esc(progTitel(code))}.`; return render();
+          await laadAlle(); S.melding = `${ids.length} leerling(en) ${aan ? 'gekoppeld aan' : 'ontkoppeld van'} ${esc(progTitel(code))}.${fout.length ? ` ${fout.length} niet gekoppeld (andere klas).` : ''}`; return render();
         }
         if (a === 'bulkreset') {
           const ll = S.alle.filter(l => S.selectie.has(l.id));

@@ -23,6 +23,13 @@ window.CATALOGUS = {
     { code: '7VJHO', vakken: ['wisk-7vjho'] },
   ],
 
+  // Remediëringstrajecten: per leerling op maat gemaakt (na de klassenraad, op basis van het
+  // rapportcommentaar uit Skore). Ze staan NIET in een vak/hoofdstuk, maar in het tabblad
+  // 🛟 Remediëringen. Het programmabestand krijgt  remediering: true.
+  //   { code: 'rem-5ww-naam-voornaam', klas: '5WW' }
+  remedieringen: [
+  ],
+
   // Vakken = de wiskundemappen in OneDrive > Vakken.
   vakken: {
     'twisk-4bw': {
@@ -164,5 +171,20 @@ window.Catalogus = (() => {
   // Hoort een leerling (klasnaam) bij klas k?
   const inKlas = (klasnaam, k) => { const kl = klasVan(klasnaam); return !!kl && kl.code === k; };
 
-  return { C, klasVan, plaatsenVan, plaatsVoor, klassenMetVak, inKlas };
+  // Remediëringstrajecten
+  const remediering = (code) => (C.remedieringen || []).find(r => r.code === code) || null;
+  const isRemediering = (code) => !!remediering(code) || !!(window.Leerpaden && Leerpaden.vind(code) && Leerpaden.vind(code).remediering);
+  const remedieringenVoor = (k) => (C.remedieringen || []).filter(r => r.klas === k).map(r => r.code);
+
+  // Mag een leerling (klasnaam) aan dit leerpad/spel gekoppeld worden?
+  // Enkel leerpaden en spellen uit de vakken van zijn eigen klas, en remediëringen voor zijn klas.
+  function magKoppelen(code, klasnaam) {
+    const kl = klasVan(klasnaam);
+    if (!kl) return false;
+    const r = remediering(code);
+    if (r) return r.klas === kl.code;
+    return kl.vakken.some(vak => C.vakken[vak].hoofdstukken.some(h => (h.leerpaden || []).includes(code) || (h.spellen || []).includes(code)));
+  }
+
+  return { C, klasVan, plaatsenVan, plaatsVoor, klassenMetVak, inKlas, magKoppelen, isRemediering, remedieringenVoor };
 })();

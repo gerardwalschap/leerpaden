@@ -346,9 +346,10 @@
     const kl = S.leerling ? S.leerling.klas : '';
     const groepen = new Map();
     for (const p of beschikbaar()) {
-      const pl = window.Catalogus ? Catalogus.plaatsVoor(p.code, kl) : null;
-      const sleutel = pl ? pl.vak : '_overig';
-      if (!groepen.has(sleutel)) groepen.set(sleutel, { vak: sleutel, naam: pl ? pl.V.naam : 'Andere leerpaden', items: [] });
+      const remed = window.Catalogus && Catalogus.isRemediering && Catalogus.isRemediering(p.code);
+      const pl = window.Catalogus && !remed ? Catalogus.plaatsVoor(p.code, kl) : null;
+      const sleutel = remed ? '_remed' : pl ? pl.vak : '_overig';
+      if (!groepen.has(sleutel)) groepen.set(sleutel, { vak: sleutel, naam: remed ? '🛟 Remediëring wiskunde' : pl ? pl.V.naam : 'Andere leerpaden', items: [] });
       groepen.get(sleutel).items.push({ p, P: Leerpaden.vind(p.code), h: pl ? pl.h : null });
     }
     // Spellen uit een menu: hun vak moet ook zichtbaar zijn (ook zonder leerpad).
@@ -358,7 +359,7 @@
     }
     const lijst = [...groepen.values()];
     // Twee vakken met dezelfde naam (bv. "Wiskunde"): toon de map erbij.
-    lijst.forEach(g => { const dubbel = lijst.filter(x => x.naam === g.naam).length > 1; g.titel = dubbel && g.vak !== '_overig' ? `${g.naam} ${Catalogus.klassenMetVak(g.vak).join(' · ')}` : g.naam; });
+    lijst.forEach(g => { const dubbel = lijst.filter(x => x.naam === g.naam).length > 1; g.titel = dubbel && !g.vak.startsWith('_') ? `${g.naam} ${Catalogus.klassenMetVak(g.vak).join(' · ')}` : g.naam; });
     lijst.forEach(g => g.items.sort((a, b) => (a.h ? a.h.nr : 99) - (b.h ? b.h.nr : 99)));
     return lijst;
   }
