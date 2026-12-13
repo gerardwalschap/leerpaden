@@ -367,8 +367,19 @@
     return `<button class="stap open" data-a="prog" data-code="${esc(p.code)}"><div class="nr">→</div>
       <div><div class="titel">${esc(P.titel)}</div><div class="sub">${h ? (h.nr && !h.ster ? `Hoofdstuk ${h.nr}: ${esc(h.titel)}` : esc(h.titel)) : esc(P.ondertitel || '')}</div></div><span></span></button>`;
   }
+  // Blok onderaan de startpagina: leerlingen zonder remediëring krijgen een proficiat.
+  function remedBlok(groepen) {
+    if (groepen.some(x => x.vak === '_remed')) return '';
+    return `<div class="kaart" style="margin-top:18px;border-left:5px solid #2e9d5b"><h2 style="margin:0 0 4px">🛟 Remediëring wiskunde</h2>
+      <p style="margin:0">🎉 <b>Proficiat, je hebt geen remediëring nodig!</b></p></div>`;
+  }
   function vKies() {
     const groepen = perVak();
+    const g = groepen.length === 1 ? groepen[0] : groepen.find(x => x.vak === S.vak);
+    const start = !groepen.length || !g || groepen.length === 1;  // enkel op de startpagina, niet binnen een vak
+    return vKiesInhoud(groepen) + (start ? remedBlok(groepen) : '');
+  }
+  function vKiesInhoud(groepen) {
     const kl = window.Catalogus && S.leerling ? Catalogus.klasVan(S.leerling.klas) : null;
     const klasTekst = S.leerling && S.leerling.klas ? ` <span class="klein">· klas ${esc(S.leerling.klas)}</span>` : '';
     if (!groepen.length) return `<h1>Dag ${esc(S.leerling.voornaam)}!${klasTekst}</h1>
@@ -417,7 +428,8 @@
       ${groepen.map(g => `${g.titel ? `<div class="groep-titel">${esc(g.titel)}</div>` : ''}
         <div class="pad">${g.delen.map(nr => deelVan(nr)).filter(Boolean).map(stapKnop).join('')}</div>`).join('')}
       ${toetsBlok()}
-      ${sp}`;
+      ${sp}
+      ${beschikbaar().length + mijnSpellen().length <= 1 ? remedBlok(perVak()) : ''}`;
   }
 
   function vDeel() {
