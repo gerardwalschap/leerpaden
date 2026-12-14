@@ -1,6 +1,7 @@
 // Antwoordvelden. Elk antwoord (v.antw) heeft een soort:
 //   keuze        {opties:[{k, l, html?}], juist, lijst?}       knoppen (ℚ / ℝ\ℚ, waar / niet waar, getallenassen …); lijst: zinnen onder elkaar
 //   getal        {waarde, dec?, voor?, na?}                    getal; met dec = afronden op dec decimalen
+//   getalbn      {waarde | bestaatNiet: true, voor?}           geheel getal of breuk, met een knop "bestaat niet" (n-de machtswortels)
 //   expr         {expr, vormen?, voor?}                        wortelvormen, machten (rekenkern E)
 //   formule      {expr, doel, vars}                            formule omvormen (hoofdlettergevoelig)
 //   interval     {a, ai, b, bi}                                 [−2 ; 5[   (a/b = null betekent ∓∞)
@@ -333,7 +334,7 @@ const Antwoord = (() => {
     if (a.soort === 'vakjes') {
       const delen = a.sjabloon.map(s => {
         if (s.tex !== undefined) return `<span class="vt">${T(s.tex)}</span>`;
-        return `<input type="text" id="${id}-${s.veld}" data-veld="${s.veld}" class="vak${s.sub ? ' sub' : ''}${s.sup ? ' sup' : ''}${s.breed ? ' breed' : ''}" value="${esc(w.vakjes[s.veld])}" autocomplete="off" autocapitalize="none" spellcheck="false" ${dis} aria-label="vakje ${s.veld + 1}">`;
+        return `<input type="text" id="${id}-${s.veld}" data-veld="${s.veld}" class="vak${s.sub ? ' sub' : ''}${s.sup ? ' sup' : ''}${s.breed ? ' breed' : ''}${s.vrij ? ' expr' : ''}" value="${esc(w.vakjes[s.veld])}" autocomplete="off" autocapitalize="none" spellcheck="false" ${dis} aria-label="vakje ${s.veld + 1}">`;
       }).join('');
       return `<div class="vakjesrij">${delen}</div>`;
     }
@@ -352,6 +353,12 @@ const Antwoord = (() => {
           <span class="is">${T('\\}')}</span>
           <span class="of">of</span><button type="button" class="keuze vsp ${sp === 'leeg' ? 'aan' : ''}" data-vid="${id}" data-s="leeg" ${dis}>${T('V = \\varnothing')}</button>
           ${a.dec > 0 && !uit ? `<span class="afrond" title="Een breuk mag ook (bv. -1/3).">geen mooi getal? rond af op ${a.dec} ${a.dec === 1 ? 'decimaal' : 'decimalen'}</span>` : ''}</div>`;
+    }
+    if (a.soort === 'getalbn') {
+      const sp = w.speciaal;
+      return `<div class="antwoordrij vrij">${a.voor !== '' ? `<span class="is">${T(a.voor || '=')}</span>` : ''}
+          <input type="text" class="veld${sp ? ' uitgeschakeld' : ''}" id="${id}" value="${esc(sp ? '' : w.invoer)}" placeholder="${sp ? '' : 'antwoord'}" autocomplete="off" autocapitalize="none" spellcheck="false" ${dis}>
+          <span class="of">of</span><button type="button" class="keuze vsp ${sp === 'bn' ? 'aan' : ''}" data-vid="${id}" data-s="bn" ${dis}>bestaat niet</button></div>`;
     }
     if (a.soort === 'V') {
       const sp = w.speciaal;
@@ -618,7 +625,7 @@ const Antwoord = (() => {
       if (a.soort === 'wt') { LG.wtKoppel(id, a, w, opts); return; }
       if (a.soort === 'schakeling') { LG.bouwKoppel(id, a, w, opts); return; }
       if (a.soort === 'vakjes') { a.velden.forEach((_, i) => { const el = document.getElementById(`${id}-${i}`); if (el) velden.push({ el, zet: (v) => { w.vakjes[i] = v; }, a }); }); return; }
-      if (a.soort === 'V' || a.soort === 'Vmeer') {
+      if (a.soort === 'V' || a.soort === 'Vmeer' || a.soort === 'getalbn') {
         const el = document.getElementById(id);
         const knoppen = document.querySelectorAll(`button.vsp[data-vid="${id}"]`);
         const toon = () => { knoppen.forEach(x => x.classList.toggle('aan', x.dataset.s === w.speciaal)); if (el) { el.classList.toggle('uitgeschakeld', !!w.speciaal); if (w.speciaal) el.value = ''; } };
@@ -689,7 +696,7 @@ const Antwoord = (() => {
     if (a.soort === 'schema') return (w.cel || []).every(x => x);
     if (a.soort === 'constructie') return a.doelen.every((d, i) => d.type === 'punt' ? !!w.items[i] : w.items[i].length === 2);
     if (a.soort === 'delen') return a.delen.every((d, i) => isIngevuld(d.antw, w.delen[i]));
-    if (a.soort === 'V' || a.soort === 'Vmeer') return !!w.speciaal || !!String(w.invoer || '').trim();
+    if (a.soort === 'V' || a.soort === 'Vmeer' || a.soort === 'getalbn') return !!w.speciaal || !!String(w.invoer || '').trim();
     if (a.soort === 'teken') return a.parabool ? w.punten[0].length >= (a.parabool.n || 5) : w.punten.every(ps => ps.length === 2);
     if (a.soort === 'vector') return VEC.ingevuld(a, w);
     if (a.soort === 'rekenblad') return RB.ingevuld(a, w);
@@ -768,6 +775,16 @@ const Antwoord = (() => {
         if (w.keuze === null || w.keuze === undefined) return { status: 'leeg', bericht: 'Kies een antwoord.' };
         return { status: String(w.keuze) === String(a.juist) ? 'juist' : 'fout' };
       case 'getal': return nakijkGetal(a, w.invoer);
+      case 'getalbn': {
+        if (w.speciaal) return { status: a.bestaatNiet ? 'juist' : 'fout' };
+        const inv = String(w.invoer || '');
+        if (!inv.trim()) return { status: 'leeg', bericht: 'Vul een getal in, of klik op "bestaat niet".' };
+        if (/bestaat|∄|^\s*bn\s*$/i.test(inv)) return { status: a.bestaatNiet ? 'juist' : 'fout' };
+        const g = Invoer.getal(inv);
+        if (!g.ok) return { status: 'ongeldig', bericht: 'Typ een getal (bv. -3) of klik op "bestaat niet".' };
+        if (a.bestaatNiet) return { status: 'fout' };
+        return nakijkGetal({ waarde: a.waarde }, inv);
+      }
       case 'schema': {
         const j = schemaJuist(a), c = w.cel || [];
         if (c.filter(Boolean).length < j.length) return { status: 'leeg', bericht: 'Vul elk open vakje van het schema in.' };
@@ -833,6 +850,7 @@ const Antwoord = (() => {
     // afgerond antwoord: altijd met alle gevraagde decimalen (ook een 0 achteraan), exacte waarden zonder extra nullen
     const g = (x, d) => d !== undefined && d !== null ? W.texGetal(x, d, Math.abs(W.rond(x, d) - x) > 1e-9) : W.texGetal(x);
     switch (a.soort) {
+      case 'getalbn': return a.bestaatNiet ? '\\text{bestaat niet}' : W.texGetal(a.waarde);
       case 'getal': return (a.tex ? a.tex : a.vast && a.dec != null ? W.texGetal(a.waarde, a.dec, true) : g(a.waarde, a.dec)) + (a.na ? '\\ ' + a.na : '');
       case 'V': return a.speciaal === 'leeg' ? 'V = \\varnothing' : a.speciaal === 'R' ? 'V = \\mathbb{R}' : `V = \\{${a.tex || g(a.waarde, a.dec ?? 2)}\\}`;
       case 'expr': return a.tex || E.texVan(a.expr);
@@ -929,6 +947,12 @@ const Antwoord = (() => {
       const ds = t.split(/;|\bof\b/i).map(x => x.trim()).filter(Boolean);
       const ts = ds.map(x => Invoer.getal(x).ok ? E.texVan(x) : null);
       return { tekst: `V = {${t}}`, tex: ts.every(Boolean) ? `V = \\{${ts.join('\\,;\\,')}\\}` : null };
+    }
+    if (a.soort === 'getalbn') {
+      if (w.speciaal) return { tekst: 'bestaat niet', tex: '\\text{bestaat niet}' };
+      const t = String(w.invoer || '').trim(); if (!t) return { tekst: '—', tex: null };
+      const g = Invoer.getal(t);
+      return { tekst: t, tex: g.ok ? W.texGetal(g.waarde) : null };
     }
     if (a.soort === 'V') {
       if (w.speciaal) return { tekst: w.speciaal === 'leeg' ? 'V = ∅' : 'V = ℝ', tex: w.speciaal === 'leeg' ? 'V = \\varnothing' : 'V = \\mathbb{R}' };

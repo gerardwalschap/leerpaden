@@ -72,11 +72,13 @@ const Leerpaden = (() => {
 
   // Unieke reeks testvragen volgens de samenstelling van het deel.
   // De vragen staan in de volgorde van de samenstelling (van eenvoudig naar moeilijker);
-  // met 'testSchudden: true' worden ze door elkaar gezet.
+  // met 'testSchudden: true' worden ze door elkaar gezet ('laatsteVast': de laatste soort blijft achteraan).
   function maakTest(deel) {
     const vragen = [], gezien = new Set();
+    let laatste = 0;
     for (const [soort, aantal] of deel.test) {
       let n = 0, pogingen = 0;
+      laatste = vragen.length;
       while (n < aantal && pogingen++ < 500) {
         const v = deel.soorten[soort].gen();
         const sleutel = v.sleutel || v.tex || v.html;
@@ -84,6 +86,8 @@ const Leerpaden = (() => {
         gezien.add(sleutel); vragen.push(v); n++;
       }
     }
+    // 'laatsteVast': alles door elkaar, behalve de laatste (moeilijkste) soort die achteraan blijft
+    if (deel.testSchudden === 'laatsteVast') return W.schud(vragen.slice(0, laatste)).concat(vragen.slice(laatste));
     return deel.testSchudden ? W.schud(vragen) : vragen;
   }
   return { registreer, vind, lijst, maakTest };

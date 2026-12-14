@@ -96,9 +96,8 @@ window.CATALOGUS = {
     'wisk-5bcw-ww': {
       naam: 'Wiskunde', map: 'WISKUNDE 5BCW_WW',
       hoofdstukken: [
-        { nr: 1, titel: 'Reële getallen', sub: 'n-de machtswortels · Logaritmen',
-          extern: [{ titel: 'Remediëring machten en wortels', url: 'https://gerardwalschap.github.io/remediering-wortels/',
-                     opm: 'staat nog op het oude platform (eigen databank) — later te verhuizen' }] },
+        { nr: 1, titel: 'Reële getallen', sub: 'n-de machtswortels · Machten met rationale exponenten · Logaritmen',
+          leerpaden: ['machten-wortels'] },
         { nr: 2, titel: 'Veeltermfuncties', sub: 'In context: kenmerken interpreteren · Praktisch domein · Kritisch kijken · Schetsen · Modellen op maat',
           leerpaden: ['veeltermfuncties-context'] },
         { nr: 3, titel: 'Rationale functies', sub: 'In context: kenmerken interpreteren · Praktisch domein · Kritisch kijken · Schetsen · Modellen aanpassen',

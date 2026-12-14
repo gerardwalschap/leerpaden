@@ -55,7 +55,7 @@ window.Eindtermen = (() => {
         ["BV3_06.21", "De leerlingen gebruiken ICT om berekeningen uit te voeren en grafische voorstellingen te maken.", "Rekening houdend met concepten van de derde graad."],
       ],
       perLeerpad: {
-        'Remediëring machten en wortels': ['BV3_06.01', 'BV3_06.21'],
+        'machten-wortels': ['BV3_06.01', 'BV3_06.21'],
         'veeltermfuncties-context': ['BV3_06.02', 'BV3_06.18', 'BV3_06.19', 'BV3_06.20', 'BV3_06.21'],
         'rationale-functies-context': ['BV3_06.02', 'BV3_06.18', 'BV3_06.19', 'BV3_06.20', 'BV3_06.21'],
         'machtswortelfuncties': ['BV3_06.01', 'BV3_06.02', 'BV3_06.18', 'BV3_06.20'],
@@ -188,7 +188,7 @@ window.Eindtermen = (() => {
     'logica': 'Logica', 'stelsels': 'Stelsels', 'remediering-vergelijkingen': 'Remedi\u00adëring verge\u00adlijkingen', 'tweedegraadsfuncties-ax2': 'f(x) = ax²',
     'tweedegraadsfuncties-contexten': 'Con\u00adtexten', 'tweedegraadsfuncties-contexten-plus': 'Con\u00adtexten', 'vectoren': 'Vectoren', 'telproblemen': 'Tel\u00adproblemen',
     'ruimtemeetkunde': 'Ruimte\u00admeet\u00adkunde', 'statistiek-gegroepeerd': 'Gegroe\u00adpeerde gegevens', 'steekproeven-samenhang': 'Steek\u00adproeven',
-    'veeltermfuncties-context': 'Veelterm\u00adfuncties', 'rationale-functies-context': 'Rationale functies', 'machtswortelfuncties': 'Machts\u00adwortel\u00adfuncties', 'sinusfunctie': 'Sinus\u00adfuncties' };
+    'veeltermfuncties-context': 'Veelterm\u00adfuncties', 'rationale-functies-context': 'Rationale functies', 'machten-wortels': 'Machten en wortels', 'machtswortelfuncties': 'Machts\u00adwortel\u00adfuncties', 'sinusfunctie': 'Sinus\u00adfuncties' };
 
   // Kolommen voor een vak zonder menu: per hoofdstuk (catalogus) de leerpaden en externe links met doelen.
   function kolommenCatalogus(vak) {

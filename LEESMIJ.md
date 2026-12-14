@@ -145,6 +145,17 @@ Hoeken altijd in **graden** (geen radialen). Elke gelijkwaardige hoek is juist (
 Leerlingen typen complexe getallen als `3 - 2i`, `-1/2 + i`, `2√2 + 2√2 i`; oplossingen als `3 + 2i ; 3 - 2i` of `3 ± 2i`.
 Bij een bijzondere hoek wordt de exacte waarde gevraagd (met √); een afgerond antwoord geeft dan een tip.
 
+## 4d-bis. Het leerpad Machten en wortels (5BCW / 5WW, wiskunde, hoofdstuk 1 Reële getallen)
+
+Vroeger de *Remediëring machten en wortels 5DOF* op een aparte site (repo `remediering-wortels`, Supabase-project
+*remediering 5DOF H1*). Op 14 december 2026 overgezet als gewoon leerpad (code `machten-wortels`), met alle gegevens:
+oefeningen, testen (rapporten) en vrijgegeven delen. De oefenaccounts van toen ("Voornaam oefenen") zijn gekoppeld aan de
+gewone accounts van de leerlingen. Slaagdrempel **80%**, zonder rekentoestel.
+
+10 delen: n-de machtswortels berekenen (met de knop *bestaat niet*) · rekenen met wortels van getallen · wortels van getallen
+vereenvoudigen · machten met rationale exponenten · van wortel naar macht en terug · wortels met letters vereenvoudigen ·
+samengestelde opgaven · logaritmen: het begrip · rekenregels · grondtalwissel.
+
 ## 4e. Het leerpad Tweedegraadsfuncties: transformaties en kenmerken (4BW, toegepaste wiskunde)
 
 11 delen volgens de cursus en de werkbundel *TWiskunde 4BW – 3. Tweedegraadsfuncties uitdieping*, slaagdrempel **70%**.
