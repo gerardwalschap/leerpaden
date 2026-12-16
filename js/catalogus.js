@@ -28,6 +28,7 @@ window.CATALOGUS = {
   // 🛟 Remediëringen. Het programmabestand krijgt  remediering: true.
   //   { code: 'rem-5ww-naam-voornaam', klas: '5WW' }
   remedieringen: [
+    { code: 'rem-5ww-logaritmen', klas: '5WW' },   // Logaritmen (H1 Reële getallen), volgens de cursus 5WW
   ],
 
   // Vakken = de wiskundemappen in OneDrive > Vakken.
