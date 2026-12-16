@@ -369,7 +369,7 @@
   }
   // Blok onderaan de startpagina: leerlingen zonder remediëring krijgen een proficiat.
   function remedBlok(groepen) {
-    if (groepen.some(x => x.vak === '_remed')) return '';
+    if (groepen.some(x => x.vak === '_remed') || S.verborgen) return '';  // klaargezette remediëring: geen proficiat
     return `<div class="kaart" style="margin-top:18px;border-left:5px solid #2e9d5b"><h2 style="margin:0 0 4px">🛟 Remediëring wiskunde</h2>
       <p style="margin:0">🎉 <b>Proficiat, je hebt geen remediëring nodig!</b></p></div>`;
   }
@@ -851,7 +851,7 @@
       S.bezig = true; S.fout = ''; const knop = f.querySelector('button'); if (knop) knop.disabled = true;
       try {
         const r = await API.call('ll_login', { p_gebruikersnaam: document.getElementById('gn').value, p_wachtwoord: document.getElementById('pw').value });
-        S.token = r.token; S.leerling = r.leerling; S.progs = r.programmas || []; API.sessie.set('ll-token', r.token);
+        S.token = r.token; S.leerling = r.leerling; S.progs = r.programmas || []; S.verborgen = !!r.verborgen; API.sessie.set('ll-token', r.token);
         await naLogin();
       } catch (err) { S.fout = err.message; }
       S.bezig = false; render();
@@ -940,7 +940,7 @@
     if (S.token) {
       try {
         const r = await API.call('ll_programmas', { p_token: S.token });
-        S.leerling = r.leerling; S.progs = r.programmas || [];
+        S.leerling = r.leerling; S.progs = r.programmas || []; S.verborgen = !!r.verborgen;
         await naLogin();
       } catch (e) { API.sessie.del('ll-token'); S.token = null; S.view = 'login'; }
     }

@@ -32,11 +32,11 @@ const Demo = (() => {
     l.laatst_actief = nu(); return l;
   }
   function leerkracht(db, token) { if (!db.sessies.find(s => s.token === token && s.lk)) fout('SESSIE_VERLOPEN'); }
-  const ingeschreven = (db, ll, p) => { if (!db.inschrijvingen.some(i => i.ll === ll && i.prog === p)) fout('NIET_INGESCHREVEN'); };
+  const ingeschreven = (db, ll, p) => { if (!db.inschrijvingen.some(i => i.ll === ll && i.prog === p && !i.verborgen)) fout('NIET_INGESCHREVEN'); };
   const deelOpen = (db, ll, p, d) => d === 1 || db.testen.some(t => t.ll === ll && t.prog === p && t.deel === d - 1 && t.geslaagd) || db.toegang.some(t => t.ll === ll && t.prog === p && t.deel === d && t.vrijgegeven);
   const wachtwoord = () => { const a = 'abcdefghjkmnpqrstuvwxyz', c = '23456789'; let r = ''; for (let i = 0; i < 4; i++) r += a[Math.floor(Math.random() * a.length)]; for (let i = 0; i < 3; i++) r += c[Math.floor(Math.random() * c.length)]; return r; };
   const llInfo = (l) => ({ voornaam: l.voornaam, naam: l.naam, klas: l.klas, gebruikersnaam: l.gebruikersnaam });
-  const progsVan = (db, ll) => db.inschrijvingen.filter(i => i.ll === ll).map(i => db.programmas.find(p => p.code === i.prog)).filter(Boolean).map(p => ({ code: p.code, titel: p.titel }));
+  const progsVan = (db, ll) => db.inschrijvingen.filter(i => i.ll === ll && !i.verborgen).map(i => db.programmas.find(p => p.code === i.prog)).filter(Boolean).map(p => ({ code: p.code, titel: p.titel }));
 
   function status(db, ll, p) {
     const l = db.leerlingen.find(x => x.id === ll);
@@ -128,6 +128,12 @@ const Demo = (() => {
         if (p_programma) db.inschrijvingen.push({ ll: id, prog: p_programma, sinds: nu() });
         return { id, voornaam: r.voornaam.trim(), naam: (r.naam || '').trim(), klas: (r.klas || '').trim(), gebruikersnaam: gn, wachtwoord: pw };
       });
+    },
+    lk_zichtbaar(db, { p_token, p_id, p_programma, p_zichtbaar, p_koppel }) {
+      leerkracht(db, p_token);
+      let i = db.inschrijvingen.find(x => x.ll === p_id && x.prog === p_programma);
+      if (!i && p_koppel) { i = { ll: p_id, prog: p_programma }; db.inschrijvingen.push(i); }
+      if (i) i.verborgen = !p_zichtbaar;
     },
     lk_inschrijven(db, { p_token, p_ids, p_programma, p_aan }) {
       leerkracht(db, p_token);
@@ -237,7 +243,7 @@ const Demo = (() => {
     lk_alle_leerlingen(db, { p_token }) {
       leerkracht(db, p_token);
       return db.leerlingen.slice().sort((a, b) => (a.klas + a.naam + a.voornaam).localeCompare(b.klas + b.naam + b.voornaam))
-        .map(l => ({ id: l.id, gebruikersnaam: l.gebruikersnaam, voornaam: l.voornaam, naam: l.naam, klas: l.klas, actief: l.actief, aangemaakt: l.aangemaakt, laatst_actief: l.laatst_actief, programmas: db.inschrijvingen.filter(i => i.ll === l.id).map(i => i.prog) }));
+        .map(l => ({ id: l.id, gebruikersnaam: l.gebruikersnaam, voornaam: l.voornaam, naam: l.naam, klas: l.klas, actief: l.actief, aangemaakt: l.aangemaakt, laatst_actief: l.laatst_actief, programmas: db.inschrijvingen.filter(i => i.ll === l.id).map(i => i.prog), verborgen: db.inschrijvingen.filter(i => i.ll === l.id && i.verborgen).map(i => i.prog) }));
     },
     lk_overzicht(db, { p_token, p_programma }) {
       leerkracht(db, p_token);

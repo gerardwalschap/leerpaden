@@ -977,23 +977,27 @@
       .sort((a, b) => (a.l.klas + a.l.naam + a.l.voornaam).localeCompare(b.l.klas + b.l.naam + b.l.voornaam));
     return `<h1>🛟 Remediëringen</h1>
       <p class="klein">Een remediëringstraject maken we op maat voor één leerling, na de klassenraad, op basis van het rapportcommentaar (Skore).
-        Hier koppel je de leerling aan zijn traject. Hij ziet het dan als <b>Remediëring wiskunde</b>, apart van zijn gewone leerpaden.
+        Hier koppel je de leerling aan zijn traject. Je kan het eerst <b>klaarzetten</b> (nog niet zichtbaar voor de leerling) en later met het vinkje <b>Zichtbaar</b> openzetten.
+        Dan ziet hij het als <b>Remediëring wiskunde</b>, apart van zijn gewone leerpaden.
         Het rapport (PDF) krijgt de titel <i>Remediëring wiskunde</i>.</p>
       <div class="kaart"><h2 style="margin-top:0">Leerling koppelen aan een remediëringstraject</h2>
         <div class="filters">
           <select id="remklas" aria-label="Klas"><option value="">1. Kies een klas</option>${klassen.map(c => `<option value="${esc(c)}" ${c === k ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
           <select id="remll" aria-label="Leerling" ${k ? '' : 'disabled'}><option value="">2. Kies een leerling</option>${ll.map(x => `<option value="${x.id}" ${l && x.id === l.id ? 'selected' : ''}>${esc(x.naam)} ${esc(x.voornaam)} (${esc(x.klas)})</option>`).join('')}</select>
           <select id="remtraject" aria-label="Remediëringstraject" ${k && trajecten.length ? '' : 'disabled'}><option value="">3. Kies het traject</option>${trajecten.map(c => `<option value="${esc(c)}" ${c === S.remTraject ? 'selected' : ''}>${esc(progTitel(c))}</option>`).join('')}</select>
-          <button data-a="remkoppel" ${l && trajecten.length ? '' : 'disabled'}>Koppelen</button>
+          <label class="klein" style="display:inline-flex;align-items:center;gap:6px;margin:0 6px"><input type="checkbox" id="remmeteen" ${S.remMeteen ? 'checked' : ''}> meteen zichtbaar voor de leerling</label>
+          <button data-a="remkoppel" ${l && trajecten.length ? '' : 'disabled'}>${S.remMeteen ? 'Koppelen' : 'Klaarzetten'}</button>
         </div>
         ${k && !trajecten.length ? `<p class="klein">Voor <b>${esc(k)}</b> is er nog geen remediëringstraject. Dat maken we samen, specifiek voor de leerling, op basis van zijn rapportcommentaar. Daarna verschijnt het hier.</p>` : ''}
         ${k && !ll.length ? `<p class="klein">Geen actieve leerlingen in ${esc(k)}.</p>` : ''}
       </div>
       <div class="kaart tabelwrap"><h2 style="margin-top:0">Lopende remediëringen <span class="klein">(${lopend.length})</span></h2>
-        ${lopend.length ? `<table class="lijst"><tr><th>Leerling</th><th>Klas</th><th>Remediëringstraject</th><th>Laatst actief</th><th></th></tr>
-          ${lopend.map(({ l: x, c }) => `<tr><td><b>${esc(x.naam)} ${esc(x.voornaam)}</b></td><td>${esc(x.klas)}</td><td>${esc(progTitel(c))}</td><td class="klein">${datum(x.laatst_actief)}</td>
+        ${lopend.length ? `<table class="lijst"><tr><th>Leerling</th><th>Klas</th><th>Remediëringstraject</th><th>Zichtbaar</th><th>Laatst actief</th><th></th></tr>
+          ${lopend.map(({ l: x, c }) => { const zb = !(x.verborgen || []).includes(c); return `<tr${zb ? '' : ' style="opacity:.75"'}><td><b>${esc(x.naam)} ${esc(x.voornaam)}</b></td><td>${esc(x.klas)}</td><td>${esc(progTitel(c))}</td>
+            <td><label class="klein" style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap"><input type="checkbox" class="remzicht" data-id="${x.id}" data-code="${esc(c)}" ${zb ? 'checked' : ''}> ${zb ? 'ja' : '⏸ klaargezet'}</label></td>
+            <td class="klein">${datum(x.laatst_actief)}</td>
             <td><button class="licht klein-knop" data-a="prog" data-code="${esc(c)}">Opvolgen en rapport</button>
-              <button class="licht klein-knop" data-a="ontkoppel" data-id="${x.id}" data-code="${esc(c)}" title="Resultaten blijven bewaard">Ontkoppelen</button></td></tr>`).join('')}</table>`
+              <button class="licht klein-knop" data-a="ontkoppel" data-id="${x.id}" data-code="${esc(c)}" title="Resultaten blijven bewaard">Ontkoppelen</button></td></tr>`; }).join('')}</table>`
         : '<p class="klein">Nog geen leerlingen in remediëring.</p>'}
       </div>`;
   }
@@ -1394,6 +1398,17 @@
     if (rl) rl.onchange = () => { S.remLL = rl.value || null; render(); };
     const rt = document.getElementById('remtraject');
     if (rt) rt.onchange = () => { S.remTraject = rt.value || null; };
+    const rm = document.getElementById('remmeteen');
+    if (rm) rm.onchange = () => { S.remMeteen = rm.checked; render(); };
+    app.querySelectorAll('input.remzicht').forEach(c => c.onchange = async () => {
+      const l = (S.alle || []).find(x => x.id === c.dataset.id), code = c.dataset.code;
+      c.disabled = true;
+      try { await roep('lk_zichtbaar', { p_id: c.dataset.id, p_programma: code, p_zichtbaar: c.checked }); }
+      catch (e) { c.disabled = false; c.checked = !c.checked; throw e; }
+      await laadAlle();
+      S.melding = l ? (c.checked ? `${esc(l.voornaam)} ${esc(l.naam)} ziet de remediëring ${esc(progTitel(code))} nu.` : `De remediëring ${esc(progTitel(code))} van ${esc(l.voornaam)} ${esc(l.naam)} is weer verborgen (klaargezet).`) : '';
+      render();
+    });
     const lf = document.getElementById('lpfilter');
     if (lf) lf.onchange = () => { S.lpFilter = lf.value; render(); };
     const bp = document.getElementById('bulkprog');
@@ -1456,8 +1471,9 @@
           if (!l || !code) return modaal('Nog niet volledig', '<p>Kies een klas, een leerling en een remediëringstraject.</p>', [['OK', 1]]);
           if (!magKoppelen(l, code)) return modaal('Koppelen kan niet', nietToegelaten([l], code), [['OK', 1]]);
           if (l.programmas.includes(code)) { S.melding = `${esc(l.voornaam)} ${esc(l.naam)} is al gekoppeld aan ${esc(progTitel(code))}.`; return render(); }
-          await roep('lk_inschrijven', { p_ids: [l.id], p_programma: code, p_aan: true });
-          await laadAlle(); S.melding = `${esc(l.voornaam)} ${esc(l.naam)} is gekoppeld aan de remediëring ${esc(progTitel(code))}.`; return render();
+          await roep('lk_zichtbaar', { p_id: l.id, p_programma: code, p_zichtbaar: !!S.remMeteen, p_koppel: true });
+          await laadAlle(); S.melding = S.remMeteen ? `${esc(l.voornaam)} ${esc(l.naam)} is gekoppeld aan de remediëring ${esc(progTitel(code))} en ziet ze meteen.`
+            : `De remediëring ${esc(progTitel(code))} staat klaar voor ${esc(l.voornaam)} ${esc(l.naam)}, maar is nog niet zichtbaar. Vink <b>Zichtbaar</b> aan om ze open te zetten.`; return render();
         }
         if (a === 'vernieuw') { await laadOverzicht(); return render(); }
         if (a === 'lptoetsvenster') { window.open(el.dataset.url, '_blank'); return; }
