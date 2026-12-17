@@ -658,7 +658,7 @@ const D13 = {
 
 Leerpaden.registreer({
   code: 'rem-5ww-logaritmen',
-  titel: 'Logaritmen',
+  titel: 'Logaritmen (vakantietaak)',
   ondertitel: 'Remediëring wiskunde · 5WW',
   klas: '5WW',
   soort: 'remediëring',
