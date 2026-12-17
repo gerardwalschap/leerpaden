@@ -544,3 +544,17 @@ Los van de leerpaden (die veranderen niet). Databank: `supabase/update-seb-toets
   *Leerkracht: Safe Exam Browser instellen* en geef je leerkrachtwachtwoord. Pas je `toets.seb` aan,
   dan verandert de sleutel: wis hem op `toetsen.html` en stel hem opnieuw in.
 * Nieuw leerpad ook voor toetsen gebruiken? Zet zijn programmaregel ook in `toets.html` en `toetsen.html`.
+
+## Remediëring Getallenleer 7VJHO — vakantietaak (december 2026)
+
+Remediëringstraject `rem-7vjho-getallenleer` (tabblad **🛟 Remediëringen**, klas 7VJHO): herhaling van de volledige getallenleer
+als vakantietaak. Koppel enkel de leerlingen die het nodig hebben (eventueel eerst klaarzetten en later *Zichtbaar* aanvinken).
+
+* **16 korte delen**, telkens theorie + voorbeelden + oefenen + test van **8 vragen**; slaagdrempel **75 %** (6/8).
+* **A · ℕ** (1–3): volgorde en eentermen · getallenas, ordenen en procenten · evenredigheden.
+* **B · ℤ** (4–7): hoofdbewerkingen · machten, wortels en log · volgorde, getallenas en coördinaten · letterrekenen en verbanden.
+* **C · ℚ** (8–12): decimale vormen, afronden, vereenvoudigen · percentages en getallenas · rekenen met breuken · machten, wortels en decimaal getal → breuk · vraagstukken procenten/evenredigheden (rekenmachine).
+* **D · ℝ** (13–16): reële getallen en intervallen · wortels zonder rekenmachine · benaderen, rationale exponenten en logaritmen · Pythagoras, vergelijkingen en formules omvormen.
+* Er staat niets nieuws in: theorie, voorbeelden (max. 3 per bron-deel) en vragen komen rechtstreeks uit *Rekenen in ℕ, ℤ, ℚ* en *De reële getallen*
+  (enkel de basisvragen, geen ★-vragen). Het bestand moet daarom **na** die leerpaden geladen worden (zoals de proeftoets).
+* Bron: `bron/rem-7vjho-getallenleer/0-alles.js` → `sh bron/bouw.sh rem-7vjho-getallenleer`.

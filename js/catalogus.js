@@ -29,6 +29,7 @@ window.CATALOGUS = {
   //   { code: 'rem-5ww-naam-voornaam', klas: '5WW' }
   remedieringen: [
     { code: 'rem-5ww-logaritmen', klas: '5WW' },   // Logaritmen (H1 Reële getallen), volgens de cursus 5WW
+    { code: 'rem-7vjho-getallenleer', klas: '7VJHO' }, // Getallenleer ℕ, ℤ, ℚ, ℝ — vakantietaak (kerstvakantie 2026)
   ],
 
   // Vakken = de wiskundemappen in OneDrive > Vakken.
